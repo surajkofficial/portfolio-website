@@ -1,0 +1,23 @@
+{
+  "name": "Suraj Kumar Chandravanshi",
+  "shortName": "Suraj Chandravanshi",
+  "title": "SEO & Digital Marketing Specialist",
+  "description": "SEO, Google Ads, Meta campaigns, and content systems built for brands that want measurable growth, not marketing noise.",
+  "url": "https://surajkchandravanshi.vercel.app",
+  "email": "surajkrchandravanshi@gmail.com",
+  "phone": "+91 98739 22652",
+  "whatsapp": "https://wa.me/919873922652",
+  "linkedin": "https://www.linkedin.com/in/surajkofficial",
+  "instagram": "https://www.instagram.com/surajkofficial",
+  "location": "Delhi, India",
+  "image": "/assets/surajjkofficial-png.png",
+  "cv": "/assets/Suraj_Kumar_Chandravanshi_CV.pdf",
+  "nav": [
+    { "label": "Work", "href": "/#work" },
+    { "label": "Services", "href": "/#services" },
+    { "label": "Experience", "href": "/#experience" },
+    { "label": "Skills", "href": "/#skills" },
+    { "label": "About", "href": "/about" },
+    { "label": "Growth Logs", "href": "/growth-logs" }
+  ]
+}

@@ -1,1 +1,6 @@
 *-preview.png
+node_modules/
+.next/
+out/
+.vercel/
+*.log
