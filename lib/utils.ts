@@ -5,8 +5,7 @@ export function cn(...inputs: ClassValue[]) {
 }
 
 export function absoluteUrl(path = "") {
-  const base = "https://surajkchandravanshi.vercel.app";
-  return `${base}${path}`;
+  return `https://surajkchandravanshi.vercel.app${path}`;
 }
 
 export function slugify(value: string) {

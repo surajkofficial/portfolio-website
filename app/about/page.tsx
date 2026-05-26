@@ -4,11 +4,15 @@ import { MainContent } from "@/components/about/MainContent";
 import { Sidebar } from "@/components/about/Sidebar";
 import { Button } from "@/components/ui/Button";
 import site from "@/data/site.json";
+import { languageAlternates } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: { absolute: "About Suraj | SEO Expert Delhi" },
   description: "About Suraj Kumar Chandravanshi, a Delhi-based SEO and Digital Marketing Specialist open to relocation, full-time roles, and freelance projects.",
-  alternates: { canonical: "/about" }
+  alternates: {
+    canonical: "/about",
+    languages: languageAlternates("/about")
+  }
 };
 
 export default function AboutPage() {

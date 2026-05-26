@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import site from "@/data/site.json";
+import { languageAlternates } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
     template: "%s | Suraj Kumar Chandravanshi"
   },
   description: "Hire Suraj Kumar Chandravanshi, a freelance SEO expert in Delhi helping brands grow organic traffic, leads, and revenue across India, Germany, UAE, and Australia. Book a strategy call.",
-  alternates: { canonical: "/" },
+  alternates: {
+    canonical: "/",
+    languages: languageAlternates("/")
+  },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
@@ -51,6 +55,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     image: `${site.url}${site.image}`,
     description: "Delhi-based freelance SEO expert helping brands improve organic visibility, leads, and content performance across India, Germany, UAE, and Australia.",
     knowsAbout: ["SEO", "Google Ads", "Meta Ads", "content strategy", "AI marketing workflows", "technical SEO"],
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "Germany" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "Australia" }
+    ],
+    availableLanguage: ["English", "Hindi"],
     address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
     sameAs: [site.linkedin, site.instagram]
   };

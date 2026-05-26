@@ -3,7 +3,8 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleFooter } from "@/components/article/ArticleFooter";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
-import { getAllArticles, getArticleBySlug, getArticleKeywords, getRelatedArticles } from "@/lib/articles";
+import { getAllArticles, getArticleBySlug, getArticleKeywords, getArticleSeoTitle, getRelatedArticles } from "@/lib/articles";
+import { languageAlternates } from "@/lib/seo";
 import site from "@/data/site.json";
 
 export { generateStaticParams } from "./generateStaticParams";
@@ -17,10 +18,13 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!article) return {};
 
   return {
-    title: article.title,
+    title: { absolute: getArticleSeoTitle(article) },
     description: article.excerpt,
     keywords: getArticleKeywords(article),
-    alternates: { canonical: `/growth-logs/${article.slug}` },
+    alternates: {
+      canonical: `/growth-logs/${article.slug}`,
+      languages: languageAlternates(`/growth-logs/${article.slug}`)
+    },
     openGraph: {
       type: "article",
       title: article.title,

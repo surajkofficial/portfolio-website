@@ -3,12 +3,16 @@ import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { FeaturedArticle } from "@/components/blog/FeaturedArticle";
 import { NewsletterCTA } from "@/components/blog/NewsletterCTA";
 import { getAllArticles, getFeaturedArticle } from "@/lib/articles";
+import { languageAlternates } from "@/lib/seo";
 import site from "@/data/site.json";
 
 export const metadata: Metadata = {
-  title: "Growth Logs",
+  title: { absolute: "Growth Logs | SEO & AI Notes" },
   description: "Growth Logs by Suraj Kumar Chandravanshi: notes, systems, experiments, and lessons from AI, SEO, digital marketing, and building publicly.",
-  alternates: { canonical: "/growth-logs" }
+  alternates: {
+    canonical: "/growth-logs",
+    languages: languageAlternates("/growth-logs")
+  }
 };
 
 export default function GrowthLogsPage() {
