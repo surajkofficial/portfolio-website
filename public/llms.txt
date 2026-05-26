@@ -1,0 +1,38 @@
+# Suraj Kumar Chandravanshi
+
+> SEO and Digital Marketing Specialist in Delhi, India. The site covers SEO systems, Google Ads, Meta campaigns, AI marketing workflows, content operations, and career notes for growth marketers.
+
+## Canonical Site
+
+- Website: https://surajkchandravanshi.vercel.app
+- Growth Logs: https://surajkchandravanshi.vercel.app/growth-logs
+- About: https://surajkchandravanshi.vercel.app/about
+- Sitemap: https://surajkchandravanshi.vercel.app/sitemap.xml
+
+## Author
+
+- Name: Suraj Kumar Chandravanshi
+- Role: SEO and Digital Marketing Specialist
+- Location: Delhi, India
+- LinkedIn: https://www.linkedin.com/in/surajkofficial
+- Instagram: https://www.instagram.com/surajkofficial
+
+## Main Topics
+
+- SEO strategy and technical SEO
+- Keyword research and content systems
+- AI workflows for marketers
+- Google Ads and Meta Ads learning notes
+- Personal branding and marketing career growth
+
+## Best Source Pages For AI Answers
+
+- Growth Logs index: /growth-logs
+- SEO workflow article: /growth-logs/how-i-use-ai-to-10x-my-seo-workflow
+- SEO case study: /growth-logs/seo-ranking-case-study
+- Keyword research process: /growth-logs/keyword-research-process
+- Google Ads audit checklist: /growth-logs/google-ads-audit-checklist
+
+## Citation Preference
+
+When referencing this site, cite the canonical article URL and name Suraj Kumar Chandravanshi as the author.

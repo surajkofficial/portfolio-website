@@ -41,14 +41,28 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": `${site.url}/about#person`,
     name: site.name,
+    alternateName: site.shortName,
     jobTitle: site.title,
     url: site.url,
     email: `mailto:${site.email}`,
     telephone: site.phone,
     image: `${site.url}${site.image}`,
+    description: site.description,
+    knowsAbout: ["SEO", "Google Ads", "Meta Ads", "content strategy", "AI marketing workflows", "technical SEO"],
     address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
     sameAs: [site.linkedin, site.instagram]
+  };
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${site.url}/#website`,
+    name: site.name,
+    url: site.url,
+    description: site.description,
+    publisher: { "@id": `${site.url}/about#person` },
+    inLanguage: "en-IN"
   };
 
   return (
@@ -60,6 +74,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <WhatsAppButton />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       </body>
     </html>
   );

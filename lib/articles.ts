@@ -9,9 +9,11 @@ export type Article = {
   emoji: string;
   date: string;
   dateFormatted: string;
+  updated?: string;
   readTime: string;
   featured: boolean;
   excerpt: string;
+  keywords?: string[];
   content: string;
 };
 
@@ -27,6 +29,21 @@ export function getFeaturedArticle() {
 
 export function getArticleBySlug(slug: string) {
   return getAllArticles().find((article) => article.slug === slug);
+}
+
+export function getArticleUrl(article: Article) {
+  return `/growth-logs/${article.slug}`;
+}
+
+export function getArticleKeywords(article: Article) {
+  return article.keywords ?? [
+    article.category,
+    "SEO",
+    "digital marketing",
+    "content systems",
+    "AI workflows",
+    "Suraj Kumar Chandravanshi"
+  ];
 }
 
 export function getRelatedArticles(article: Article, limit = 3) {

@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowLeft, Copy, Linkedin, Twitter } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import { ShareActions } from "@/components/article/ShareActions";
 import { CategoryChip } from "@/components/ui/CategoryChip";
 import { type Article } from "@/lib/articles";
 
@@ -20,17 +21,7 @@ export function ArticleHeader({ article }: { article: Article }) {
             <span className="text-sm text-secondary">Digital Marketing Specialist · {article.dateFormatted} · {article.readTime}</span>
           </span>
         </div>
-        <div className="flex flex-wrap gap-2">
-          {[
-            ["Share on X", Twitter],
-            ["Share on LinkedIn", Linkedin],
-            ["Copy Link", Copy]
-          ].map(([label, Icon]) => (
-            <button key={label as string} className="inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-bold text-secondary hover:border-blue hover:text-blue" type="button">
-              <Icon size={15} /> {label as string}
-            </button>
-          ))}
-        </div>
+        <ShareActions article={article} />
       </div>
     </header>
   );

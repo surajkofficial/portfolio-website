@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleFooter } from "@/components/article/ArticleFooter";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
-import { getAllArticles, getArticleBySlug, getRelatedArticles } from "@/lib/articles";
+import { getAllArticles, getArticleBySlug, getArticleKeywords, getRelatedArticles } from "@/lib/articles";
 import site from "@/data/site.json";
 
 export { generateStaticParams } from "./generateStaticParams";
@@ -19,6 +19,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
   return {
     title: article.title,
     description: article.excerpt,
+    keywords: getArticleKeywords(article),
     alternates: { canonical: `/growth-logs/${article.slug}` },
     openGraph: {
       type: "article",
@@ -26,7 +27,10 @@ export function generateMetadata({ params }: PageProps): Metadata {
       description: article.excerpt,
       url: `${site.url}/growth-logs/${article.slug}`,
       publishedTime: article.date,
+      modifiedTime: article.updated ?? article.date,
       authors: [site.name],
+      section: article.category,
+      tags: getArticleKeywords(article),
       images: [{ url: "/assets/surajjkofficial-png.png", width: 1200, height: 630, alt: article.title }]
     },
     twitter: {
@@ -50,9 +54,23 @@ export default function ArticlePage({ params }: PageProps) {
     headline: article.title,
     description: article.excerpt,
     datePublished: article.date,
-    author: { "@type": "Person", name: site.name },
+    dateModified: article.updated ?? article.date,
+    author: { "@id": `${site.url}/about#person` },
+    publisher: { "@id": `${site.url}/about#person` },
+    keywords: getArticleKeywords(article).join(", "),
+    articleSection: article.category,
     image: `${site.url}/assets/surajjkofficial-png.png`,
-    mainEntityOfPage: `${site.url}/growth-logs/${article.slug}`
+    mainEntityOfPage: `${site.url}/growth-logs/${article.slug}`,
+    inLanguage: "en-IN"
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
+      { "@type": "ListItem", position: 2, name: "Growth Logs", item: `${site.url}/growth-logs` },
+      { "@type": "ListItem", position: 3, name: article.title, item: `${site.url}/growth-logs/${article.slug}` }
+    ]
   };
 
   return (
@@ -61,6 +79,7 @@ export default function ArticlePage({ params }: PageProps) {
       <ArticleBody article={article} related={related} />
       <ArticleFooter article={article} articles={articles} related={related} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
     </>
   );
 }

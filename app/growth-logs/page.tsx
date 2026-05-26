@@ -3,6 +3,7 @@ import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { FeaturedArticle } from "@/components/blog/FeaturedArticle";
 import { NewsletterCTA } from "@/components/blog/NewsletterCTA";
 import { getAllArticles, getFeaturedArticle } from "@/lib/articles";
+import site from "@/data/site.json";
 
 export const metadata: Metadata = {
   title: "Growth Logs",
@@ -13,6 +14,25 @@ export const metadata: Metadata = {
 export default function GrowthLogsPage() {
   const articles = getAllArticles();
   const featured = getFeaturedArticle();
+  const blogJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${site.url}/growth-logs#blog`,
+    name: "Growth Logs",
+    description: "SEO, AI workflow, digital marketing, career, and build notes by Suraj Kumar Chandravanshi.",
+    url: `${site.url}/growth-logs`,
+    author: { "@id": `${site.url}/about#person` },
+    publisher: { "@id": `${site.url}/about#person` },
+    inLanguage: "en-IN",
+    blogPost: articles.map((article) => ({
+      "@type": "BlogPosting",
+      headline: article.title,
+      url: `${site.url}/growth-logs/${article.slug}`,
+      datePublished: article.date,
+      dateModified: article.updated ?? article.date,
+      description: article.excerpt
+    }))
+  };
 
   return (
     <>
@@ -27,6 +47,7 @@ export default function GrowthLogsPage() {
       <FeaturedArticle article={featured} />
       <CategoryFilter articles={articles.filter((article) => !article.featured)} />
       <NewsletterCTA />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
     </>
   );
 }

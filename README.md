@@ -20,14 +20,41 @@ npm run start
 
 ## How To Publish A New Blog Post In 5 Minutes
 
-1. Open `data/articles.json`.
-2. Copy one existing article object.
-3. Paste it at the top of the array.
-4. Change `slug`, `title`, `category`, `emoji`, `date`, `dateFormatted`, `readTime`, `excerpt`, and `content`.
-5. Write the article body as Markdown in the `content` field.
-6. Save, commit, and push. Vercel deploys the new article automatically.
+1. Copy `content/growth-log-template.md` and rename it, for example `content/my-seo-case-study.md`.
+2. Edit the fields between the `---` lines: `title`, `category`, `excerpt`, `date`, `readTime`, and `featured`.
+3. Write the article below the second `---` using Markdown headings like `## Quick Summary`.
+4. Run:
+
+```bash
+npm run new:post -- content/my-seo-case-study.md
+```
+
+5. Preview locally:
+
+```bash
+npm run dev
+```
+
+6. Commit and push. Vercel deploys the new Growth Log automatically.
 
 No HTML, CSS, or React component changes are needed for a new Growth Log.
+
+## How To Edit An Existing Growth Log
+
+1. Open `data/articles.json`.
+2. Search for the article `slug`, for example `seo-ranking-case-study`.
+3. Edit `title`, `excerpt`, `content`, `date`, `updated`, `readTime`, `featured`, or `keywords`.
+4. Keep `slug` unchanged unless you also want the public URL to change.
+5. Run `npm run build` before pushing.
+
+## Growth Log SEO Writing Checklist
+
+- Start with `## Quick Summary` so readers and AI answer engines can understand the article fast.
+- Use descriptive headings that match real questions people search.
+- Add original examples, numbers, screenshots, or lessons from your own work.
+- Keep one clear idea per section.
+- Add `keywords` in `data/articles.json` when the article targets a specific topic cluster.
+- Use `updated` when you refresh an old article so the sitemap and schema show the correct modified date.
 
 ## Design System
 
