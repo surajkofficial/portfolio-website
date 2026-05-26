@@ -12,23 +12,23 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Suraj Kumar Chandravanshi — SEO & Digital Marketing Specialist",
+    default: "Suraj Kumar Chandravanshi — Freelance SEO Expert | Delhi, India",
     template: "%s | Suraj Kumar Chandravanshi"
   },
-  description: site.description,
+  description: "Hire Suraj Kumar Chandravanshi, a freelance SEO expert in Delhi helping brands grow organic traffic, leads, and revenue across India, Germany, UAE, and Australia. Book a strategy call.",
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     url: site.url,
-    title: "Suraj Kumar Chandravanshi — SEO & Digital Marketing Specialist",
-    description: site.description,
+    title: "Suraj Kumar Chandravanshi — Freelance SEO Expert | Delhi, India",
+    description: "Hire Suraj Kumar Chandravanshi, a freelance SEO expert in Delhi helping brands grow organic traffic, leads, and revenue across India, Germany, UAE, and Australia.",
     images: [{ url: "/assets/surajjkofficial-png.png", width: 1200, height: 630, alt: "Suraj Kumar Chandravanshi" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Suraj Kumar Chandravanshi — SEO & Digital Marketing Specialist",
-    description: site.description,
+    title: "Suraj Kumar Chandravanshi — Freelance SEO Expert | Delhi, India",
+    description: "Freelance SEO expert in Delhi helping brands grow across India, Germany, UAE, and Australia.",
     images: ["/assets/surajjkofficial-png.png"]
   },
   icons: {
@@ -44,12 +44,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@id": `${site.url}/about#person`,
     name: site.name,
     alternateName: site.shortName,
-    jobTitle: site.title,
+    jobTitle: "Freelance SEO Expert",
     url: site.url,
     email: `mailto:${site.email}`,
     telephone: site.phone,
     image: `${site.url}${site.image}`,
-    description: site.description,
+    description: "Delhi-based freelance SEO expert helping brands improve organic visibility, leads, and content performance across India, Germany, UAE, and Australia.",
     knowsAbout: ["SEO", "Google Ads", "Meta Ads", "content strategy", "AI marketing workflows", "technical SEO"],
     address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
     sameAs: [site.linkedin, site.instagram]
@@ -60,13 +60,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@id": `${site.url}/#website`,
     name: site.name,
     url: site.url,
-    description: site.description,
+    description: "Freelance SEO, digital marketing, and Growth Logs by Suraj Kumar Chandravanshi.",
     publisher: { "@id": `${site.url}/about#person` },
     inLanguage: "en-IN"
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: site.url }
+    ]
   };
 
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+      </head>
       <body>
         <a className="skip-link" href="#main">Skip to main content</a>
         <Navbar />
@@ -75,6 +86,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppButton />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       </body>
     </html>
   );

@@ -44,10 +44,11 @@ export function Hero() {
         <div className="relative rounded-2xl bg-white p-3 shadow-card">
           <Image
             src="/assets/surajjkofficial-png.png"
-            alt="Suraj Kumar Chandravanshi, SEO and Digital Marketing Specialist"
+            alt="Suraj Kumar Chandravanshi, freelance SEO expert in Delhi helping brands grow in India, Germany, UAE, and Australia"
             width={760}
             height={920}
             priority
+            sizes="(min-width: 1024px) 470px, (min-width: 640px) 420px, 92vw"
             className="aspect-[4/5] rounded-2xl object-cover object-[center_18%]"
           />
         </div>
