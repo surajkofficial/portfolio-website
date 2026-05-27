@@ -3,15 +3,28 @@ import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { FeaturedArticle } from "@/components/blog/FeaturedArticle";
 import { NewsletterCTA } from "@/components/blog/NewsletterCTA";
 import { getAllArticles, getFeaturedArticle } from "@/lib/articles";
-import { languageAlternates } from "@/lib/seo";
+import { canonicalUrl, languageAlternates, pageSeo, seoDefaults } from "@/lib/seo";
 import site from "@/data/site.json";
 
 export const metadata: Metadata = {
-  title: { absolute: "Growth Logs | SEO & AI Notes" },
-  description: "Growth Logs by Suraj Kumar Chandravanshi: notes, systems, experiments, and lessons from AI, SEO, digital marketing, and building publicly.",
+  title: { absolute: pageSeo.growthLogs.title },
+  description: pageSeo.growthLogs.description,
   alternates: {
-    canonical: "/growth-logs",
+    canonical: canonicalUrl(pageSeo.growthLogs.path),
     languages: languageAlternates("/growth-logs")
+  },
+  openGraph: {
+    type: "website",
+    url: canonicalUrl(pageSeo.growthLogs.path),
+    title: pageSeo.growthLogs.title,
+    description: pageSeo.growthLogs.description,
+    images: [{ url: seoDefaults.defaultImage, width: 1200, height: 630, alt: "Growth Logs by Suraj Kumar Chandravanshi" }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageSeo.growthLogs.title,
+    description: pageSeo.growthLogs.description,
+    images: [seoDefaults.defaultImage]
   }
 };
 

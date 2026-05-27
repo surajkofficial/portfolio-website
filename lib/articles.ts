@@ -46,17 +46,6 @@ export function getArticleKeywords(article: Article) {
   ];
 }
 
-export function getArticleSeoTitle(article: Article) {
-  const title = article.title
-    .replace(/\s*\([^)]*\)/g, "")
-    .replace(/^The\s+/i, "")
-    .replace(/\s+Nobody Talks About$/i, "")
-    .replace(/\s+That Actually Save Me Time as a Digital Marketer$/i, "")
-    .replace(/\s+Before Every Campaign$/i, "");
-
-  return title.length <= 58 ? title : `${title.slice(0, 55).trim()}...`;
-}
-
 export function getRelatedArticles(article: Article, limit = 3) {
   return getAllArticles()
     .filter((item) => item.slug !== article.slug)

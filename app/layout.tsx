@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import site from "@/data/site.json";
-import { languageAlternates } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl, languageAlternates, organizationJsonLd, pageSeo, seoDefaults } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
@@ -13,27 +13,27 @@ const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakart
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Suraj Kumar Chandravanshi — Freelance SEO Expert | Delhi, India",
+    default: pageSeo.home.title,
     template: "%s | Suraj Kumar Chandravanshi"
   },
-  description: "Hire Suraj Kumar Chandravanshi, a freelance SEO expert in Delhi helping brands grow organic traffic, leads, and revenue across India, Germany, UAE, and Australia. Book a strategy call.",
+  description: pageSeo.home.description,
   alternates: {
-    canonical: "/",
+    canonical: canonicalUrl(pageSeo.home.path),
     languages: languageAlternates("/")
   },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    url: site.url,
-    title: "Suraj Kumar Chandravanshi — Freelance SEO Expert | Delhi, India",
-    description: "Hire Suraj Kumar Chandravanshi, a freelance SEO expert in Delhi helping brands grow organic traffic, leads, and revenue across India, Germany, UAE, and Australia.",
-    images: [{ url: "/assets/surajjkofficial-png.png", width: 1200, height: 630, alt: "Suraj Kumar Chandravanshi" }]
+    url: canonicalUrl(pageSeo.home.path),
+    title: pageSeo.home.title,
+    description: pageSeo.home.description,
+    images: [{ url: seoDefaults.defaultImage, width: 1200, height: 630, alt: "Suraj Kumar Chandravanshi" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Suraj Kumar Chandravanshi — Freelance SEO Expert | Delhi, India",
-    description: "Freelance SEO expert in Delhi helping brands grow across India, Germany, UAE, and Australia.",
-    images: ["/assets/surajjkofficial-png.png"]
+    title: pageSeo.home.title,
+    description: pageSeo.home.description,
+    images: [seoDefaults.defaultImage]
   },
   icons: {
     icon: "/assets/favicon.svg",
@@ -63,25 +63,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     ],
     availableLanguage: ["English", "Hindi"],
     address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
-    sameAs: [site.linkedin, site.instagram]
+    sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit]
   };
   const websiteJsonLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${site.url}/#website`,
+    "@id": seoDefaults.websiteId,
     name: site.name,
     url: site.url,
     description: "Freelance SEO, digital marketing, and Growth Logs by Suraj Kumar Chandravanshi.",
-    publisher: { "@id": `${site.url}/about#person` },
+    publisher: { "@id": seoDefaults.organizationId },
     inLanguage: "en-IN"
   };
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url }
-    ]
-  };
+  const organization = organizationJsonLd();
+  const breadcrumbs = breadcrumbJsonLd([{ name: "Home", path: "/" }]);
 
   return (
     <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
@@ -97,7 +92,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <WhatsAppButton />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
       </body>
     </html>
   );

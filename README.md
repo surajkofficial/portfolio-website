@@ -47,6 +47,18 @@ No HTML, CSS, or React component changes are needed for a new Growth Log.
 4. Keep `slug` unchanged unless you also want the public URL to change.
 5. Run `npm run build` before pushing.
 
+## IndexNow
+
+The site has an IndexNow key at `/7b8f4d6a9c2e41f0a5d3b6c8e9f10234.txt`.
+
+After publishing or editing posts, you can notify IndexNow manually:
+
+```bash
+npm run submit:indexnow
+```
+
+Production builds also run a safe post-build submission. If IndexNow is temporarily unavailable, the build continues.
+
 ## Growth Log SEO Writing Checklist
 
 - Start with `## Quick Summary` so readers and AI answer engines can understand the article fast.

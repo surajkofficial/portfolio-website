@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleFooter } from "@/components/article/ArticleFooter";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
-import { getAllArticles, getArticleBySlug, getArticleKeywords, getArticleSeoTitle, getRelatedArticles } from "@/lib/articles";
-import { languageAlternates } from "@/lib/seo";
+import { getAllArticles, getArticleBySlug, getArticleKeywords, getRelatedArticles } from "@/lib/articles";
+import { articleSeoDescription, articleSeoTitle, breadcrumbJsonLd, canonicalUrl, languageAlternates, seoDefaults } from "@/lib/seo";
 import site from "@/data/site.json";
 
 export { generateStaticParams } from "./generateStaticParams";
@@ -18,30 +18,30 @@ export function generateMetadata({ params }: PageProps): Metadata {
   if (!article) return {};
 
   return {
-    title: { absolute: getArticleSeoTitle(article) },
-    description: article.excerpt,
+    title: { absolute: articleSeoTitle(article) },
+    description: articleSeoDescription(article),
     keywords: getArticleKeywords(article),
     alternates: {
-      canonical: `/growth-logs/${article.slug}`,
+      canonical: canonicalUrl(`/growth-logs/${article.slug}`),
       languages: languageAlternates(`/growth-logs/${article.slug}`)
     },
     openGraph: {
       type: "article",
-      title: article.title,
-      description: article.excerpt,
-      url: `${site.url}/growth-logs/${article.slug}`,
+      title: articleSeoTitle(article),
+      description: articleSeoDescription(article),
+      url: canonicalUrl(`/growth-logs/${article.slug}`),
       publishedTime: article.date,
       modifiedTime: article.updated ?? article.date,
       authors: [site.name],
       section: article.category,
       tags: getArticleKeywords(article),
-      images: [{ url: "/assets/surajjkofficial-png.png", width: 1200, height: 630, alt: article.title }]
+      images: [{ url: seoDefaults.defaultImage, width: 1200, height: 630, alt: article.title }]
     },
     twitter: {
       card: "summary_large_image",
-      title: article.title,
-      description: article.excerpt,
-      images: ["/assets/surajjkofficial-png.png"]
+      title: articleSeoTitle(article),
+      description: articleSeoDescription(article),
+      images: [seoDefaults.defaultImage]
     }
   };
 }
@@ -54,28 +54,26 @@ export default function ArticlePage({ params }: PageProps) {
   const related = getRelatedArticles(article);
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Article",
+    "@type": "BlogPosting",
+    "@id": `${canonicalUrl(`/growth-logs/${article.slug}`)}#blogposting`,
     headline: article.title,
-    description: article.excerpt,
+    description: articleSeoDescription(article),
     datePublished: article.date,
     dateModified: article.updated ?? article.date,
-    author: { "@id": `${site.url}/about#person` },
-    publisher: { "@id": `${site.url}/about#person` },
+    author: { "@id": seoDefaults.authorId },
+    publisher: { "@id": seoDefaults.organizationId },
     keywords: getArticleKeywords(article).join(", "),
     articleSection: article.category,
-    image: `${site.url}/assets/surajjkofficial-png.png`,
-    mainEntityOfPage: `${site.url}/growth-logs/${article.slug}`,
+    image: seoDefaults.defaultImage,
+    mainEntityOfPage: canonicalUrl(`/growth-logs/${article.slug}`),
+    url: canonicalUrl(`/growth-logs/${article.slug}`),
     inLanguage: "en-IN"
   };
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: site.url },
-      { "@type": "ListItem", position: 2, name: "Growth Logs", item: `${site.url}/growth-logs` },
-      { "@type": "ListItem", position: 3, name: article.title, item: `${site.url}/growth-logs/${article.slug}` }
-    ]
-  };
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "Growth Logs", path: "/growth-logs" },
+    { name: article.title, path: `/growth-logs/${article.slug}` }
+  ]);
 
   return (
     <>
@@ -83,7 +81,7 @@ export default function ArticlePage({ params }: PageProps) {
       <ArticleBody article={article} related={related} />
       <ArticleFooter article={article} articles={articles} related={related} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     </>
   );
 }

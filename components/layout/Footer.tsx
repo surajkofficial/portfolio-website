@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Linkedin, Instagram } from "lucide-react";
+import { Instagram, Linkedin, Mail, MessageCircle, Twitter } from "lucide-react";
 import site from "@/data/site.json";
 
 export function Footer() {
@@ -18,11 +18,17 @@ export function Footer() {
         </nav>
 
         <div className="flex gap-3 lg:justify-end">
-          <a aria-label="LinkedIn" href={site.linkedin} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
+          <a aria-label="LinkedIn" href={site.linkedin} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
             <Linkedin size={18} />
           </a>
-          <a aria-label="Instagram" href={site.instagram} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
+          <a aria-label="Instagram" href={site.instagram} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
             <Instagram size={18} />
+          </a>
+          <a aria-label="X" href={site.twitter} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
+            <Twitter size={18} />
+          </a>
+          <a aria-label="Reddit" href={site.reddit} target="_blank" rel="noreferrer" className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
+            <MessageCircle size={18} />
           </a>
           <a aria-label="Email" href={`mailto:${site.email}`} className="grid h-11 w-11 place-items-center rounded-full border border-white/15 hover:bg-white/10">
             <Mail size={18} />

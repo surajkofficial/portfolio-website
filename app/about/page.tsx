@@ -4,14 +4,27 @@ import { MainContent } from "@/components/about/MainContent";
 import { Sidebar } from "@/components/about/Sidebar";
 import { Button } from "@/components/ui/Button";
 import site from "@/data/site.json";
-import { languageAlternates } from "@/lib/seo";
+import { canonicalUrl, languageAlternates, pageSeo, seoDefaults } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: { absolute: "About Suraj | SEO Expert Delhi" },
-  description: "About Suraj Kumar Chandravanshi, a Delhi-based SEO and Digital Marketing Specialist open to relocation, full-time roles, and freelance projects.",
+  title: { absolute: pageSeo.about.title },
+  description: pageSeo.about.description,
   alternates: {
-    canonical: "/about",
+    canonical: canonicalUrl(pageSeo.about.path),
     languages: languageAlternates("/about")
+  },
+  openGraph: {
+    type: "profile",
+    url: canonicalUrl(pageSeo.about.path),
+    title: pageSeo.about.title,
+    description: pageSeo.about.description,
+    images: [{ url: seoDefaults.defaultImage, width: 1200, height: 630, alt: site.name }]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: pageSeo.about.title,
+    description: pageSeo.about.description,
+    images: [seoDefaults.defaultImage]
   }
 };
 

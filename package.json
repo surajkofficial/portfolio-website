@@ -5,9 +5,11 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/submit-indexnow.mjs --silent",
     "start": "next start",
     "lint": "next lint",
-    "new:post": "node scripts/add-growth-log.mjs"
+    "new:post": "node scripts/add-growth-log.mjs",
+    "submit:indexnow": "node scripts/submit-indexnow.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.15",
