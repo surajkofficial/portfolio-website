@@ -20,9 +20,21 @@ npm run start
 
 ## How To Publish A New Blog Post In 5 Minutes
 
+Beginner method:
+
+1. Open `content/WRITE_YOUR_BLOG_HERE.md`.
+2. Replace the sample text with your post.
+3. Save the file.
+4. Double-click `POST_GROWTH_LOG.bat`.
+5. Type `Y` when it asks if you want to publish online.
+
+Detailed guide: `BLOG_POSTING_FOR_BEGINNERS.md`.
+
+Developer method:
+
 1. Copy `content/growth-log-template.md` and rename it, for example `content/my-seo-case-study.md`.
-2. Edit the fields between the `---` lines: `title`, `category`, `excerpt`, `date`, `readTime`, and `featured`.
-3. Write the article below the second `---` using Markdown headings like `## Quick Summary`.
+2. Edit the fields between the `---` lines.
+3. Write the article below the second `---`.
 4. Run:
 
 ```bash

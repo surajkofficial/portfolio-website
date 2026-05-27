@@ -34,6 +34,11 @@ const components: Components = {
     }
 
     return <p>{decorateMetrics(text)}</p>;
+  },
+  img({ src, alt }) {
+    // Markdown images are author-controlled article assets and load lazily below the header.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={src ?? ""} alt={alt ?? ""} loading="lazy" decoding="async" />;
   }
 };
 
