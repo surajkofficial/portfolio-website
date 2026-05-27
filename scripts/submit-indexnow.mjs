@@ -6,7 +6,7 @@ const site = JSON.parse(fs.readFileSync(path.join(root, "data", "site.json"), "u
 const articles = JSON.parse(fs.readFileSync(path.join(root, "data", "articles.json"), "utf8"));
 const key = "7b8f4d6a9c2e41f0a5d3b6c8e9f10234";
 const host = new URL(site.url).host;
-const keyLocation = `${site.url}/${key}.txt`;
+const keyLocation = `${site.url}/indexnow-key.txt`;
 const silent = process.argv.includes("--silent");
 const paths = [
   "/",

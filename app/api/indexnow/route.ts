@@ -3,7 +3,7 @@ import { getIndexableUrls } from "@/lib/site-urls";
 import site from "@/data/site.json";
 
 const indexNowKey = "7b8f4d6a9c2e41f0a5d3b6c8e9f10234";
-const keyLocation = `${site.url}/${indexNowKey}.txt`;
+const keyLocation = `${site.url}/indexnow-key.txt`;
 
 export async function POST(request: Request) {
   const configuredSecret = process.env.INDEXNOW_SECRET;

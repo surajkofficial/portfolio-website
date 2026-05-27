@@ -49,7 +49,7 @@ No HTML, CSS, or React component changes are needed for a new Growth Log.
 
 ## IndexNow
 
-The site has an IndexNow key at `/7b8f4d6a9c2e41f0a5d3b6c8e9f10234.txt`.
+The site has an IndexNow key at `/indexnow-key.txt`.
 
 After publishing or editing posts, you can notify IndexNow manually:
 
