@@ -16,7 +16,19 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => ({}));
-  const urlList = Array.isArray(body.urls) && body.urls.length ? body.urls : getIndexableUrls();
+  const submittedUrls: string[] = Array.isArray(body.urls) && body.urls.length ? body.urls : getIndexableUrls();
+  const allowedHost = new URL(site.url).host;
+  const urlList = submittedUrls.filter((url) => {
+    try {
+      return new URL(url).host === allowedHost;
+    } catch {
+      return false;
+    }
+  });
+
+  if (!urlList.length) {
+    return NextResponse.json({ ok: false, error: "No valid site URLs submitted" }, { status: 400 });
+  }
 
   const response = await fetch("https://api.indexnow.org/IndexNow", {
     method: "POST",
