@@ -16,8 +16,14 @@ export function ServicePage({ service }: { service: ServicePageType }) {
     description: service.description,
     serviceType: service.label,
     url: serviceUrl,
+    mainEntityOfPage: serviceUrl,
     provider: { "@id": seoDefaults.authorId },
-    areaServed: ["India", "Germany", "Australia", "UAE"],
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "Germany" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "United Arab Emirates" }
+    ],
     offers: {
       "@type": "Offer",
       url: serviceUrl,
@@ -30,9 +36,21 @@ export function ServicePage({ service }: { service: ServicePageType }) {
   };
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },
-    { name: "Services", path: "/#services" },
     { name: service.label, path: `/services/${service.slug}` }
   ]);
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${serviceUrl}#faq`,
+    mainEntity: service.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer
+      }
+    }))
+  };
 
   return (
     <>
@@ -161,6 +179,7 @@ export function ServicePage({ service }: { service: ServicePageType }) {
       </section>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     </>
   );

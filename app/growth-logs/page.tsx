@@ -3,15 +3,14 @@ import { CategoryFilter } from "@/components/blog/CategoryFilter";
 import { FeaturedArticle } from "@/components/blog/FeaturedArticle";
 import { NewsletterCTA } from "@/components/blog/NewsletterCTA";
 import { getAllArticles, getFeaturedArticle } from "@/lib/articles";
-import { canonicalUrl, languageAlternates, pageSeo, seoDefaults } from "@/lib/seo";
+import { canonicalUrl, pageSeo, seoDefaults } from "@/lib/seo";
 import site from "@/data/site.json";
 
 export const metadata: Metadata = {
   title: { absolute: pageSeo.growthLogs.title },
   description: pageSeo.growthLogs.description,
   alternates: {
-    canonical: canonicalUrl(pageSeo.growthLogs.path),
-    languages: languageAlternates("/growth-logs")
+    canonical: canonicalUrl(pageSeo.growthLogs.path)
   },
   openGraph: {
     type: "website",

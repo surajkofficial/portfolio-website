@@ -4,14 +4,13 @@ import { MainContent } from "@/components/about/MainContent";
 import { Sidebar } from "@/components/about/Sidebar";
 import { Button } from "@/components/ui/Button";
 import site from "@/data/site.json";
-import { breadcrumbJsonLd, canonicalUrl, languageAlternates, pageSeo, seoDefaults } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl, pageSeo, seoDefaults } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: pageSeo.about.title },
   description: pageSeo.about.description,
   alternates: {
-    canonical: canonicalUrl(pageSeo.about.path),
-    languages: languageAlternates("/about")
+    canonical: canonicalUrl(pageSeo.about.path)
   },
   openGraph: {
     type: "profile",

@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import site from "@/data/site.json";
-import { canonicalUrl, languageAlternates, organizationJsonLd, pageSeo, seoDefaults } from "@/lib/seo";
+import { canonicalUrl, organizationJsonLd, pageSeo, seoDefaults } from "@/lib/seo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
@@ -18,8 +18,7 @@ export const metadata: Metadata = {
   },
   description: pageSeo.home.description,
   alternates: {
-    canonical: canonicalUrl(pageSeo.home.path),
-    languages: languageAlternates("/")
+    canonical: canonicalUrl(pageSeo.home.path)
   },
   robots: { index: true, follow: true },
   openGraph: {
@@ -43,11 +42,6 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const services = ["SEO", "Google Ads", "Meta Ads", "Content Strategy", "Social Media Marketing", "Analytics & Reporting", "Web & UI/UX Design"];
-  const serviceReviews = [
-    ["Rahul K.", "Suraj completely transformed our organic presence. In less than 6 months, we went from zero visibility to ranking for over 40 keywords in our category."],
-    ["Priya M.", "He brought our Google Ads CPA down significantly while actually increasing lead quality. His work connects platform mechanics with business context."],
-    ["Arjun S.", "Consistent, professional, and always data-driven. Suraj managed our social media and content calendar for a year, and engagement grew every month."]
-  ] as const;
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -57,8 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     jobTitle: "Freelance SEO Expert & Digital Marketing Specialist",
     url: site.url,
     image: `${site.url}${site.image}`,
-    email: `mailto:${site.email}`,
-    telephone: site.phone,
+    email: site.email,
+    telephone: "+919873922652",
     sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean),
     knowsAbout: ["SEO", "Technical SEO", "Google Ads", "Meta Ads", "Content Strategy", "Social Media Marketing", "WordPress", "GA4", "Ahrefs", "SEMrush", "Looker Studio", "Core Web Vitals", "Link Building", "E-E-A-T"],
     knowsLanguage: ["Hindi", "English", "German"],
@@ -71,23 +65,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     "@id": `${site.url}/#seo-digital-marketing-services`,
     name: "Suraj Kumar Chandravanshi — SEO & Digital Marketing Services",
     url: site.url,
-    image: `${site.url}${site.image}`,
+    image: seoDefaults.defaultImage,
+    email: site.email,
+    telephone: "+919873922652",
     provider: { "@id": `${site.url}/about#person` },
-    areaServed: ["India", "Germany", "Australia", "UAE"],
+    address: { "@type": "PostalAddress", addressLocality: "Delhi", addressCountry: "IN" },
+    areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "Germany" },
+      { "@type": "Country", name: "Australia" },
+      { "@type": "Country", name: "United Arab Emirates" }
+    ],
     serviceType: services,
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: 5,
-      reviewCount: 3,
-      bestRating: 5
-    },
-    review: serviceReviews.map(([name, reviewBody]) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name },
-      reviewBody,
-      reviewRating: { "@type": "Rating", ratingValue: 5, bestRating: 5 },
-      itemReviewed: { "@id": `${site.url}/#seo-digital-marketing-services` }
-    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "SEO and Digital Marketing Services",

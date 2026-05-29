@@ -16,7 +16,7 @@ export type ServicePage = {
 export const servicePages: ServicePage[] = [
   {
     slug: "seo-consultant-delhi",
-    title: "SEO Consultant Delhi | Freelance SEO Expert India — Suraj Chandravanshi",
+    title: "SEO Consultant Delhi | Freelance SEO Expert Suraj",
     description: "Hire a freelance SEO consultant in Delhi for technical SEO, keyword strategy, content planning, and organic growth across India and global markets.",
     h1: "SEO Consultant in Delhi — Organic Growth That Compounds",
     label: "SEO Consulting",
@@ -34,7 +34,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "google-ads-management-india",
-    title: "Google Ads Management India | PPC Expert Delhi — Suraj Chandravanshi",
+    title: "Google Ads Management India | Suraj Chandravanshi",
     description: "Google Ads management for Indian and global brands focused on cleaner tracking, stronger lead quality, lower CPA, and profitable campaign decisions.",
     h1: "Google Ads Management in India — ROAS-Focused, Data-Backed",
     label: "Google Ads",
@@ -52,7 +52,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "meta-ads-facebook-instagram",
-    title: "Meta Ads Expert India | Facebook & Instagram Ads — Suraj Chandravanshi",
+    title: "Meta Ads Expert India | Suraj Chandravanshi",
     description: "Meta Ads management for Facebook and Instagram campaigns built around creative testing, audience clarity, landing page fit, and measurable growth.",
     h1: "Meta Ads Management — Facebook & Instagram Campaigns That Convert",
     label: "Meta Ads",
@@ -70,7 +70,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "content-strategy-seo",
-    title: "SEO Content Strategy India | Content Marketing Expert — Suraj Chandravanshi",
+    title: "SEO Content Strategy India | Suraj Chandravanshi",
     description: "SEO content strategy for brands that need topic clusters, content briefs, editorial systems, internal links, and conversion-focused organic growth.",
     h1: "SEO Content Strategy — Editorial Systems That Rank and Convert",
     label: "Content Strategy",
@@ -88,7 +88,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "social-media-marketing",
-    title: "Social Media Marketing Delhi | Organic Social Expert — Suraj Chandravanshi",
+    title: "Social Media Marketing Delhi | Suraj Chandravanshi",
     description: "Organic social media marketing for LinkedIn, Instagram, and Facebook with content calendars, brand voice, community habits, and consistent growth.",
     h1: "Social Media Marketing — Consistent Growth Without the Noise",
     label: "Social Media",
@@ -106,7 +106,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "analytics-reporting-ga4",
-    title: "GA4 Analytics Setup India | Reporting Expert Delhi — Suraj Chandravanshi",
+    title: "GA4 Analytics Setup India | Suraj Chandravanshi",
     description: "GA4 analytics setup and reporting dashboards that connect SEO, paid ads, leads, conversions, and business decisions in one clean view.",
     h1: "Analytics & GA4 Reporting — Turn Data Into Decisions",
     label: "Analytics",
@@ -124,7 +124,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: "web-design-ui-ux-delhi",
-    title: "SEO-Friendly Web Design Delhi | UI/UX Expert — Suraj Chandravanshi",
+    title: "SEO-Friendly Web Design Delhi | Suraj Chandravanshi",
     description: "SEO-friendly web design and UI/UX improvements for Delhi and global brands focused on speed, clarity, conversion paths, and search visibility.",
     h1: "Web & UI/UX Design Delhi — Built for SEO and Conversions",
     label: "Web Design",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { canonicalUrl, languageAlternates, seoDefaults } from "@/lib/seo";
+import { canonicalUrl, seoDefaults } from "@/lib/seo";
 import { getServicePage } from "@/lib/services";
 
 export function buildServiceMetadata(slug: string): Metadata {
@@ -11,8 +11,7 @@ export function buildServiceMetadata(slug: string): Metadata {
     title: { absolute: service.title },
     description: service.description,
     alternates: {
-      canonical: canonicalUrl(path),
-      languages: languageAlternates(path)
+      canonical: canonicalUrl(path)
     },
     openGraph: {
       type: "website",

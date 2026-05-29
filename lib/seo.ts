@@ -10,24 +10,9 @@ export const seoDefaults = {
   websiteId: `${site.url}/#website`
 };
 
-export const internationalLanguages = {
-  "x-default": site.url,
-  "en-IN": site.url,
-  "en-AU": site.url,
-  "en-AE": site.url,
-  "en-DE": site.url
-};
-
 export function canonicalUrl(path = "") {
-  const cleanPath = path === "/" ? "" : path;
+  const cleanPath = path === "/" || path === "" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `${site.url}${cleanPath}`;
-}
-
-export function languageAlternates(path = "") {
-  const url = canonicalUrl(path);
-  return Object.fromEntries(
-    Object.keys(internationalLanguages).map((locale) => [locale, url])
-  );
 }
 
 export const pageSeo = {
@@ -38,7 +23,7 @@ export const pageSeo = {
   },
   about: {
     path: "/about",
-    title: "About Suraj Kumar Chandravanshi | SEO Specialist Delhi, India",
+    title: "About Suraj Chandravanshi | SEO Specialist Delhi",
     description: "Learn about Suraj Kumar Chandravanshi — 4+ years SEO & digital marketing expertise, real case studies, and a methodology built around measurable growth."
   },
   growthLogs: {
@@ -114,7 +99,12 @@ export function organizationJsonLd() {
     "@id": seoDefaults.organizationId,
     name: site.name,
     url: site.url,
-    logo: seoDefaults.defaultImage,
+    logo: {
+      "@type": "ImageObject",
+      url: seoDefaults.defaultImage,
+      width: 1200,
+      height: 630
+    },
     sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean)
   };
 }

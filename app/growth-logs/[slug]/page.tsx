@@ -4,7 +4,7 @@ import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleFooter } from "@/components/article/ArticleFooter";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
 import { getAllArticles, getArticleBySlug, getArticleKeywords, getRelatedArticles } from "@/lib/articles";
-import { articleSeoDescription, articleSeoTitle, blogPostingJsonLd, breadcrumbJsonLd, canonicalUrl, languageAlternates, seoDefaults } from "@/lib/seo";
+import { articleSeoDescription, articleSeoTitle, blogPostingJsonLd, breadcrumbJsonLd, canonicalUrl, seoDefaults } from "@/lib/seo";
 
 export { generateStaticParams } from "./generateStaticParams";
 
@@ -21,8 +21,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
     description: articleSeoDescription(article),
     keywords: getArticleKeywords(article),
     alternates: {
-      canonical: canonicalUrl(`/growth-logs/${article.slug}`),
-      languages: languageAlternates(`/growth-logs/${article.slug}`)
+      canonical: canonicalUrl(`/growth-logs/${article.slug}`)
     },
     openGraph: {
       type: "article",
