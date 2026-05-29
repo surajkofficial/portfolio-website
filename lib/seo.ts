@@ -33,18 +33,18 @@ export function languageAlternates(path = "") {
 export const pageSeo = {
   home: {
     path: "/",
-    title: "Suraj Chandravanshi | Freelance SEO Expert in Delhi",
-    description: "Hire Suraj Chandravanshi, a freelance SEO expert in Delhi helping brands grow organic traffic, leads, and revenue in India and global markets."
+    title: "Freelance SEO Expert Delhi | Suraj Kumar Chandravanshi",
+    description: "Hire Suraj, a Delhi-based SEO & digital marketing specialist with 4+ years. +340% traffic, -38% CPA. Available for India, Germany & Australia."
   },
   about: {
     path: "/about",
-    title: "About Suraj Chandravanshi | SEO Expert Delhi India",
-    description: "Meet Suraj Chandravanshi, a Delhi SEO and digital marketing specialist open to freelance, remote, relocation, and global growth projects worldwide."
+    title: "About Suraj Kumar Chandravanshi | SEO Specialist Delhi, India",
+    description: "Learn about Suraj Kumar Chandravanshi — 4+ years SEO & digital marketing expertise, real case studies, and a methodology built around measurable growth."
   },
   growthLogs: {
     path: "/growth-logs",
     title: "Growth Logs by Suraj | SEO, AI and Marketing Notes",
-    description: "Read practical Growth Logs on SEO, AI workflows, ads, content systems, and career lessons from Delhi marketer Suraj Chandravanshi online now."
+    description: "Suraj Kumar Chandravanshi's SEO blog India — real case studies, Google Ads experiments, and digital marketing lessons. Updated monthly."
   }
 } as const;
 
@@ -129,5 +129,33 @@ export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {
       name: item.name,
       item: canonicalUrl(item.path)
     }))
+  };
+}
+
+export function blogPostingJsonLd(article: Article) {
+  const url = canonicalUrl(`/growth-logs/${article.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#blogposting`,
+    headline: article.title,
+    description: articleSeoDescription(article),
+    datePublished: article.date,
+    dateModified: article.updated ?? article.date,
+    author: { "@id": seoDefaults.authorId },
+    publisher: { "@id": seoDefaults.organizationId },
+    image: seoDefaults.defaultImage,
+    mainEntityOfPage: url,
+    url,
+    inLanguage: "en-IN"
+  };
+}
+
+export function personReferenceJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": seoDefaults.authorId,
+    name: seoDefaults.siteName,
+    url: seoDefaults.baseUrl
   };
 }

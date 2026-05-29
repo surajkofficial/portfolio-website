@@ -1,11 +1,13 @@
 import { getAllArticles } from "@/lib/articles";
 import { canonicalUrl } from "@/lib/seo";
+import { servicePages } from "@/lib/services";
 
 export function getIndexablePaths() {
   return [
     "/",
     "/about",
     "/growth-logs",
+    ...servicePages.map((service) => `/services/${service.slug}`),
     ...getAllArticles().map((article) => `/growth-logs/${article.slug}`)
   ];
 }

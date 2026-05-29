@@ -18,7 +18,7 @@ export function Contact() {
     <section id="contact" className="section-padding site-container" aria-labelledby="contact-title">
       <Reveal className="max-w-3xl">
         <p className="label">Contact</p>
-        <h2 id="contact-title" className="heading-section mt-3 text-4xl md:text-5xl">Let&apos;s build something real.</h2>
+        <h2 id="contact-title" className="heading-section mt-3 text-4xl md:text-5xl">Hire a Freelance SEO Expert in Delhi — Let&apos;s Talk</h2>
         <p className="mt-4 text-lg text-secondary">Whether you need a full SEO strategy, a paid ads overhaul, or a long-term growth partner — I&apos;d like to hear what you&apos;re working on.</p>
       </Reveal>
       <div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">

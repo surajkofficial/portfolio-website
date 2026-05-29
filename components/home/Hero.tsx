@@ -5,8 +5,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import site from "@/data/site.json";
 
 export function Hero() {
-  const words = ["Digital", "Growth", "Built", "With"];
-
   return (
     <section className="site-container grid min-h-[calc(100svh-64px)] items-center gap-12 py-14 lg:grid-cols-[1.1fr_0.9fr] lg:py-20" aria-labelledby="hero-title">
       <Reveal>
@@ -14,20 +12,11 @@ export function Hero() {
           Delhi · Open to Relocate · 4+ Years
         </div>
         <h1 id="hero-title" className="heading-display mt-7 max-w-3xl text-[44px] text-primary sm:text-6xl lg:text-7xl xl:text-[80px]">
-          <span className="block">
-            {words.slice(0, 2).map((word) => (
-              <span key={word} className="mr-4 inline-block">{word}</span>
-            ))}
-          </span>
-          <span className="block">
-            {words.slice(2).map((word) => (
-              <span key={word} className="mr-4 inline-block">{word}</span>
-            ))}
-          </span>
-          <span className="block"> <em className="not-italic text-blue">Clarity</em> &amp; Strategy.</span>
+          <span className="block">Freelance <em className="not-italic text-blue">SEO Expert</em> </span>
+          <span className="block">in Delhi</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg leading-8 text-secondary">
-          SEO, Google Ads, Meta campaigns, and content systems — built for brands that want measurable growth, not marketing noise. Based in Delhi. Available worldwide.
+          I&apos;m Suraj Kumar Chandravanshi. I build SEO, Google Ads, Meta campaigns, and content systems for brands that want measurable growth, not marketing noise. Based in Delhi. Available worldwide.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Button href="/#contact">Work With Me <ArrowRight size={16} /></Button>

@@ -15,7 +15,7 @@ export function Experience() {
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <Reveal className="max-w-3xl">
           <p className="label">Experience</p>
-          <h2 id="experience-title" className="heading-section mt-3 text-4xl md:text-5xl">Where I&apos;ve done the work.</h2>
+          <h2 id="experience-title" className="heading-section mt-3 text-4xl md:text-5xl">4+ Years of Hands-On SEO & Digital Marketing Experience</h2>
           <p className="mt-4 text-lg text-secondary">4+ years across agency and independent engagements. Every role focused on one thing: results.</p>
         </Reveal>
         <Button href={site.cv} variant="secondary">Download CV <Download size={16} /></Button>

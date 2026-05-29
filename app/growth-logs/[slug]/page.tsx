@@ -4,8 +4,7 @@ import { ArticleBody } from "@/components/article/ArticleBody";
 import { ArticleFooter } from "@/components/article/ArticleFooter";
 import { ArticleHeader } from "@/components/article/ArticleHeader";
 import { getAllArticles, getArticleBySlug, getArticleKeywords, getRelatedArticles } from "@/lib/articles";
-import { articleSeoDescription, articleSeoTitle, breadcrumbJsonLd, canonicalUrl, languageAlternates, seoDefaults } from "@/lib/seo";
-import site from "@/data/site.json";
+import { articleSeoDescription, articleSeoTitle, blogPostingJsonLd, breadcrumbJsonLd, canonicalUrl, languageAlternates, seoDefaults } from "@/lib/seo";
 
 export { generateStaticParams } from "./generateStaticParams";
 
@@ -32,7 +31,7 @@ export function generateMetadata({ params }: PageProps): Metadata {
       url: canonicalUrl(`/growth-logs/${article.slug}`),
       publishedTime: article.date,
       modifiedTime: article.updated ?? article.date,
-      authors: [site.name],
+      authors: [seoDefaults.siteName],
       section: article.category,
       tags: getArticleKeywords(article),
       images: [{ url: seoDefaults.defaultImage, width: 1200, height: 630, alt: article.title }]
@@ -53,21 +52,9 @@ export default function ArticlePage({ params }: PageProps) {
   const articles = getAllArticles();
   const related = getRelatedArticles(article);
   const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "@id": `${canonicalUrl(`/growth-logs/${article.slug}`)}#blogposting`,
-    headline: article.title,
-    description: articleSeoDescription(article),
-    datePublished: article.date,
-    dateModified: article.updated ?? article.date,
-    author: { "@id": seoDefaults.authorId },
-    publisher: { "@id": seoDefaults.organizationId },
+    ...blogPostingJsonLd(article),
     keywords: getArticleKeywords(article).join(", "),
-    articleSection: article.category,
-    image: seoDefaults.defaultImage,
-    mainEntityOfPage: canonicalUrl(`/growth-logs/${article.slug}`),
-    url: canonicalUrl(`/growth-logs/${article.slug}`),
-    inLanguage: "en-IN"
+    articleSection: article.category
   };
   const breadcrumbs = breadcrumbJsonLd([
     { name: "Home", path: "/" },

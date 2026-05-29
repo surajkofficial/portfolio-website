@@ -27,7 +27,7 @@ export function Skills() {
       <div className="site-container grid gap-12 lg:grid-cols-[1fr_0.9fr]">
         <Reveal>
           <p className="label">Skills & Tools</p>
-          <h2 id="skills-title" className="heading-section mt-3 text-4xl md:text-5xl">The toolkit behind the results.</h2>
+          <h2 id="skills-title" className="heading-section mt-3 text-4xl md:text-5xl">Tools & Skills Behind the Results</h2>
           <p className="mt-4 text-lg text-secondary">
             Not a list of logos — these are the tools I use daily to plan, execute, and report on real campaigns.
           </p>

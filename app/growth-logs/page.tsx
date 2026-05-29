@@ -50,6 +50,21 @@ export default function GrowthLogsPage() {
       description: article.excerpt
     }))
   };
+  const collectionJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": `${site.url}/growth-logs#collection`,
+    name: "Growth Logs",
+    description: pageSeo.growthLogs.description,
+    url: canonicalUrl("/growth-logs"),
+    mainEntity: articles.map((article) => ({
+      "@type": "BlogPosting",
+      headline: article.title,
+      url: canonicalUrl(`/growth-logs/${article.slug}`),
+      datePublished: article.date,
+      dateModified: article.updated ?? article.date
+    }))
+  };
 
   return (
     <>
@@ -65,6 +80,7 @@ export default function GrowthLogsPage() {
       <CategoryFilter articles={articles.filter((article) => !article.featured)} />
       <NewsletterCTA />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />
     </>
   );
 }

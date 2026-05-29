@@ -4,7 +4,7 @@ import { MainContent } from "@/components/about/MainContent";
 import { Sidebar } from "@/components/about/Sidebar";
 import { Button } from "@/components/ui/Button";
 import site from "@/data/site.json";
-import { canonicalUrl, languageAlternates, pageSeo, seoDefaults } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl, languageAlternates, pageSeo, seoDefaults } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: { absolute: pageSeo.about.title },
@@ -29,6 +29,21 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const aboutPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": `${canonicalUrl("/about")}#aboutpage`,
+    name: pageSeo.about.title,
+    description: pageSeo.about.description,
+    url: canonicalUrl("/about"),
+    mainEntity: { "@id": seoDefaults.authorId },
+    inLanguage: "en-IN"
+  };
+  const breadcrumbs = breadcrumbJsonLd([
+    { name: "Home", path: "/" },
+    { name: "About", path: "/about" }
+  ]);
+
   return (
     <>
       <AboutHero />
@@ -45,6 +60,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutPageJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     </>
   );
 }

@@ -8,7 +8,7 @@ export function Work() {
     <section id="work" className="section-padding site-container" aria-labelledby="work-title">
       <Reveal className="max-w-3xl">
         <p className="label">Selected Work</p>
-        <h2 id="work-title" className="heading-section mt-3 text-4xl text-primary md:text-5xl">Results that speak for themselves.</h2>
+        <h2 id="work-title" className="heading-section mt-3 text-4xl text-primary md:text-5xl">SEO & Ads Case Studies — Real Campaigns, Real Numbers</h2>
         <p className="mt-4 text-lg text-secondary">Real campaigns, real numbers. Every case study represents a brand problem I was brought in to solve.</p>
       </Reveal>
 

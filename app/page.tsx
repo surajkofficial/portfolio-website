@@ -4,6 +4,7 @@ import { Contact } from "@/components/home/Contact";
 import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
 import { Services } from "@/components/home/Services";
+import { SeoGrowthBlocks } from "@/components/home/SeoGrowthBlocks";
 import { Stats } from "@/components/home/Stats";
 import { Work } from "@/components/home/Work";
 
@@ -17,6 +18,7 @@ export default function HomePage() {
       <Stats />
       <Work />
       <Services />
+      <SeoGrowthBlocks />
       <Experience />
       <Skills />
       <Testimonials />
