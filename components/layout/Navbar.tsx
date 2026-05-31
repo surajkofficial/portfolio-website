@@ -2,11 +2,42 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { BarChart3, ChevronDown, FileText, LayoutDashboard, Menu, Search, Share2, Target, TrendingUp, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import site from "@/data/site.json";
 import { Button } from "@/components/ui/Button";
-import { servicePages } from "@/lib/services";
+
+type MenuItem = {
+  label: string;
+  href: string;
+  text: string;
+  icon: typeof Search;
+  color: string;
+};
+
+const serviceGroups = [
+  {
+    title: "Growth strategy",
+    items: [
+      { label: "SEO Consulting", href: "/services/seo-consultant-delhi", text: "Technical audits, search intent, rankings, and organic growth.", icon: Search, color: "bg-[#ff6b4a] text-white" },
+      { label: "Google Ads", href: "/services/google-ads-management-india", text: "Cleaner search campaigns, CPA control, and ROAS reporting.", icon: TrendingUp, color: "bg-[#fbbc04] text-primary" },
+      { label: "Meta Ads", href: "/services/meta-ads-facebook-instagram", text: "Creative testing and paid social campaigns that convert.", icon: Target, color: "bg-[#9334e6] text-white" }
+    ]
+  },
+  {
+    title: "Execution systems",
+    items: [
+      { label: "Content Strategy", href: "/services/content-strategy-seo", text: "Topic clusters, content briefs, and internal link systems.", icon: FileText, color: "bg-[#34a853] text-white" },
+      { label: "Social Media", href: "/services/social-media-marketing", text: "Content calendars, brand voice, and organic publishing rhythm.", icon: Share2, color: "bg-[#1a73e8] text-white" },
+      { label: "Analytics & Web UX", href: "/services/analytics-reporting-ga4", text: "GA4 dashboards, CRO notes, and landing page clarity.", icon: BarChart3, color: "bg-[#d7e35f] text-primary" }
+    ]
+  }
+] satisfies Array<{ title: string; items: MenuItem[] }>;
+
+const mobileServices = [
+  ...serviceGroups.flatMap((group) => group.items),
+  { label: "Web & UI/UX", href: "/services/web-design-ui-ux-delhi", text: "SEO-friendly web design and conversion paths.", icon: LayoutDashboard, color: "bg-[#1f1f1f] text-white" }
+] satisfies MenuItem[];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -43,17 +74,36 @@ export function Navbar() {
                   <Link href={item.href} className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition hover:bg-[#e8f0fe] hover:text-blue ${servicesActive ? "bg-[#e8f0fe] text-blue" : ""}`}>
                     Services <ChevronDown size={14} />
                   </Link>
-                  <div className="invisible absolute left-1/2 top-full z-50 w-[360px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100">
-                    <div className="rounded-2xl border border-border bg-white p-3 shadow-card">
-                      <div className="grid gap-1">
-                        {servicePages.map((service) => (
-                          <Link key={service.slug} href={`/services/${service.slug}`} className="rounded-xl px-4 py-3 transition hover:bg-bg-alt">
-                            <span className="block text-sm font-extrabold text-primary">{service.label}</span>
-                            <span className="mt-0.5 block text-xs font-semibold leading-5 text-secondary">{service.description}</span>
-                          </Link>
-                        ))}
+                  <div className="invisible absolute left-1/2 top-full z-50 w-[680px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100">
+                    <div className="grid gap-5 rounded-2xl border border-border bg-white p-5 shadow-card md:grid-cols-2">
+                      {serviceGroups.map((group) => (
+                        <div key={group.title}>
+                          <p className="mb-4 text-xs font-black uppercase text-primary">{group.title}</p>
+                          <div className="grid gap-2">
+                            {group.items.map((service) => {
+                              const Icon = service.icon;
+                              return (
+                                <Link key={service.href} href={service.href} className="grid grid-cols-[40px_1fr] gap-3 rounded-xl p-3 transition hover:bg-bg-alt">
+                                  <span className={`grid h-9 w-9 place-items-center rounded-md ${service.color}`}><Icon size={18} /></span>
+                                  <span>
+                                    <span className="block text-sm font-extrabold text-primary">{service.label}</span>
+                                    <span className="mt-0.5 block text-xs font-semibold leading-5 text-secondary">{service.text}</span>
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                      <Link href="/services/web-design-ui-ux-delhi" className="col-span-full grid grid-cols-[40px_1fr_auto] items-center gap-3 rounded-xl bg-[#1f1f1f] p-4 text-white transition hover:bg-black">
+                        <span className="grid h-9 w-9 place-items-center rounded-md bg-white text-primary"><LayoutDashboard size={18} /></span>
+                        <span>
+                          <span className="block text-sm font-extrabold">Web & UI/UX Design</span>
+                          <span className="mt-0.5 block text-xs font-semibold leading-5 text-white/70">SEO-friendly pages, Core Web Vitals, and conversion-focused UX.</span>
+                        </span>
+                        <span className="text-xs font-black uppercase text-white/70">Explore</span>
+                      </Link>
                       </div>
-                    </div>
                   </div>
                 </div>
               );
@@ -90,12 +140,19 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-2 rounded-xl bg-bg-alt p-2">
-              {servicePages.map((service) => (
-                <Link key={service.slug} href={`/services/${service.slug}`} className="block rounded-lg px-3 py-3 text-sm font-bold text-secondary hover:bg-white hover:text-blue">
-                  {service.label}
-                </Link>
-              ))}
+            <div className="mt-2 grid gap-2 rounded-xl bg-bg-alt p-2">
+              {mobileServices.map((service) => {
+                const Icon = service.icon;
+                return (
+                  <Link key={service.href} href={service.href} className="grid grid-cols-[36px_1fr] gap-3 rounded-lg bg-white px-3 py-3 text-sm font-bold text-primary shadow-sm">
+                    <span className={`grid h-9 w-9 place-items-center rounded-md ${service.color}`}><Icon size={17} /></span>
+                    <span>
+                      <span className="block">{service.label}</span>
+                      <span className="mt-0.5 block text-xs font-semibold leading-5 text-secondary">{service.text}</span>
+                    </span>
+                  </Link>
+                );
+              })}
             </div>
             <Button href="/#contact" className="mt-3 w-full">Let&apos;s Talk</Button>
           </nav>
