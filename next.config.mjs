@@ -10,6 +10,28 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        source: "/index.html",
+        has: [
+          {
+            type: "host",
+            value: "www.surajkchandravanshi.vercel.app"
+          }
+        ],
+        destination: "https://surajkchandravanshi.vercel.app/",
+        permanent: true
+      },
+      {
+        source: "/home",
+        has: [
+          {
+            type: "host",
+            value: "www.surajkchandravanshi.vercel.app"
+          }
+        ],
+        destination: "https://surajkchandravanshi.vercel.app/",
+        permanent: true
+      },
+      {
         source: "/:path*",
         has: [
           {

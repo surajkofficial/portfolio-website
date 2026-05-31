@@ -7,15 +7,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ["Googlebot", "Bingbot", "GPTBot", "PerplexityBot", "ClaudeBot"],
         allow: "/",
-        disallow: ["/api/", "/_next/", "/assets/Suraj_Kumar_Chandravanshi_CV.pdf"]
+        disallow: ["/api/"]
       },
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/_next/", "/assets/Suraj_Kumar_Chandravanshi_CV.pdf"]
+        disallow: ["/api/"]
       }
     ],
-    sitemap: `${site.url}/sitemap.xml`,
-    host: site.url
+    sitemap: `${site.url}/sitemap.xml`
   };
 }

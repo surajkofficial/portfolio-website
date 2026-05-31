@@ -10,6 +10,13 @@ export const seoDefaults = {
   websiteId: `${site.url}/#website`
 };
 
+export const serviceAreaServed = [
+  { "@type": "Country", name: "India" },
+  { "@type": "Country", name: "Germany" },
+  { "@type": "Country", name: "Australia" },
+  { "@type": "Country", name: "United Arab Emirates" }
+] as const;
+
 export function canonicalUrl(path = "") {
   const cleanPath = path === "/" || path === "" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `${site.url}${cleanPath}`;
@@ -106,6 +113,102 @@ export function organizationJsonLd() {
       height: 630
     },
     sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean)
+  };
+}
+
+export function personJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": seoDefaults.authorId,
+    name: site.name,
+    alternateName: site.shortName,
+    jobTitle: "SEO & Digital Marketing Specialist",
+    description: "Delhi-based SEO and digital marketing specialist helping brands improve organic visibility, paid performance, content systems, and reporting.",
+    url: site.url,
+    image: seoDefaults.defaultImage,
+    email: site.email,
+    telephone: "+919873922652",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Delhi",
+      addressRegion: "Delhi",
+      addressCountry: "IN"
+    },
+    knowsAbout: [
+      "SEO",
+      "Technical SEO",
+      "Google Ads",
+      "Meta Ads",
+      "Content Strategy",
+      "Social Media Marketing",
+      "GA4",
+      "Search Console",
+      "Looker Studio"
+    ],
+    knowsLanguage: ["Hindi", "English", "German"],
+    sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean),
+    mainEntityOfPage: canonicalUrl("/")
+  };
+}
+
+export function professionalServiceJsonLd() {
+  const services = [
+    "SEO audits",
+    "Technical SEO",
+    "Google Ads management",
+    "Meta Ads management",
+    "SEO content strategy",
+    "Social media marketing",
+    "GA4 analytics reporting"
+  ];
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "@id": `${site.url}/#professional-service`,
+    name: "Suraj Kumar Chandravanshi SEO & Digital Marketing Services",
+    description: pageSeo.home.description,
+    url: site.url,
+    image: seoDefaults.defaultImage,
+    email: site.email,
+    telephone: "+919873922652",
+    priceRange: "$$",
+    founder: { "@id": seoDefaults.authorId },
+    employee: { "@id": seoDefaults.authorId },
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Delhi",
+      addressRegion: "Delhi",
+      addressCountry: "IN"
+    },
+    areaServed: serviceAreaServed,
+    serviceType: services,
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "SEO and Digital Marketing Services",
+      itemListElement: services.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service,
+          provider: { "@id": seoDefaults.authorId }
+        }
+      }))
+    }
+  };
+}
+
+export function websiteJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": seoDefaults.websiteId,
+    name: site.name,
+    url: site.url,
+    description: "Freelance SEO, digital marketing, and Growth Logs by Suraj Kumar Chandravanshi.",
+    publisher: { "@id": seoDefaults.organizationId },
+    inLanguage: "en-IN"
   };
 }
 

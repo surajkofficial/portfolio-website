@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
-import { breadcrumbJsonLd, canonicalUrl, seoDefaults } from "@/lib/seo";
+import { breadcrumbJsonLd, canonicalUrl, seoDefaults, serviceAreaServed } from "@/lib/seo";
 import { getServicePage, type ServicePage as ServicePageType } from "@/lib/services";
 import site from "@/data/site.json";
 
@@ -18,12 +18,7 @@ export function ServicePage({ service }: { service: ServicePageType }) {
     url: serviceUrl,
     mainEntityOfPage: serviceUrl,
     provider: { "@id": seoDefaults.authorId },
-    areaServed: [
-      { "@type": "Country", name: "India" },
-      { "@type": "Country", name: "Germany" },
-      { "@type": "Country", name: "Australia" },
-      { "@type": "Country", name: "United Arab Emirates" }
-    ],
+    areaServed: serviceAreaServed,
     offers: {
       "@type": "Offer",
       url: serviceUrl,
