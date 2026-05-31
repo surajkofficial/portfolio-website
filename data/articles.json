@@ -13,20 +13,7 @@
     "excerpt": "Most marketers use AI wrong — they let it do the thinking. Here's the exact system I use to stay in control while shipping 3x more content, better keyword targeting, and smarter competitor analysis.",
     "content": "## Introduction\n\nMost marketers use AI wrong. They ask for finished answers, paste the output, and slowly lose the thing that makes their work valuable: judgment. My approach is different. I use AI as a research assistant, structure builder, QA reviewer, and speed layer, but I keep the thinking, positioning, and final voice in my hands.\n\n## The Workflow I Actually Use\n\nI start with the business problem before opening any AI tool. Is the brand trying to rank for commercial keywords, reduce content gaps, improve internal links, or refresh old pages? Once the goal is clear, I feed AI a tight brief: audience, service, location, competitors, current page, target keyword, and the conversion action.\n\nThen I use AI for four tasks: clustering keyword ideas, finding missing subtopics, creating content outlines, and stress-testing the final draft. It saves hours because I am no longer staring at a blank page or manually comparing dozens of SERP patterns.\n\n💡 AI is most useful when the marketer already knows what good work looks like.\n\n## Where Human Judgment Stays\n\nI never let AI choose the final angle by itself. Search intent, brand tone, competitive positioning, and local trust signals still need a person. I review every suggestion against the SERP, Search Console data, and the brand's actual offer. If the recommendation does not help the reader make a decision, I cut it.\n\n## My 10x Prompt Structure\n\nEvery prompt includes context, role, constraints, expected output, and a quality bar. For example: I ask AI to behave like an SEO strategist, not a generic writer. I specify the target country, service page, keyword intent, reading level, and what the output must avoid.\n\n## The Result\n\nThis system helps me create cleaner briefs, faster content calendars, stronger internal linking plans, and better refresh strategies. The output is not magic. It is a workflow that lets me ship more without losing strategic control.\n\n✅ The goal is not to replace your voice. The goal is to remove repetitive work so your voice has more room to be useful."
   },
-  {
-    "slug": "seo-ranking-case-study",
-    "title": "The 90-Day SEO Experiment That Changed How I Think About Rankings",
-    "category": "SEO Journey",
-    "categoryColor": "#34a853",
-    "categoryBg": "#e6f4ea",
-    "emoji": "📈",
-    "date": "2025-04-28",
-    "dateFormatted": "Apr 28, 2025",
-    "readTime": "6 min read",
-    "featured": false,
-    "excerpt": "I tracked every variable across 3 client sites for 90 days. What actually moved the needle surprised me.",
-    "content": "## The Starting Point\n\nA Delhi-based e-commerce store was stuck on page 3 for its primary category keywords. Traffic existed, but the pages were not trusted enough to compete. The client wanted rankings, but the real issue was structure: thin category copy, weak internal links, inconsistent metadata, and no clear authority signals.\n\n## What I Changed\n\nI started with a full technical audit and a keyword map. Each priority page received a clearer title, stronger H1, improved intro copy, FAQ support, and internal links from relevant blogs and collection pages. I also created a list of competitor gaps and used that to plan content that answered buying questions better than the pages already ranking.\n\n## The 90-Day System\n\nThe experiment had three phases. Month one focused on cleanup and measurement. Month two focused on content depth and internal linking. Month three focused on authority signals and conversion refinement. I tracked impressions, ranking movement, clicks, and assisted revenue every week.\n\n📌 The biggest lesson: rankings improved fastest when technical cleanup and topical coverage happened together.\n\n## Results\n\nOrganic traffic increased by +340% over the measurement period. Fourteen target keywords moved into positions #1-3, and organic revenue rose by +280%. The win did not come from one tactic. It came from making every page easier for both Google and buyers to understand.\n\n## What I Would Repeat\n\nI would repeat the same sequence: fix crawl and structure first, then improve content, then build authority. SEO works better when every small improvement points in the same direction."
-  },
+ 
   {
     "slug": "building-this-portfolio",
     "title": "Building My Portfolio in Public: What I Learned Shipping Fast",
@@ -40,34 +27,6 @@
     "featured": false,
     "excerpt": "No frameworks, no templates. Just HTML, CSS, and a drive to ship something real from scratch.",
     "content": "## Why I Built It Publicly\n\nA portfolio is not only a design project. It is a clarity project. I wanted a place that explained what I do, what outcomes I care about, and how I think about marketing work.\n\n## What Shipping Fast Taught Me\n\nThe first version was not perfect. Some spacing was off, some typography choices needed discipline, and a few sections felt unfinished. But shipping made the problems visible. Once the site existed, I could improve it like a product instead of imagining it forever.\n\n## The Better System\n\nI now treat the portfolio like a living growth asset: update results, publish Growth Logs, improve SEO metadata, and test whether recruiters or clients can understand the value in less than a minute.\n\n✅ Done is not the opposite of premium. Done is the start of becoming premium."
-  },
-  {
-    "slug": "linkedin-content-system",
-    "title": "My LinkedIn Content System: 0 to Consistent in 30 Days",
-    "category": "LinkedIn & Branding",
-    "categoryColor": "#9334e6",
-    "categoryBg": "#f3e8fd",
-    "emoji": "💼",
-    "date": "2025-04-10",
-    "dateFormatted": "Apr 10, 2025",
-    "readTime": "7 min read",
-    "featured": false,
-    "excerpt": "The exact 3-step process I use to write, schedule, and repurpose LinkedIn content without burning out.",
-    "content": "## The Problem\n\nMost people do not fail at LinkedIn because they lack ideas. They fail because they do not have a repeatable system. I wanted a process that made consistency realistic while keeping the writing personal.\n\n## My Three Buckets\n\nI write from three buckets: lessons from client work, breakdowns of marketing systems, and personal career notes. This keeps the feed balanced between proof, teaching, and personality.\n\n## Weekly Operating Rhythm\n\nOn Monday I collect raw notes. On Tuesday I turn three notes into drafts. On Wednesday I edit for clarity. The rest of the week is for publishing, replying, and saving comments that might become future posts.\n\n📌 The system works because it starts from real work, not empty motivation."
-  },
-  {
-    "slug": "meta-ads-learnings",
-    "title": "What 6 Months of Meta Ads Taught Me About Attention",
-    "category": "AI Workflows",
-    "categoryColor": "#1a73e8",
-    "categoryBg": "#e8f0fe",
-    "emoji": "🎯",
-    "date": "2025-03-29",
-    "dateFormatted": "Mar 29, 2025",
-    "readTime": "9 min read",
-    "featured": false,
-    "excerpt": "Budget isn't the issue. Creative is. Here's how I changed my entire ad framework after losing $800.",
-    "content": "## The Expensive Lesson\n\nWhen campaigns underperform, it is tempting to blame the budget. But after reviewing six months of Meta Ads work, I learned that weak creative wastes money faster than small budgets do.\n\n## What Changed\n\nI stopped starting with targeting and started with attention. The first three seconds of a creative now answer one question: why should someone stop scrolling? Hooks, proof, contrast, and clear offers matter more than clever copy.\n\n## My New Review Checklist\n\nBefore launch I check the visual hook, the promise, the audience fit, the landing page match, and the first comment or caption. If those elements are unclear, the campaign is not ready.\n\n⚠️ Scaling a weak ad only scales confusion."
   },
   {
     "slug": "freelancing-to-agency",
