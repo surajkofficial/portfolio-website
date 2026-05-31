@@ -57,20 +57,6 @@
     "content": "## Step 1: Understand the Business\n\nI never begin with tools. I begin with the offer, audience, location, margins, and sales process. Keywords only matter when they connect to business value.\n\n## Step 2: Map Intent\n\nEvery keyword is grouped into informational, commercial, transactional, or navigational intent. This prevents blog topics from competing with service pages.\n\n## Step 3: Prioritize Opportunity\n\nI compare volume, difficulty, SERP type, current ranking, and conversion potential. The best keyword is not always the biggest keyword.\n\n## Step 4: Build the Page Plan\n\nEach chosen keyword gets a page type, content angle, internal link plan, and measurement note."
   },
   {
-    "slug": "notion-system-for-marketers",
-    "title": "The Notion System That Runs My Entire Marketing Operation",
-    "category": "Build Logs",
-    "categoryColor": "#ea4335",
-    "categoryBg": "#fce8e6",
-    "emoji": "📋",
-    "date": "2025-02-22",
-    "dateFormatted": "Feb 22, 2025",
-    "readTime": "7 min read",
-    "featured": false,
-    "excerpt": "One workspace, zero chaos. How I manage clients, content, campaigns, and learning in Notion.",
-    "content": "## Why I Needed a System\n\nMarketing work becomes messy when ideas, client notes, deadlines, and reports live in different places. My Notion setup gives each part of the work a home.\n\n## The Dashboard\n\nThe dashboard includes client pages, weekly tasks, campaign logs, content calendars, learning notes, and reporting links. Every item has an owner, status, and next action.\n\n## The Benefit\n\nThe real value is not organization for its own sake. It is reduced mental load. When the system is clear, I spend more time improving campaigns and less time searching for information."
-  },
-  {
     "slug": "personal-brand-in-india",
     "title": "Why Most Indian Marketers Ignore Personal Branding (And How I'm Fixing Mine)",
     "category": "LinkedIn & Branding",
@@ -83,20 +69,6 @@
     "featured": false,
     "excerpt": "A raw, honest look at what it takes to build a recognisable voice in a noisy market.",
     "content": "## The Fear\n\nMany marketers avoid personal branding because it feels self-promotional. I felt that too. But I realized that staying invisible does not help clients, recruiters, or collaborators understand how I think.\n\n## The Fix\n\nI am focusing on useful proof: campaign lessons, SEO breakdowns, career notes, and honest reflections. The goal is not to look famous. The goal is to become easy to trust.\n\n## The Rule\n\nIf a post does not teach, clarify, or document something real, I do not publish it."
-  },
-  {
-    "slug": "ai-tools-for-marketers-2025",
-    "title": "10 AI Tools That Actually Save Me Time as a Digital Marketer",
-    "category": "AI Workflows",
-    "categoryColor": "#1a73e8",
-    "categoryBg": "#e8f0fe",
-    "emoji": "⚡",
-    "date": "2025-01-30",
-    "dateFormatted": "Jan 30, 2025",
-    "readTime": "8 min read",
-    "featured": false,
-    "excerpt": "No hype, no fluff — just the tools I actually open every day and exactly how I use each one.",
-    "content": "## My Rule for Tools\n\nA tool is only useful if it reduces time, improves quality, or makes a decision clearer. I do not keep tools because they are trending.\n\n## Where AI Helps\n\nAI helps me summarize competitor pages, generate outline options, rewrite reports in clearer language, classify keywords, brainstorm hooks, and check whether content misses obvious questions.\n\n## Where AI Does Not Help\n\nAI does not replace client context, strategy, or final judgment. The best tools still need a marketer who knows what outcome matters."
   },
   {
     "slug": "moving-abroad-as-marketer",
@@ -112,18 +84,5 @@
     "excerpt": "What I found after 3 months of researching visa pathways, salaries, and job markets for Indian marketers.",
     "content": "## Why These Markets\n\nGermany, Australia, and the UAE each offer different opportunities for marketers. Germany values structured skill and language preparation. Australia has a mature digital market. The UAE rewards performance, speed, and commercial clarity.\n\n## What I Am Preparing\n\nI am improving my portfolio, documenting results, preparing for IELTS, learning German A1, and studying job descriptions to understand what international employers expect.\n\n## The Biggest Lesson\n\nRelocation is not only about wanting a new country. It is about proving that your skills, communication, and work habits can travel."
   },
-  {
-    "slug": "google-ads-audit-checklist",
-    "title": "The Google Ads Audit Checklist I Use Before Every Campaign",
-    "category": "SEO Journey",
-    "categoryColor": "#34a853",
-    "categoryBg": "#e6f4ea",
-    "emoji": "✅",
-    "date": "2025-01-08",
-    "dateFormatted": "Jan 8, 2025",
-    "readTime": "6 min read",
-    "featured": false,
-    "excerpt": "12 checkpoints that prevent wasted budget and set every campaign up for a clean, measurable start.",
-    "content": "## Before Launch\n\nA campaign should not go live until tracking, targeting, keyword intent, match types, negatives, ad copy, landing page relevance, and conversion actions are checked.\n\n## The Audit List\n\nI review account structure, search terms, geo settings, device performance, bidding, budgets, quality score, extensions, audience signals, landing speed, form clarity, and reporting setup.\n\n## Why It Matters\n\nMost wasted spend comes from avoidable setup mistakes. A clean audit gives the campaign a fair chance to perform before optimization begins."
-  }
+    }
 ]
