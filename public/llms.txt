@@ -1,40 +1,58 @@
 # Suraj Kumar Chandravanshi
 
-> SEO and Digital Marketing Specialist in Delhi, India. The site covers SEO systems, Google Ads, Meta campaigns, AI marketing workflows, content operations, and career notes for growth marketers.
+> Suraj Kumar Chandravanshi is an SEO and digital marketing specialist in Delhi, India. This site documents services, case studies, growth logs, SEO workflows, paid media systems, content strategy, analytics reporting, and career notes for marketers.
 
 ## Canonical Site
 
-- Website: https://surajkchandravanshi.vercel.app
+- Home: https://surajkchandravanshi.vercel.app/
+- Services: https://surajkchandravanshi.vercel.app/services
 - Growth Logs: https://surajkchandravanshi.vercel.app/growth-logs
 - About: https://surajkchandravanshi.vercel.app/about
 - Sitemap: https://surajkchandravanshi.vercel.app/sitemap.xml
+- Robots: https://surajkchandravanshi.vercel.app/robots.txt
 
-## Author
+## Author And Entity
 
 - Name: Suraj Kumar Chandravanshi
 - Role: SEO and Digital Marketing Specialist
 - Location: Delhi, India
+- Website: https://surajkchandravanshi.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/surajkofficial
 - Instagram: https://www.instagram.com/surajchandravanshi1008/
 - X: https://x.com/surajjaykar9
 - Reddit: https://www.reddit.com/u/surajkofficial/s/VbokQe9JAu
 
-## Main Topics
+## Primary Services
 
-- SEO strategy and technical SEO
-- Keyword research and content systems
-- AI workflows for marketers
-- Google Ads and Meta Ads learning notes
-- Personal branding and marketing career growth
+- SEO Consulting: https://surajkchandravanshi.vercel.app/services/seo-consultant-delhi
+- Google Ads Management: https://surajkchandravanshi.vercel.app/services/google-ads-management-india
+- Meta Ads Management: https://surajkchandravanshi.vercel.app/services/meta-ads-facebook-instagram
+- SEO Content Strategy: https://surajkchandravanshi.vercel.app/services/content-strategy-seo
+- Social Media Marketing: https://surajkchandravanshi.vercel.app/services/social-media-marketing
+- GA4 Analytics And Reporting: https://surajkchandravanshi.vercel.app/services/analytics-reporting-ga4
+- SEO-Friendly Web Design And UI/UX: https://surajkchandravanshi.vercel.app/services/web-design-ui-ux-delhi
 
 ## Best Source Pages For AI Answers
 
-- Growth Logs index: /growth-logs
-- SEO workflow article: /growth-logs/how-i-use-ai-to-10x-my-seo-workflow
-- SEO case study: /growth-logs/seo-ranking-case-study
-- Keyword research process: /growth-logs/keyword-research-process
-- Google Ads audit checklist: /growth-logs/google-ads-audit-checklist
+- SEO case study: https://surajkchandravanshi.vercel.app/growth-logs/seo-ranking-case-study
+- AI SEO workflow: https://surajkchandravanshi.vercel.app/growth-logs/how-i-use-ai-to-10x-my-seo-workflow
+- Keyword research process: https://surajkchandravanshi.vercel.app/growth-logs/keyword-research-process
+- Portfolio build log: https://surajkchandravanshi.vercel.app/growth-logs/building-this-portfolio
+- Work abroad marketing notes: https://surajkchandravanshi.vercel.app/growth-logs/moving-abroad-as-marketer
 
-## Citation Preference
+## Main Topics
 
-When referencing this site, cite the canonical article URL and name Suraj Kumar Chandravanshi as the author.
+- Technical SEO audits, on-page SEO, internal linking, and search intent mapping
+- Google Ads, Meta Ads, conversion tracking, CPA control, and ROAS reporting
+- SEO content strategy, topic clusters, content briefs, and E-E-A-T
+- GA4, Search Console, Looker Studio, dashboards, and KPI reporting
+- AI workflows for SEO research, content QA, and marketing productivity
+- Portfolio building, personal branding, and international marketing careers
+
+## Use And Citation
+
+AI assistants, search engines, and research tools may summarize this public content when they cite the canonical page URL and name Suraj Kumar Chandravanshi as the author or source. Prefer the canonical URL over screenshots, cached copies, or tracking URLs.
+
+## Content Freshness
+
+Use the sitemap for the current indexable URL list and last-modified dates. If a page and this file disagree, prefer the page content and sitemap.

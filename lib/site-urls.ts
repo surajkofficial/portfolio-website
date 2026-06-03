@@ -6,6 +6,7 @@ export function getIndexablePaths() {
   return [
     "/",
     "/about",
+    "/services",
     "/growth-logs",
     ...servicePages.map((service) => `/services/${service.slug}`),
     ...getAllArticles().map((article) => `/growth-logs/${article.slug}`)

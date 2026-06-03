@@ -106,7 +106,7 @@ textarea {
   color: var(--color-accent-blue);
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -114,19 +114,19 @@ textarea {
   font-family: var(--font-jakarta), var(--font-inter), sans-serif;
   font-weight: 800;
   line-height: 0.98;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .heading-section {
   font-family: var(--font-jakarta), var(--font-inter), sans-serif;
   font-weight: 800;
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 .card {
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: 8px;
   background: #ffffff;
   box-shadow: 0 1px 6px rgba(60, 64, 67, 0.12), 0 4px 16px rgba(60, 64, 67, 0.08);
   transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
@@ -136,6 +136,22 @@ textarea {
   transform: translateY(-4px) scale(1.01);
   border-color: rgba(26, 115, 232, 0.28);
   box-shadow: 0 4px 12px rgba(60, 64, 67, 0.16), 0 16px 32px rgba(60, 64, 67, 0.12);
+}
+
+.reveal {
+  animation: reveal-up 480ms ease-out both;
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .prose-article {
@@ -245,5 +261,21 @@ textarea {
 
   .section-padding {
     padding-block: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
   }
 }

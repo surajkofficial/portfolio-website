@@ -23,6 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9
+    },
+    {
+      url: canonicalUrl("/services"),
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9
     }
   ];
 

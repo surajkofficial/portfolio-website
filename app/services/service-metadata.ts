@@ -18,13 +18,13 @@ export function buildServiceMetadata(slug: string): Metadata {
       url: canonicalUrl(path),
       title: service.title,
       description: service.description,
-      images: [{ url: seoDefaults.defaultImage, width: 1200, height: 630, alt: service.h1 }]
+      images: [{ url: service.image, width: 1200, height: 630, alt: service.imageAlt }]
     },
     twitter: {
       card: "summary_large_image",
       title: service.title,
       description: service.description,
-      images: [seoDefaults.defaultImage]
+      images: [service.image]
     }
   };
 }

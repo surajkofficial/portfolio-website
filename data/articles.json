@@ -1,60 +1,109 @@
 [
   {
+    "slug": "seo-ranking-case-study",
+    "title": "90-Day SEO Case Study: How I Improved Rankings, Traffic and Page Clarity",
+    "category": "SEO Case Studies",
+    "categoryColor": "#34a853",
+    "categoryBg": "#e6f4ea",
+    "emoji": "SEO",
+    "date": "2025-06-01",
+    "dateFormatted": "Jun 1, 2025",
+    "updated": "2026-06-03",
+    "readTime": "9 min read",
+    "featured": true,
+    "excerpt": "A practical SEO case study showing how technical cleanup, search intent mapping, content depth, internal links, and clearer reporting improved organic visibility.",
+    "keywords": [
+      "SEO case study",
+      "SEO ranking case study",
+      "technical SEO audit",
+      "internal linking strategy",
+      "on-page SEO",
+      "SEO consultant Delhi",
+      "Suraj Kumar Chandravanshi"
+    ],
+    "content": "## The Starting Point\n\nThis case study is based on the way I approach SEO projects when a website has potential but the growth is stuck. The usual problem is not one dramatic mistake. It is a stack of small issues: unclear page intent, thin supporting content, weak internal links, slow decision-making, and tracking that does not explain what changed.\n\nThe goal was simple: improve rankings for priority pages, make the site easier for Google to understand, and help visitors move from research to enquiry without confusion.\n\n## What I Audited First\n\nI started with a technical and on-page review before touching content. That included indexable pages, page titles, meta descriptions, H1 structure, canonical tags, sitemap coverage, internal links, image alt text, page speed signals, and whether the most important pages were easy to reach from the homepage.\n\nI also reviewed the actual search intent behind the target keywords. Some keywords needed service pages. Some needed supporting blog posts. A few looked attractive in tools but had weak business value, so I did not prioritize them.\n\n## The 90-Day SEO Plan\n\nThe work moved in four phases.\n\n1. Technical cleanup: Fix crawl issues, check canonical URLs, improve metadata, reduce page confusion, and make sure the sitemap reflected the real site structure.\n\n2. Intent mapping: Match each target keyword to the right page type. Commercial terms went to service pages. Informational questions became blog topics or FAQ sections.\n\n3. Content improvement: Expand pages with clearer headings, proof, deliverables, FAQs, and internal links. The aim was not to make pages longer for no reason. The aim was to answer the questions a buyer actually has.\n\n4. Internal linking: Connect the homepage, service pages, case studies, and related Growth Logs using descriptive anchor text. This helped users move naturally and helped search engines understand topical relationships.\n\n## What Changed On The Page\n\nThe biggest on-page wins came from clarity. Each important page needed a stronger H1, a useful introduction, visible proof, service-specific FAQs, and links to related services or articles.\n\nFor example, an SEO service page should not only say 'I do SEO'. It should explain the process, deliverables, timeline, reporting style, and the problems it solves. That makes the page better for readers and more complete for search engines.\n\n## Results I Track\n\nI do not judge SEO only by one keyword moving up or down. I track a mix of signals: indexed pages, impressions, clicks, ranking movement, organic sessions, enquiry quality, and whether the right pages are getting discovered.\n\nIn similar projects, this approach has produced results such as +340% organic traffic growth after technical cleanup, content depth improvements, and stronger internal linking. The exact result depends on competition, domain history, execution speed, and how consistently the site keeps improving.\n\n## Questions Clients Ask During This Kind Of SEO Work\n\n### How long does SEO take to show results?\n\nEarly movement can appear in 60 to 90 days when the site has crawlable pages and clear fixes. Bigger traffic growth usually needs four to six months because Google needs time to recrawl, compare, and trust the improvements.\n\n### What matters more, technical SEO or content?\n\nBoth matter. Technical SEO helps search engines access and understand the site. Content helps the page satisfy search intent. If either side is weak, rankings become harder to sustain.\n\n### Do internal links really help rankings?\n\nInternal links help when they are useful and descriptive. They guide users to the next relevant page and help search engines understand which pages are important.\n\n### Should every keyword become a blog post?\n\nNo. Commercial keywords usually need service or landing pages. Blog posts are better for questions, comparisons, checklists, and educational topics that support the buyer journey.\n\n## My Takeaway\n\nGood SEO is not a trick. It is a system: clean technical foundations, clear page intent, helpful content, smart internal links, and honest reporting. When those pieces work together, organic growth becomes easier to build and easier to explain."
+  },
+  {
     "slug": "how-i-use-ai-to-10x-my-seo-workflow",
-    "title": "How I Use AI to 10x My SEO Workflow (Without Losing My Voice)",
+    "title": "How I Use AI to 10x My SEO Workflow Without Losing My Voice",
     "category": "AI Workflows",
     "categoryColor": "#1a73e8",
     "categoryBg": "#e8f0fe",
-    "emoji": "🤖",
+    "emoji": "AI",
     "date": "2025-05-05",
     "dateFormatted": "May 5, 2025",
     "readTime": "8 min read",
-    "featured": true,
-    "excerpt": "Most marketers use AI wrong — they let it do the thinking. Here's the exact system I use to stay in control while shipping 3x more content, better keyword targeting, and smarter competitor analysis.",
-    "content": "## Introduction\n\nMost marketers use AI wrong. They ask for finished answers, paste the output, and slowly lose the thing that makes their work valuable: judgment. My approach is different. I use AI as a research assistant, structure builder, QA reviewer, and speed layer, but I keep the thinking, positioning, and final voice in my hands.\n\n## The Workflow I Actually Use\n\nI start with the business problem before opening any AI tool. Is the brand trying to rank for commercial keywords, reduce content gaps, improve internal links, or refresh old pages? Once the goal is clear, I feed AI a tight brief: audience, service, location, competitors, current page, target keyword, and the conversion action.\n\nThen I use AI for four tasks: clustering keyword ideas, finding missing subtopics, creating content outlines, and stress-testing the final draft. It saves hours because I am no longer staring at a blank page or manually comparing dozens of SERP patterns.\n\n💡 AI is most useful when the marketer already knows what good work looks like.\n\n## Where Human Judgment Stays\n\nI never let AI choose the final angle by itself. Search intent, brand tone, competitive positioning, and local trust signals still need a person. I review every suggestion against the SERP, Search Console data, and the brand's actual offer. If the recommendation does not help the reader make a decision, I cut it.\n\n## My 10x Prompt Structure\n\nEvery prompt includes context, role, constraints, expected output, and a quality bar. For example: I ask AI to behave like an SEO strategist, not a generic writer. I specify the target country, service page, keyword intent, reading level, and what the output must avoid.\n\n## The Result\n\nThis system helps me create cleaner briefs, faster content calendars, stronger internal linking plans, and better refresh strategies. The output is not magic. It is a workflow that lets me ship more without losing strategic control.\n\n✅ The goal is not to replace your voice. The goal is to remove repetitive work so your voice has more room to be useful."
+    "featured": false,
+    "excerpt": "The exact system I use to keep human strategy in control while using AI for research, outlines, competitor checks, and content QA.",
+    "keywords": [
+      "AI SEO workflow",
+      "AI for SEO",
+      "SEO content briefs",
+      "digital marketing workflow",
+      "Suraj Kumar Chandravanshi"
+    ],
+    "content": "## Introduction\n\nMost marketers use AI wrong. They ask for finished answers, paste the output, and slowly lose the thing that makes their work valuable: judgment. My approach is different. I use AI as a research assistant, structure builder, QA reviewer, and speed layer, but I keep the thinking, positioning, and final voice in my hands.\n\n## The Workflow I Actually Use\n\nI start with the business problem before opening any AI tool. Is the brand trying to rank for commercial keywords, reduce content gaps, improve internal links, or refresh old pages? Once the goal is clear, I feed AI a tight brief: audience, service, location, competitors, current page, target keyword, and the conversion action.\n\nThen I use AI for four tasks: clustering keyword ideas, finding missing subtopics, creating content outlines, and stress-testing the final draft. It saves hours because I am no longer staring at a blank page or manually comparing dozens of SERP patterns.\n\n## Where Human Judgment Stays\n\nI never let AI choose the final angle by itself. Search intent, brand tone, competitive positioning, and local trust signals still need a person. I review every suggestion against the SERP, Search Console data, and the brand's actual offer. If the recommendation does not help the reader make a decision, I cut it.\n\n## My 10x Prompt Structure\n\nEvery prompt includes context, role, constraints, expected output, and a quality bar. For example, I ask AI to behave like an SEO strategist, not a generic writer. I specify the target country, service page, keyword intent, reading level, and what the output must avoid.\n\n## The Result\n\nThis system helps me create cleaner briefs, faster content calendars, stronger internal linking plans, and better refresh strategies. The output is not magic. It is a workflow that lets me ship more without losing strategic control.\n\nThe goal is not to replace your voice. The goal is to remove repetitive work so your voice has more room to be useful."
   },
- 
   {
     "slug": "building-this-portfolio",
     "title": "Building My Portfolio in Public: What I Learned Shipping Fast",
     "category": "Build Logs",
     "categoryColor": "#ea4335",
     "categoryBg": "#fce8e6",
-    "emoji": "⚙️",
+    "emoji": "Build",
     "date": "2025-04-18",
     "dateFormatted": "Apr 18, 2025",
     "readTime": "5 min read",
     "featured": false,
-    "excerpt": "No frameworks, no templates. Just HTML, CSS, and a drive to ship something real from scratch.",
-    "content": "## Why I Built It Publicly\n\nA portfolio is not only a design project. It is a clarity project. I wanted a place that explained what I do, what outcomes I care about, and how I think about marketing work.\n\n## What Shipping Fast Taught Me\n\nThe first version was not perfect. Some spacing was off, some typography choices needed discipline, and a few sections felt unfinished. But shipping made the problems visible. Once the site existed, I could improve it like a product instead of imagining it forever.\n\n## The Better System\n\nI now treat the portfolio like a living growth asset: update results, publish Growth Logs, improve SEO metadata, and test whether recruiters or clients can understand the value in less than a minute.\n\n✅ Done is not the opposite of premium. Done is the start of becoming premium."
+    "excerpt": "What I learned from treating my portfolio as a living growth asset instead of a one-time design project.",
+    "keywords": [
+      "portfolio build log",
+      "marketing portfolio",
+      "personal website SEO",
+      "Suraj Kumar Chandravanshi"
+    ],
+    "content": "## Why I Built It Publicly\n\nA portfolio is not only a design project. It is a clarity project. I wanted a place that explained what I do, what outcomes I care about, and how I think about marketing work.\n\n## What Shipping Fast Taught Me\n\nThe first version was not perfect. Some spacing was off, some typography choices needed discipline, and a few sections felt unfinished. But shipping made the problems visible. Once the site existed, I could improve it like a product instead of imagining it forever.\n\n## The Better System\n\nI now treat the portfolio like a living growth asset: update results, publish Growth Logs, improve SEO metadata, and test whether recruiters or clients can understand the value in less than a minute.\n\nDone is not the opposite of premium. Done is the start of becoming premium."
   },
   {
     "slug": "keyword-research-process",
-    "title": "My Keyword Research Process: Fast, Deep & Repeatable",
+    "title": "My Keyword Research Process: Fast, Deep and Repeatable",
     "category": "SEO Journey",
     "categoryColor": "#34a853",
     "categoryBg": "#e6f4ea",
-    "emoji": "🔍",
+    "emoji": "Keywords",
     "date": "2025-03-05",
     "dateFormatted": "Mar 5, 2025",
     "readTime": "5 min read",
     "featured": false,
-    "excerpt": "The exact 4-step framework I use for every client — from intent mapping to content prioritization.",
-    "content": "## Step 1: Understand the Business\n\nI never begin with tools. I begin with the offer, audience, location, margins, and sales process. Keywords only matter when they connect to business value.\n\n## Step 2: Map Intent\n\nEvery keyword is grouped into informational, commercial, transactional, or navigational intent. This prevents blog topics from competing with service pages.\n\n## Step 3: Prioritize Opportunity\n\nI compare volume, difficulty, SERP type, current ranking, and conversion potential. The best keyword is not always the biggest keyword.\n\n## Step 4: Build the Page Plan\n\nEach chosen keyword gets a page type, content angle, internal link plan, and measurement note."
+    "excerpt": "The 4-step framework I use for every client, from business context to search intent, prioritization, and page planning.",
+    "keywords": [
+      "keyword research process",
+      "SEO keyword mapping",
+      "search intent",
+      "content prioritization",
+      "Suraj Kumar Chandravanshi"
+    ],
+    "content": "## Step 1: Understand The Business\n\nI never begin with tools. I begin with the offer, audience, location, margins, and sales process. Keywords only matter when they connect to business value.\n\n## Step 2: Map Intent\n\nEvery keyword is grouped into informational, commercial, transactional, or navigational intent. This prevents blog topics from competing with service pages.\n\n## Step 3: Prioritize Opportunity\n\nI compare volume, difficulty, SERP type, current ranking, and conversion potential. The best keyword is not always the biggest keyword.\n\n## Step 4: Build The Page Plan\n\nEach chosen keyword gets a page type, content angle, internal link plan, and measurement note."
   },
   {
     "slug": "moving-abroad-as-marketer",
-    "title": "Planning to Work Abroad: My Research on Germany, Australia & UAE",
+    "title": "Planning to Work Abroad: My Research on Germany, Australia and UAE",
     "category": "Career Notes",
     "categoryColor": "#f29900",
     "categoryBg": "#fef7e0",
-    "emoji": "🌍",
+    "emoji": "Career",
     "date": "2025-01-18",
     "dateFormatted": "Jan 18, 2025",
     "readTime": "10 min read",
     "featured": false,
-    "excerpt": "What I found after 3 months of researching visa pathways, salaries, and job markets for Indian marketers.",
+    "excerpt": "What I found after researching visa pathways, salaries, and job markets for Indian marketers.",
+    "keywords": [
+      "work abroad as a marketer",
+      "digital marketing jobs Germany",
+      "marketing jobs Australia",
+      "marketing jobs UAE",
+      "Suraj Kumar Chandravanshi"
+    ],
     "content": "## Why These Markets\n\nGermany, Australia, and the UAE each offer different opportunities for marketers. Germany values structured skill and language preparation. Australia has a mature digital market. The UAE rewards performance, speed, and commercial clarity.\n\n## What I Am Preparing\n\nI am improving my portfolio, documenting results, preparing for IELTS, learning German A1, and studying job descriptions to understand what international employers expect.\n\n## The Biggest Lesson\n\nRelocation is not only about wanting a new country. It is about proving that your skills, communication, and work habits can travel."
   }
-  
 ]

@@ -29,15 +29,13 @@ const serviceGroups = [
     items: [
       { label: "Content Strategy", href: "/services/content-strategy-seo", text: "Topic clusters, content briefs, and internal link systems.", icon: FileText, color: "bg-[#34a853] text-white" },
       { label: "Social Media", href: "/services/social-media-marketing", text: "Content calendars, brand voice, and organic publishing rhythm.", icon: Share2, color: "bg-[#1a73e8] text-white" },
-      { label: "Analytics & Web UX", href: "/services/analytics-reporting-ga4", text: "GA4 dashboards, CRO notes, and landing page clarity.", icon: BarChart3, color: "bg-[#d7e35f] text-primary" }
+      { label: "Analytics & Reporting", href: "/services/analytics-reporting-ga4", text: "GA4 dashboards, Search Console, and decision-ready reporting.", icon: BarChart3, color: "bg-[#d7e35f] text-primary" },
+      { label: "Web & UI/UX", href: "/services/web-design-ui-ux-delhi", text: "SEO-friendly pages, Core Web Vitals, and conversion paths.", icon: LayoutDashboard, color: "bg-[#1f1f1f] text-white" }
     ]
   }
 ] satisfies Array<{ title: string; items: MenuItem[] }>;
 
-const mobileServices = [
-  ...serviceGroups.flatMap((group) => group.items),
-  { label: "Web & UI/UX", href: "/services/web-design-ui-ux-delhi", text: "SEO-friendly web design and conversion paths.", icon: LayoutDashboard, color: "bg-[#1f1f1f] text-white" }
-] satisfies MenuItem[];
+const mobileServices = serviceGroups.flatMap((group) => group.items) satisfies MenuItem[];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -74,8 +72,8 @@ export function Navbar() {
                   <Link href={item.href} className={`flex items-center gap-1 rounded-full px-4 py-2.5 transition hover:bg-[#e8f0fe] hover:text-blue ${servicesActive ? "bg-[#e8f0fe] text-blue" : ""}`}>
                     Services <ChevronDown size={14} />
                   </Link>
-                  <div className="invisible absolute left-1/2 top-full z-50 w-[680px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100">
-                    <div className="grid gap-5 rounded-2xl border border-border bg-white p-5 shadow-card md:grid-cols-2">
+                  <div className="invisible absolute left-1/2 top-full z-50 w-[720px] -translate-x-1/2 pt-4 opacity-0 transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    <div className="grid gap-5 rounded-lg border border-border bg-white p-5 shadow-card md:grid-cols-2">
                       {serviceGroups.map((group) => (
                         <div key={group.title}>
                           <p className="mb-4 text-xs font-black uppercase text-primary">{group.title}</p>
@@ -83,7 +81,7 @@ export function Navbar() {
                             {group.items.map((service) => {
                               const Icon = service.icon;
                               return (
-                                <Link key={service.href} href={service.href} className="grid grid-cols-[40px_1fr] gap-3 rounded-xl p-3 transition hover:bg-bg-alt">
+                                <Link key={service.href} href={service.href} className="grid grid-cols-[40px_1fr] gap-3 rounded-lg p-3 transition hover:bg-bg-alt focus-visible:bg-bg-alt">
                                   <span className={`grid h-9 w-9 place-items-center rounded-md ${service.color}`}><Icon size={18} /></span>
                                   <span>
                                     <span className="block text-sm font-extrabold text-primary">{service.label}</span>
@@ -95,13 +93,13 @@ export function Navbar() {
                           </div>
                         </div>
                       ))}
-                      <Link href="/services/web-design-ui-ux-delhi" className="col-span-full grid grid-cols-[40px_1fr_auto] items-center gap-3 rounded-xl bg-[#1f1f1f] p-4 text-white transition hover:bg-black">
-                        <span className="grid h-9 w-9 place-items-center rounded-md bg-white text-primary"><LayoutDashboard size={18} /></span>
+                      <Link href="/#contact" className="col-span-full grid grid-cols-[40px_1fr_auto] items-center gap-3 rounded-lg bg-[#1f1f1f] p-4 text-white transition hover:bg-black focus-visible:bg-black">
+                        <span className="grid h-9 w-9 place-items-center rounded-md bg-white text-primary"><Target size={18} /></span>
                         <span>
-                          <span className="block text-sm font-extrabold">Web & UI/UX Design</span>
-                          <span className="mt-0.5 block text-xs font-semibold leading-5 text-white/70">SEO-friendly pages, Core Web Vitals, and conversion-focused UX.</span>
+                          <span className="block text-sm font-extrabold">Need a custom growth plan?</span>
+                          <span className="mt-0.5 block text-xs font-semibold leading-5 text-white/70">Tell me your market, budget, and current bottleneck.</span>
                         </span>
-                        <span className="text-xs font-black uppercase text-white/70">Explore</span>
+                        <span className="text-xs font-black uppercase text-white/70">Contact</span>
                       </Link>
                       </div>
                   </div>
@@ -140,7 +138,7 @@ export function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <div className="mt-2 grid gap-2 rounded-xl bg-bg-alt p-2">
+            <div className="mt-2 grid gap-2 rounded-lg bg-bg-alt p-2">
               {mobileServices.map((service) => {
                 const Icon = service.icon;
                 return (
