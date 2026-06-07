@@ -1,11 +1,11 @@
 import type { Article } from "@/lib/articles";
 
 const fallback: Record<string, { bg: string; color: string }> = {
-  "AI Workflows": { bg: "#e8f0fe", color: "#1a73e8" },
-  "SEO Journey": { bg: "#e6f4ea", color: "#34a853" },
-  "Build Logs": { bg: "#fce8e6", color: "#ea4335" },
-  "LinkedIn & Branding": { bg: "#f3e8fd", color: "#9334e6" },
-  "Career Notes": { bg: "#fef7e0", color: "#f29900" }
+  "AI Workflows": { bg: "#e8f0fe", color: "#0056d6" },
+  "SEO Journey": { bg: "#e6f4ea", color: "#137333" },
+  "Build Logs": { bg: "#fce8e6", color: "#b3261e" },
+  "LinkedIn & Branding": { bg: "#f3e8fd", color: "#7627bb" },
+  "Career Notes": { bg: "#fef7e0", color: "#8a5200" }
 };
 
 type CategoryChipProps = {

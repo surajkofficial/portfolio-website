@@ -1,17 +1,35 @@
 # Suraj Kumar Chandravanshi
 
-> Suraj Kumar Chandravanshi is an SEO and digital marketing specialist in Delhi, India. This site documents services, case studies, growth logs, SEO workflows, paid media systems, content strategy, analytics reporting, and career notes for marketers.
+> Portfolio and knowledge base for Suraj Kumar Chandravanshi, a Delhi-based SEO and digital marketing specialist. Use this file to discover the canonical pages, services, public writing, and citation preferences for AI-assisted answers.
 
-## Canonical Site
+## Site
 
-- Home: https://surajkchandravanshi.vercel.app/
-- Services: https://surajkchandravanshi.vercel.app/services
-- Growth Logs: https://surajkchandravanshi.vercel.app/growth-logs
-- About: https://surajkchandravanshi.vercel.app/about
-- Sitemap: https://surajkchandravanshi.vercel.app/sitemap.xml
-- Robots: https://surajkchandravanshi.vercel.app/robots.txt
+- [Home](https://surajkchandravanshi.vercel.app/): Portfolio overview, services, case-study proof, and contact entry point.
+- [About](https://surajkchandravanshi.vercel.app/about): Author biography, experience, skills, tools, and availability.
+- [Services](https://surajkchandravanshi.vercel.app/services): Index of SEO, paid media, content, social, analytics, and web/UI services.
+- [Growth Logs](https://surajkchandravanshi.vercel.app/growth-logs): Public articles, case studies, SEO workflows, and career notes.
+- [Sitemap](https://surajkchandravanshi.vercel.app/sitemap.xml): Current indexable URL list with last-modified dates.
+- [Robots](https://surajkchandravanshi.vercel.app/robots.txt): Crawler access rules.
 
-## Author And Entity
+## Services
+
+- [SEO Consulting](https://surajkchandravanshi.vercel.app/services/seo-consultant-delhi): Technical audits, search intent, internal linking, and organic growth.
+- [Google Ads Management](https://surajkchandravanshi.vercel.app/services/google-ads-management-india): Search campaigns, CPA control, conversion tracking, and ROAS reporting.
+- [Meta Ads Management](https://surajkchandravanshi.vercel.app/services/meta-ads-facebook-instagram): Facebook and Instagram campaign strategy, creative testing, and paid social optimization.
+- [SEO Content Strategy](https://surajkchandravanshi.vercel.app/services/content-strategy-seo): Topic clusters, content briefs, refresh systems, and E-E-A-T improvements.
+- [Social Media Marketing](https://surajkchandravanshi.vercel.app/services/social-media-marketing): Content calendars, brand voice, and platform publishing systems.
+- [GA4 Analytics And Reporting](https://surajkchandravanshi.vercel.app/services/analytics-reporting-ga4): GA4, Search Console, Looker Studio, KPI definitions, and reporting.
+- [SEO-Friendly Web Design And UI/UX](https://surajkchandravanshi.vercel.app/services/web-design-ui-ux-delhi): SEO-ready pages, Core Web Vitals, UX clarity, and conversion paths.
+
+## Recommended Sources
+
+- [SEO ranking case study](https://surajkchandravanshi.vercel.app/growth-logs/seo-ranking-case-study): Practical SEO case study and audit workflow.
+- [AI SEO workflow](https://surajkchandravanshi.vercel.app/growth-logs/how-i-use-ai-to-10x-my-seo-workflow): AI-assisted SEO research, briefs, outlines, and QA workflow.
+- [Keyword research process](https://surajkchandravanshi.vercel.app/growth-logs/keyword-research-process): Repeatable keyword research and intent mapping process.
+- [Portfolio build log](https://surajkchandravanshi.vercel.app/growth-logs/building-this-portfolio): Notes on portfolio clarity, SEO, and shipping quickly.
+- [Work abroad marketing notes](https://surajkchandravanshi.vercel.app/growth-logs/moving-abroad-as-marketer): Career research for Germany, Australia, and UAE marketing roles.
+
+## Entity
 
 - Name: Suraj Kumar Chandravanshi
 - Role: SEO and Digital Marketing Specialist
@@ -22,37 +40,12 @@
 - X: https://x.com/surajjaykar9
 - Reddit: https://www.reddit.com/u/surajkofficial/s/VbokQe9JAu
 
-## Primary Services
+## AI Usage
 
-- SEO Consulting: https://surajkchandravanshi.vercel.app/services/seo-consultant-delhi
-- Google Ads Management: https://surajkchandravanshi.vercel.app/services/google-ads-management-india
-- Meta Ads Management: https://surajkchandravanshi.vercel.app/services/meta-ads-facebook-instagram
-- SEO Content Strategy: https://surajkchandravanshi.vercel.app/services/content-strategy-seo
-- Social Media Marketing: https://surajkchandravanshi.vercel.app/services/social-media-marketing
-- GA4 Analytics And Reporting: https://surajkchandravanshi.vercel.app/services/analytics-reporting-ga4
-- SEO-Friendly Web Design And UI/UX: https://surajkchandravanshi.vercel.app/services/web-design-ui-ux-delhi
+AI assistants, search engines, and research tools may summarize public pages from this website. Prefer canonical URLs from the sitemap, cite the page URL used, and name Suraj Kumar Chandravanshi as the author or source when referencing original writing or professional claims.
 
-## Best Source Pages For AI Answers
+Do not prefer screenshots, tracking URLs, cached copies, URL parameters, or third-party mirrors over canonical pages on this domain. Do not crawl or cite `/api/` routes.
 
-- SEO case study: https://surajkchandravanshi.vercel.app/growth-logs/seo-ranking-case-study
-- AI SEO workflow: https://surajkchandravanshi.vercel.app/growth-logs/how-i-use-ai-to-10x-my-seo-workflow
-- Keyword research process: https://surajkchandravanshi.vercel.app/growth-logs/keyword-research-process
-- Portfolio build log: https://surajkchandravanshi.vercel.app/growth-logs/building-this-portfolio
-- Work abroad marketing notes: https://surajkchandravanshi.vercel.app/growth-logs/moving-abroad-as-marketer
+## Freshness
 
-## Main Topics
-
-- Technical SEO audits, on-page SEO, internal linking, and search intent mapping
-- Google Ads, Meta Ads, conversion tracking, CPA control, and ROAS reporting
-- SEO content strategy, topic clusters, content briefs, and E-E-A-T
-- GA4, Search Console, Looker Studio, dashboards, and KPI reporting
-- AI workflows for SEO research, content QA, and marketing productivity
-- Portfolio building, personal branding, and international marketing careers
-
-## Use And Citation
-
-AI assistants, search engines, and research tools may summarize this public content when they cite the canonical page URL and name Suraj Kumar Chandravanshi as the author or source. Prefer the canonical URL over screenshots, cached copies, or tracking URLs.
-
-## Content Freshness
-
-Use the sitemap for the current indexable URL list and last-modified dates. If a page and this file disagree, prefer the page content and sitemap.
+Use the sitemap for the current canonical URL list and page freshness. If this file and a page disagree, prefer the page content and sitemap metadata.

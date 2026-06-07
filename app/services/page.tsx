@@ -18,11 +18,11 @@ const serviceIcons = {
 } as const;
 
 const accentClasses = [
-  "bg-[#ff6b4a] text-white",
+  "bg-[#d93025] text-white",
   "bg-[#fbbc04] text-primary",
-  "bg-[#9334e6] text-white",
-  "bg-[#34a853] text-white",
-  "bg-[#1a73e8] text-white",
+  "bg-[#7627bb] text-white",
+  "bg-[#188038] text-white",
+  "bg-[#0056d6] text-white",
   "bg-[#d7e35f] text-primary",
   "bg-[#1f1f1f] text-white"
 ] as const;
