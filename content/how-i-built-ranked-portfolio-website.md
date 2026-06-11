@@ -1,24 +1,21 @@
 ---
 title: "How I Built and Ranked My First Portfolio Website on My Own"
 category: "Build Logs"
-excerpt: "I built my portfolio from scratch, set up Search Console, sitemap, robots.txt — and ranked it on Google under my name. Here's exactly what I did."
+excerpt: "I built my portfolio from scratch, set up Search Console, sitemap, robots.txt and ranked it on Google under my name. Here is exactly what I did."
 date: "2026-06-11"
 readTime: "9 min read"
 featured: true
+---
 
 # How I Built and Ranked My First Portfolio Website Completely on My Own (And What It Taught Me About SEO in 2025)
 
 **By Suraj Kumar Chandravanshi | SEO & Digital Marketing Specialist, Delhi**
-
----
 
 I'm going to be honest with you — when I decided to build my own portfolio website, I had no idea it would turn into one of the most practical SEO experiments I've ever run.
 
 No agency. No developer. No outsourcing. Just me, a vibe coding app, a lot of late nights, and a stubborn belief that if I was going to tell clients how to rank on Google, I should be able to rank myself first.
 
 This is the full story of how I built [surajkchandravanshi.vercel.app](https://surajkchandravanshi.vercel.app) from scratch — and what the process taught me about ranking on Google and getting picked up by AI tools like ChatGPT and Perplexity in 2025.
-
----
 
 ## Why I Built It Myself (And Why You Should Too)
 
@@ -31,8 +28,6 @@ So I made one. Entirely by myself.
 I used a vibe coding app to build the site — meaning I described what I wanted, and the AI helped me ship it. But here's the thing most people miss when they "vibe code" a website: **the code is the easy part. The SEO is where most people drop the ball.**
 
 I didn't drop the ball.
-
----
 
 ## The Technical Setup I Did Before Writing a Single Word
 
@@ -52,15 +47,13 @@ I created and submitted a proper XML sitemap so Google could find and index ever
 
 I set up a clean robots.txt file to tell search engine crawlers which pages to index and which to leave alone. This is one of those small technical details that separates people who understand SEO from people who just think they do.
 
-### 4. Meta Tags, OG Tags & Twitter Cards
+### 4. Meta Tags, OG Tags and Twitter Cards
 
 Every page on my site has a unique meta title, meta description, Open Graph image, and Twitter card. This matters for two reasons: Google uses this data to understand your page's intent, and when someone shares your link on LinkedIn or WhatsApp, it shows up with a proper preview instead of a broken blank card.
 
 ### 5. Canonical Tags
 
 I set canonical tags on every page to avoid duplicate content issues. This is especially important for portfolio sites that might have overlapping service descriptions or repeated content blocks.
-
----
 
 ## How I Ranked for My Own Name on Google
 
@@ -75,8 +68,6 @@ Getting ranked for "Suraj Kumar Chandravanshi" was both a personal goal and a st
 **Getting cited and mentioned externally** — Backlinks from authoritative profiles like LinkedIn and Reddit pointing to my site help build topical authority around my name.
 
 Within weeks, searching "Suraj Kumar Chandravanshi" on Google brings up my website, my social profiles, and my blog posts. That's personal brand SEO working exactly as it should.
-
----
 
 ## The Blog Strategy: Writing for Google AND for AI in 2025
 
@@ -112,19 +103,15 @@ This is the part most SEO professionals are still catching up on.
 
 **Be cited-worthy.** Would a journalist, researcher, or AI tool want to reference your content to answer a question? If not, rewrite it until the answer is yes.
 
----
-
 ## What the Growth Logs Taught Me About Consistency
 
 When I started publishing my Growth Logs — notes and case studies from my real work — something shifted.
 
-It wasn't just about rankings. It was about building a body of work that proved I knew what I was talking about. Articles like my 90-day SEO experiment, my keyword research framework, and my AI workflow system aren't just blog posts. They're evidence.
+It wasn't just about rankings. It was about building a body of work that proved I knew what I was talking about. Articles like my 90-day SEO experiment, my keyword research framework, and my AI workflow system are not just blog posts. They're evidence.
 
 Evidence that I've done the work. Evidence that I think clearly about problems. Evidence that I communicate in plain, useful language.
 
 That evidence is what gets you hired. It's what gets your content cited by AI tools. And it's what turns a portfolio website from a digital business card into an actual asset.
-
----
 
 ## The Honest Part: What I Learned About Myself
 
@@ -136,37 +123,46 @@ I learned that I actually enjoy the building part as much as the strategy part. 
 
 My site ranks for my name. My case studies get read. My Growth Logs are getting traffic. None of that happened because I had a budget or a team. It happened because I did the work.
 
----
-
-## If You're Building Your Own Site, Here's What to Do First
+## If You Are Building Your Own Site, Here Is What to Do First
 
 1. Set up Google Search Console before you launch — not after.
 2. Create and submit an XML sitemap on day one.
 3. Write unique meta titles and descriptions for every single page.
 4. Build your content around genuine expertise and real experience — not just keywords.
-5. Publish consistently, even if it's just once a week.
+5. Publish consistently, even if it is just once a week.
 6. Write for humans first. Write for Google second. Write for AI third. In that order. Always.
 
----
+## Frequently Asked Questions
+
+**How did you build your portfolio website?**
+I built it entirely on my own using a vibe coding app. I described what I wanted, the AI helped me code it, and I handled all the SEO setup myself — Search Console, sitemap, robots.txt, meta tags, canonical tags, and blog content.
+
+**How long did it take to rank on Google?**
+Within a few weeks of publishing with proper technical SEO in place, my site started appearing for searches of my name "Suraj Kumar Chandravanshi." Consistent publishing of Growth Logs accelerated this.
+
+**Do you need to know how to code to build a portfolio site?**
+Not anymore. With vibe coding tools, you can describe what you want and get a working site built. The more important skill is knowing how to set up the SEO correctly after the site is built — that is what most people skip.
+
+**What is the difference between ranking on Google vs getting picked up by AI tools?**
+Google ranking depends on technical SEO, backlinks, content quality, and EEAT signals. AI tools like ChatGPT and Perplexity pick up content that is structured, specific, and citable — meaning direct answers, real data, and schema markup matter a lot.
+
+**Can I hire you to do this for my website?**
+Yes. I offer SEO consulting, technical audits, and full content strategy for brands that want measurable organic growth. Reach out at surajkrchandravanshi@gmail.com or via the contact form on my site.
 
 ## Final Thought
 
-SEO in 2025 is not complicated. It's just harder to fake.
+SEO in 2025 is not complicated. It is just harder to fake.
 
 The tools are smarter. The algorithms are better at detecting real value versus manufactured signals. And AI tools are now surfacing content to millions of people who never even open a search results page.
 
 The only sustainable strategy — for Google, for AI, and for your own reputation — is to build something real, share what you actually know, and do it under your real name.
 
-That's what I did. That's what I'm still doing.
+That is what I did. That is what I am still doing.
 
-If you want to talk SEO, digital marketing, or how to build an online presence that actually ranks — I'm right here.
+If you want to talk SEO, digital marketing, or how to build an online presence that actually ranks — I am right here.
 
 📩 **surajkrchandravanshi@gmail.com**
 🔗 **[linkedin.com/in/surajkofficial](https://www.linkedin.com/in/surajkofficial)**
 🌐 **[surajkchandravanshi.vercel.app](https://surajkchandravanshi.vercel.app)**
 
----
-
 *Suraj Kumar Chandravanshi is a Delhi-based SEO and Digital Marketing Specialist with 4+ years of experience in organic growth, paid advertising, and content strategy. He works with B2B and B2C brands across India, Germany, Australia, and the UAE.*
-
----
