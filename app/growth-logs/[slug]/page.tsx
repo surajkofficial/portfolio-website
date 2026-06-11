@@ -65,7 +65,7 @@ export default function ArticlePage({ params }: PageProps) {
     <>
       <ArticleHeader article={article} />
       <ArticleBody article={article} related={related} />
-      <ArticleFooter article={article} articles={articles} related={related} />
+      <ArticleFooter article={article} articles={articles} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }} />
     </>

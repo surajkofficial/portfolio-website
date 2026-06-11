@@ -37,7 +37,7 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="site-container flex flex-col gap-2 py-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <span>© 2025 Suraj Kumar Chandravanshi. All rights reserved.</span>
+          <span>© 2026 Suraj Kumar Chandravanshi. All rights reserved.</span>
           <span>Built with Next.js & Tailwind</span>
         </div>
       </div>

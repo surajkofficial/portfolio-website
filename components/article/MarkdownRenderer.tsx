@@ -1,5 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import { Children, type ReactNode } from "react";
 import type { Components } from "react-markdown";
 import { slugify } from "@/lib/utils";
 
@@ -11,13 +12,27 @@ function decorateMetrics(text: string) {
   );
 }
 
+function textContent(children: ReactNode) {
+  return Children.toArray(children)
+    .map((child) => (typeof child === "string" || typeof child === "number" ? child : ""))
+    .join("");
+}
+
+function decorateChildren(children: ReactNode) {
+  return Children.toArray(children).map((child, index) => {
+    if (typeof child === "string") return decorateMetrics(child);
+    if (typeof child === "number") return child;
+    return child;
+  });
+}
+
 const components: Components = {
   h2({ children }) {
-    const text = String(children);
+    const text = textContent(children);
     return <h2 id={slugify(text)}>{children}</h2>;
   },
   p({ children }) {
-    const text = String(children);
+    const text = textContent(children);
     const callout = [
       ["💡", "border-blue bg-[#e8f0fe]"],
       ["⚠️", "border-yellow bg-[#fef7e0]"],
@@ -30,10 +45,10 @@ const components: Components = {
     }
 
     if (callout) {
-      return <div className={`my-8 rounded-xl border-l-4 p-5 font-semibold text-primary ${callout[1]}`}>{decorateMetrics(text)}</div>;
+      return <div className={`my-8 rounded-xl border-l-4 p-5 font-semibold text-primary ${callout[1]}`}>{decorateChildren(children)}</div>;
     }
 
-    return <p>{decorateMetrics(text)}</p>;
+    return <p>{decorateChildren(children)}</p>;
   },
   img({ src, alt }) {
     // Markdown images are author-controlled article assets and load lazily below the header.
