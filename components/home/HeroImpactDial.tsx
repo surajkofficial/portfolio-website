@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -43,7 +43,7 @@ const modes: Record<
     href: "/services/google-ads-management-india",
     cta: "Explore Google Ads",
     sparkPath: "M2 4 L22 8 L42 12 L62 18 L82 23 L106 27",
-    color: "#c84b28",
+    color: "#b83f1d",
     dotBg: "bg-accent"
   },
   video: {
@@ -56,7 +56,7 @@ const modes: Record<
     cta: "Watch Short",
     external: true,
     sparkPath: "M2 28 L24 27 L44 24 L64 16 L84 7 L106 2",
-    color: "#c84b28",
+    color: "#b83f1d",
     dotBg: "bg-accent"
   }
 };
@@ -67,18 +67,30 @@ export function HeroImpactDial() {
   const [active, setActive] = useState<ModeKey>("seo");
   const current = modes[active];
 
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, idx: number) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const nextIdx = event.key === "ArrowRight" ? (idx + 1) % keys.length : (idx - 1 + keys.length) % keys.length;
+    setActive(keys[nextIdx]);
+    document.getElementById(`hero-tab-${keys[nextIdx]}`)?.focus();
+  }
+
   return (
     <div className="mt-3 rounded-2xl border border-border bg-white p-4 shadow-soft">
       <div className="flex flex-wrap gap-1.5 rounded-full bg-bg p-1" role="tablist" aria-label="Proof metrics">
-        {keys.map((key) => {
+        {keys.map((key, idx) => {
           const isSelected = active === key;
           return (
             <button
               key={key}
+              id={`hero-tab-${key}`}
               type="button"
               role="tab"
               aria-selected={isSelected}
+              aria-controls={`hero-panel-${key}`}
+              tabIndex={isSelected ? 0 : -1}
               onClick={() => setActive(key)}
+              onKeyDown={(e) => onTabKeyDown(e, idx)}
               className={`flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                 isSelected
                   ? "bg-[#111110] text-[#f9f8f3] shadow-soft"
@@ -91,13 +103,17 @@ export function HeroImpactDial() {
         })}
       </div>
 
-      <div key={active} className="panel-fade mt-4">
+      <div
+        key={active}
+        id={`hero-panel-${active}`}
+        role="tabpanel"
+        aria-labelledby={`hero-tab-${active}`}
+        className="panel-fade mt-4"
+      >
         <div className="flex items-end justify-between gap-4">
           <div>
             <div className="flex items-baseline gap-2">
-              <span
-                className="font-serif text-4xl font-normal leading-none tracking-[-0.03em] text-primary tabular-nums"
-              >
+              <span className="font-serif text-4xl font-normal leading-none tracking-[-0.03em] text-primary tabular-nums">
                 {current.metric}
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.05em] text-muted">
@@ -106,12 +122,7 @@ export function HeroImpactDial() {
             </div>
             <p className="mt-1.5 text-xs font-semibold text-primary">{current.label}</p>
           </div>
-          <svg
-            viewBox="0 0 110 32"
-            className="h-8 w-24 shrink-0"
-            fill="none"
-            aria-hidden="true"
-          >
+          <svg viewBox="0 0 110 32" className="h-8 w-24 shrink-0" fill="none" aria-hidden="true">
             <path
               d={current.sparkPath}
               stroke={current.color}

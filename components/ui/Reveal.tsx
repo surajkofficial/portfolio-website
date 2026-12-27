@@ -22,9 +22,8 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
       return;
     }
 
-    // If element is already inside or above the viewport on mount, reveal immediately
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.96) {
+    if (rect.top < window.innerHeight + 80) {
       setState("visible");
       return;
     }
@@ -37,14 +36,15 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 140px 0px" }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const style = delay > 0 ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined;
+  const cappedDelay = delay > 0 ? Math.min(Math.round(delay * 600), 160) : 0;
+  const style = cappedDelay > 0 ? { transitionDelay: `${cappedDelay}ms` } : undefined;
 
   return (
     <div

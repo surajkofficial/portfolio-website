@@ -18,7 +18,7 @@ export function buildServiceMetadata(slug: string): Metadata {
       url: canonicalUrl(path),
       title: service.title,
       description: service.description,
-      images: [{ url: service.image, width: 1200, height: 630, alt: service.imageAlt }]
+      images: [{ url: service.image, width: 1200, height: 800, alt: service.imageAlt }]
     },
     twitter: {
       card: "summary_large_image",

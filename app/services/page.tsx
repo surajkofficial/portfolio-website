@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     url: canonicalUrl("/services"),
     title: "Digital Marketing Services | SEO, Ads, Content and Analytics",
     description: "SEO, paid ads, content, reporting, and web UX services built around measurable growth.",
-    images: [{ url: servicePages[0].image, width: 1200, height: 630, alt: "Digital marketing services by Suraj Kumar Chandravanshi" }]
+    images: [{ url: servicePages[0].image, width: 1200, height: 800, alt: "Digital marketing services by Suraj Kumar Chandravanshi" }]
   },
   twitter: {
     card: "summary_large_image",
@@ -180,22 +180,12 @@ export default function ServicesPage() {
                 ["If the website feels unclear", "Start with Web & UI/UX so the page hierarchy, conversion path, Core Web Vitals, and SEO structure improve together."]
               ].map(([question, answer]) => (
                 <article key={question} className="card-subtle p-6">
-                  <h3 className="font-serif text-xl font-medium text-primary">{question}</h3>
+                  <h3 className="font-serif text-xl font-normal text-primary">{question}</h3>
                   <p className="mt-2.5 text-sm leading-7 text-secondary sm:text-base">{answer}</p>
                 </article>
               ))}
             </div>
           </Reveal>
-        </div>
-      </section>
-
-      <section className="section-padding bg-bg-dark text-[#faf9f5]" aria-labelledby="services-cta-title">
-        <div className="site-container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <h2 id="services-cta-title" className="font-serif text-3xl font-medium sm:text-4xl">Not sure which service fits?</h2>
-            <p className="mt-2 text-[#faf9f5]/75">Share your current bottleneck and I&apos;ll point you to the highest-impact starting point.</p>
-          </div>
-          <Button href="/#contact" variant="accent">Ask for a recommendation</Button>
         </div>
       </section>
 

@@ -17,6 +17,7 @@ export function NewsletterForm({
 }: NewsletterFormProps) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,6 +27,16 @@ export function NewsletterForm({
     const body = encodeURIComponent(`Hi Suraj,\n\nPlease add ${clean} to your Growth Logs email list.\n`);
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setSubmitted(true);
+  }
+
+  async function copyAddress() {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2400);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
@@ -57,8 +68,8 @@ export function NewsletterForm({
           type="submit"
           className={
             compact
-              ? "min-h-10 rounded-full bg-[#141413] px-4 text-sm font-semibold text-[#faf9f5] transition-colors hover:bg-accent"
-              : "min-h-11 shrink-0 rounded-full bg-[#141413] px-6 text-sm font-semibold text-[#faf9f5] transition-colors hover:bg-accent"
+              ? "min-h-10 rounded-full bg-[#111110] px-4 text-sm font-semibold text-[#f9f8f3] transition-colors hover:bg-accent"
+              : "min-h-11 shrink-0 rounded-full bg-[#111110] px-6 text-sm font-semibold text-[#f9f8f3] transition-colors hover:bg-accent"
           }
         >
           {buttonLabel}
@@ -66,8 +77,16 @@ export function NewsletterForm({
       </form>
       <div aria-live="polite">
         {submitted ? (
-          <p className="mt-2.5 flex items-center gap-1.5 text-xs font-medium text-green">
-            <Check size={14} aria-hidden="true" /> Email request opened — hit send to confirm!
+          <p className="mt-2.5 flex flex-wrap items-center gap-2 text-xs font-medium text-green">
+            <Check size={14} aria-hidden="true" />
+            <span>Email draft opened!</span>
+            <button
+              type="button"
+              onClick={copyAddress}
+              className="underline decoration-green/40 underline-offset-2 hover:text-primary"
+            >
+              {copied ? "Copied email" : `Copy ${site.email}`}
+            </button>
           </p>
         ) : null}
       </div>

@@ -57,6 +57,6 @@ export function getRelatedArticles(article: Article, limit = 3) {
     .slice(0, limit);
 }
 
-export function getCategories() {
-  return ["All", ...Array.from(new Set(getAllArticles().map((article) => article.category)))];
+export function getCategories(list: Article[] = getAllArticles()) {
+  return ["All", ...Array.from(new Set(list.map((article) => article.category)))];
 }

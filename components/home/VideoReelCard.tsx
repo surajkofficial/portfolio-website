@@ -47,6 +47,8 @@ export function VideoReelCard({
                 alt={`${title} — AI-edited YouTube Short with ${views} views`}
                 width={720}
                 height={1280}
+                sizes="(max-width: 640px) 176px, 162px"
+                loading="eager"
                 className="aspect-[9/16] w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <span className="absolute inset-0 grid place-items-center bg-black/25 transition-colors group-hover:bg-black/15">
