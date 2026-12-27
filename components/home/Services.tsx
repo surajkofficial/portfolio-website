@@ -1,37 +1,93 @@
 import Link from "next/link";
-import { ArrowRight, BarChart2, FileText, Layout, Search, Share2, TrendingUp } from "lucide-react";
+import { ArrowUpRight, BarChart2, FileText, Layout, Search, Share2, TrendingUp } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 const services = [
-  ["Search Engine Optimisation", Search, "/services/seo-consultant-delhi", "bg-[#d93025] text-white", "hover:border-l-[#d93025]", "Full-funnel organic strategy from technical foundations to content authority. Built for sustainable, compound growth.", ["Technical SEO audits", "Keyword research & mapping", "On-page optimisation", "Link acquisition strategy", "Competitor gap analysis"]],
-  ["Paid Advertising", TrendingUp, "/services/google-ads-management-india", "bg-[#fbbc04] text-primary", "hover:border-l-[#fbbc04]", "ROAS-focused campaigns across Google and Meta. Every rupee tracked, every audience tested, every decision data-backed.", ["Google Ads (Search, Display, Shopping)", "Meta Ads (Facebook & Instagram)", "Audience segmentation & testing", "A/B copy & creative testing", "Performance reporting dashboards"]],
-  ["Content Strategy", FileText, "/services/content-strategy-seo", "bg-[#188038] text-white", "hover:border-l-[#188038]", "Editorial content systems that rank and convert. Blog strategies, pillar pages, and conversion-focused copywriting.", ["SEO content calendars", "Pillar & cluster architecture", "WordPress publishing & management", "Conversion copywriting", "Blog performance audits"]],
-  ["Social Media Marketing", Share2, "/services/social-media-marketing", "bg-[#7627bb] text-white", "hover:border-l-[#7627bb]", "Organic social strategies for LinkedIn, Instagram, and Facebook — built around brand consistency and audience engagement.", ["Content calendar creation", "Brand voice development", "Community management", "Organic growth strategies"]],
-  ["Analytics & Reporting", BarChart2, "/services/analytics-reporting-ga4", "bg-[#0056d6] text-white", "hover:border-l-[#0056d6]", "Clear, decision-ready dashboards that turn GA4, Search Console, and ad data into actions leadership can act on.", ["GA4 setup & configuration", "Google Search Console analysis", "Custom Looker Studio dashboards", "Monthly performance reporting"]],
-  ["Web & UI/UX", Layout, "/services/web-design-ui-ux-delhi", "bg-[#1f1f1f] text-white", "hover:border-l-[#1f1f1f]", "SEO-friendly web builds and UI/UX improvements that improve Core Web Vitals, reduce bounce, and increase conversions.", ["WordPress development", "Landing page design", "CRO (Conversion Rate Optimisation)", "Core Web Vitals optimisation"]]
+  {
+    title: "Search Engine Optimisation",
+    Icon: Search,
+    href: "/services/seo-consultant-delhi",
+    description: "Technical foundations, search intent mapping, and AI-search readiness built for compounding organic traffic.",
+    bullets: ["Technical SEO & Core Web Vitals", "Keyword & intent mapping", "On-page & internal linking", "GEO / AI Overviews readiness"]
+  },
+  {
+    title: "Paid Advertising",
+    Icon: TrendingUp,
+    href: "/services/google-ads-management-india",
+    description: "ROAS-focused campaigns across Google and Meta. Every rupee tracked, tested, and tied to qualified pipeline.",
+    bullets: ["Google Ads (Search & Shopping)", "Meta Ads (Facebook & Instagram)", "Creative & A/B copy testing", "Conversion tracking & ROAS"]
+  },
+  {
+    title: "Content Strategy",
+    Icon: FileText,
+    href: "/services/content-strategy-seo",
+    description: "Editorial systems that earn rankings, AI citations, and customer trust — without generic filler.",
+    bullets: ["Topical clusters & calendars", "Pillar & comparison pages", "WordPress publishing systems", "Refresh & E-E-A-T audits"]
+  },
+  {
+    title: "Social Media Marketing",
+    Icon: Share2,
+    href: "/services/social-media-marketing",
+    description: "Consistent organic brand presence across LinkedIn, Instagram, and Facebook aligned with buyer intent.",
+    bullets: ["Monthly content calendars", "Brand voice positioning", "Community engagement", "Repurposing workflows"]
+  },
+  {
+    title: "Analytics & Reporting",
+    Icon: BarChart2,
+    href: "/services/analytics-reporting-ga4",
+    description: "Decision-ready dashboards that turn GA4, Search Console, and ad metrics into clear next actions.",
+    bullets: ["GA4 & event setup", "Search Console diagnostics", "Looker Studio dashboards", "Monthly growth reviews"]
+  },
+  {
+    title: "Web & UI/UX",
+    Icon: Layout,
+    href: "/services/web-design-ui-ux-delhi",
+    description: "Fast, accessible, SEO-friendly landing pages designed to convert mobile and desktop visitors cleanly.",
+    bullets: ["Responsive landing pages", "WordPress & Next.js polish", "Conversion rate optimization", "Speed & accessibility tuning"]
+  }
 ] as const;
 
 export function Services() {
   return (
-    <section id="services" className="section-padding bg-bg-alt" aria-labelledby="services-title">
+    <section id="services" className="section-padding border-y border-border bg-bg-alt/60" aria-labelledby="services-title">
       <div className="site-container">
-        <Reveal className="max-w-3xl">
-          <p className="label">What I Do</p>
-          <h2 id="services-title" className="heading-section mt-3 text-4xl md:text-5xl">Digital Marketing Services Built Around Measurable Outcomes</h2>
-          <p className="mt-4 text-lg text-secondary">No bloated retainers. No vanity metrics. Every engagement is scoped around what actually moves the business forward.</p>
+        <Reveal className="max-w-2xl">
+          <p className="label">Capabilities</p>
+          <h2 id="services-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
+            Services built around measurable outcomes
+          </h2>
+          <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
+            No bloated retainers or vanity dashboards. Every engagement is scoped around what actually moves rankings, leads, and revenue.
+          </p>
         </Reveal>
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {services.map(([title, Icon, href, accent, borderAccent, description, bullets], index) => (
+
+        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+          {services.map(({ title, Icon, href, description, bullets }, index) => (
             <Reveal key={title} delay={index * 0.03}>
-              <article className={`card group h-full border-l-4 border-l-transparent p-6 ${borderAccent}`}>
-                <div className={`grid h-12 w-12 place-items-center rounded-xl ${accent}`}><Icon size={22} /></div>
-                <h3 className="mt-6 font-jakarta text-xl font-extrabold">{title}</h3>
-                <p className="mt-3 text-sm leading-7 text-secondary">{description}</p>
-                <ul className="mt-5 space-y-2 text-sm font-semibold text-primary">
-                  {bullets.map((bullet) => <li key={bullet}>- {bullet}</li>)}
-                </ul>
-                <Link href={href} className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-blue">
-                  View service <ArrowRight size={15} />
+              <article className="card group flex h-full flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-bg text-primary transition-colors group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent">
+                    <Icon size={20} aria-hidden="true" />
+                  </span>
+                  <h3 className="mt-6 font-serif text-2xl font-medium tracking-[-0.015em] text-primary">
+                    {title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-6 text-secondary">{description}</p>
+                  <ul className="mt-5 space-y-2 border-t border-border pt-5 text-sm text-primary">
+                    {bullets.map((bullet) => (
+                      <li key={bullet} className="flex items-start gap-2.5">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <Link
+                  href={href}
+                  className="mt-7 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-accent-hover"
+                >
+                  View service <ArrowUpRight size={15} aria-hidden="true" />
                 </Link>
               </article>
             </Reveal>

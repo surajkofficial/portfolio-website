@@ -1,31 +1,44 @@
 import Link from "next/link";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CategoryChip } from "@/components/ui/CategoryChip";
 import { Reveal } from "@/components/ui/Reveal";
 import { type Article } from "@/lib/articles";
 
 export function FeaturedArticle({ article }: { article: Article }) {
   return (
-    <section className="site-container py-14" aria-labelledby="featured-title">
-      <Reveal className="card grid overflow-hidden lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="p-6 md:p-10">
-          <div className="flex flex-wrap gap-3">
-            <CategoryChip article={article} withEmoji />
-            <span className="inline-flex items-center gap-1 rounded-full bg-bg-alt px-3 py-1 text-xs font-extrabold uppercase tracking-[0.1em] text-secondary"><Star size={13} /> Featured</span>
+    <section className="site-container py-12 md:py-14" aria-labelledby="featured-title">
+      <Reveal className="card grid overflow-hidden lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="p-6 sm:p-8 md:p-10">
+          <div className="flex flex-wrap items-center gap-3">
+            <CategoryChip article={article} />
+            <span className="text-xs font-medium text-muted">Featured essay</span>
           </div>
-          <h2 id="featured-title" className="mt-6 font-jakarta text-3xl font-extrabold leading-tight md:text-4xl">{article.title}</h2>
-          <p className="mt-4 text-lg text-secondary">{article.excerpt}</p>
-          <p className="mt-5 text-sm font-bold text-muted">{article.dateFormatted} · {article.readTime}</p>
+          <h2 id="featured-title" className="mt-5 font-serif text-3xl font-medium leading-tight tracking-[-0.02em] text-primary sm:text-4xl">
+            {article.title}
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-7 text-secondary">{article.excerpt}</p>
+          <p className="mt-5 text-xs font-medium text-muted tabular-nums">
+            {article.dateFormatted} · {article.readTime}
+          </p>
           <div className="mt-4 flex items-center gap-3">
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-blue text-sm font-black text-white">SC</span>
-            <span className="font-bold">Suraj Kumar Chandravanshi</span>
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#141413] font-serif text-sm italic text-[#faf9f5]" aria-hidden="true">S</span>
+            <span className="text-sm font-semibold text-primary">Suraj Kumar Chandravanshi</span>
           </div>
-          <Link href={`/growth-logs/${article.slug}`} className="mt-8 inline-flex items-center gap-2 rounded-lg bg-blue px-6 py-3 font-bold text-white">Read Article <ArrowRight size={16} /></Link>
+          <Link
+            href={`/growth-logs/${article.slug}`}
+            className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#141413] px-5 py-2.5 text-sm font-semibold text-[#faf9f5] transition-colors hover:bg-accent"
+          >
+            Read article <ArrowUpRight size={16} aria-hidden="true" />
+          </Link>
         </div>
-        <div className="grid min-h-[320px] place-items-center bg-gradient-to-br from-[#e8f0fe] via-white to-[#e6f4ea] p-10">
+        <div className="grid min-h-[240px] place-items-center border-t border-border bg-bg-alt p-8 lg:border-l lg:border-t-0">
           <div className="text-center">
-            <div className="text-8xl" aria-hidden="true">{article.emoji}</div>
-            <div className="mt-8 rounded-2xl bg-white/80 p-5 font-bold shadow-sm">{article.readTime} · 5 sections · AI + SEO</div>
+            <div className="font-serif text-5xl font-medium italic text-accent sm:text-6xl" aria-hidden="true">
+              {article.emoji}
+            </div>
+            <div className="mt-6 rounded-full border border-border bg-white px-5 py-2 text-xs font-semibold text-secondary shadow-soft">
+              {article.readTime} · Case study &amp; notes
+            </div>
           </div>
         </div>
       </Reveal>

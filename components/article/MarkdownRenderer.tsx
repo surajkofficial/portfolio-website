@@ -34,10 +34,10 @@ const components: Components = {
   p({ children }) {
     const text = textContent(children);
     const callout = [
-      ["💡", "border-blue bg-[#e8f0fe]"],
-      ["⚠️", "border-yellow bg-[#fef7e0]"],
-      ["✅", "border-green bg-[#e6f4ea]"],
-      ["📌", "border-border bg-bg-alt"]
+      ["💡", "border-accent bg-accent-soft"],
+      ["⚠️", "border-yellow bg-yellow-soft"],
+      ["✅", "border-green bg-green-soft"],
+      ["📌", "border-border-strong bg-bg-alt"]
     ].find(([prefix]) => text.startsWith(prefix));
 
     if (text.trim() === "· · ·") {

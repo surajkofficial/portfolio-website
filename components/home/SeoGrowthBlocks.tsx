@@ -1,20 +1,20 @@
 import Link from "next/link";
-import { ArrowRight, BadgeCheck, Globe2, SearchCheck, Target } from "lucide-react";
+import { ArrowUpRight, Globe2, Plus, SearchCheck } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 const markets = [
-  ["Delhi & India", "Local SEO, lead generation, Hindi-English audience context, and service landing pages for Indian buyers."],
+  ["Delhi & India", "Local SEO, lead generation, Hindi–English buyer context, and high-converting service landing pages."],
   ["Germany", "International SEO readiness, English-first positioning, relocation openness, and B2B search demand research."],
-  ["Australia", "Service SEO, paid search testing, and content systems for competitive English-language markets."],
-  ["UAE", "Performance marketing and SEO strategy for brands selling to fast-moving, trust-sensitive audiences."]
+  ["Australia", "Service-sector SEO, paid search testing, and content systems built for competitive English markets."],
+  ["UAE", "Performance marketing and organic search strategy tailored to fast-moving, trust-sensitive audiences."]
 ] as const;
 
 const faqs = [
-  ["What services does Suraj offer?", "SEO consulting, Google Ads, Meta Ads, content strategy, social media marketing, GA4 reporting, and SEO-friendly web design."],
-  ["Can you work with clients outside Delhi?", "Yes. Suraj works remotely with brands in India and is open to opportunities in Germany, Australia, and the UAE."],
-  ["Do you improve conversions too?", "Yes. SEO and ads are connected to landing page clarity, CRO recommendations, tracking, and reporting so traffic can turn into leads."],
-  ["How do you report marketing performance?", "Reports focus on rankings, traffic quality, CPA, ROAS, leads, conversion paths, and clear next actions instead of vanity metrics."]
+  ["What services does Suraj offer?", "SEO consulting, GEO / AI search optimization, Google Ads, Meta Ads, content strategy, social media marketing, GA4 reporting, and SEO-friendly web design."],
+  ["Can you work with clients outside Delhi?", "Yes. I work remotely with brands across India and globally, and I am open to full-time relocation opportunities in Germany, Australia, and the UAE."],
+  ["How do you optimize for both Google and AI search (ChatGPT, Perplexity, AI Overviews)?", "Through clean server-rendered HTML, clear heading hierarchy, direct 40–60 word answers, structured data matching visible copy, verifiable stats, and consistent entity profiles across platforms."],
+  ["How do you report marketing performance?", "Reports focus on qualified rankings, organic traffic quality, CPA, ROAS, leads, conversion paths, and clear next actions instead of vanity metrics."]
 ] as const;
 
 const faqJsonLd = {
@@ -36,37 +36,49 @@ export function SeoGrowthBlocks() {
   return (
     <>
       <section className="section-padding site-container" aria-labelledby="geo-title">
-        <Reveal className="max-w-3xl">
-          <p className="label">Markets & Visibility</p>
-          <h2 id="geo-title" className="heading-section mt-3 text-4xl md:text-5xl">SEO, CRO, and Reporting for Buyers Across Markets</h2>
-          <p className="mt-4 text-lg text-secondary">
-            I build pages, campaigns, and reports that help both search engines and real buyers understand what you offer, where you serve, and why your result is worth choosing.
+        <Reveal className="max-w-2xl">
+          <p className="label">Markets &amp; AI visibility</p>
+          <h2 id="geo-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
+            Built for search engines, AI answers, and real buyers
+          </h2>
+          <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
+            I design pages, campaigns, and reporting so Google, ChatGPT, Perplexity, Claude, and human decision-makers all clearly understand what you offer and why it stands out.
           </p>
         </Reveal>
-        <div className="mt-10 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <div className="card h-full p-6 md:p-8">
-              <div className="grid h-12 w-12 place-items-center rounded-xl bg-[#e8f0fe] text-blue"><SearchCheck size={22} /></div>
-              <h3 className="mt-5 font-jakarta text-2xl font-extrabold">Search visibility with conversion intent</h3>
-              <p className="mt-3 text-secondary">
-                Technical SEO, content structure, internal links, landing page flow, and GA4 tracking are planned together so traffic has a clean path from impression to inquiry.
-              </p>
-              <div className="mt-6 grid gap-3 text-sm font-bold text-primary sm:grid-cols-3">
-                <span className="rounded-lg bg-bg-alt p-3">SEO audits</span>
-                <span className="rounded-lg bg-bg-alt p-3">CRO notes</span>
-                <span className="rounded-lg bg-bg-alt p-3">GA4 reports</span>
+            <div className="flex h-full flex-col justify-between rounded-[18px] border border-[#2b2a27] bg-[#141413] p-7 text-[#faf9f5] shadow-card sm:p-9">
+              <div>
+                <span className="grid h-11 w-11 place-items-center rounded-xl bg-[#faf9f5]/10 text-accent">
+                  <SearchCheck size={20} aria-hidden="true" />
+                </span>
+                <h3 className="mt-6 font-serif text-2xl font-medium leading-snug tracking-[-0.015em] sm:text-3xl">
+                  Search visibility tied to conversion intent
+                </h3>
+                <p className="mt-3 text-sm leading-7 text-[#faf9f5]/75 sm:text-base">
+                  Technical SEO, extractable answer structure, internal links, landing page clarity, and GA4 attribution are planned together as one system.
+                </p>
+              </div>
+              <div className="mt-8 flex flex-wrap gap-2 text-xs font-medium text-[#faf9f5]/85">
+                {["Technical SEO", "GEO / AEO", "CRO notes", "GA4 reporting"].map((tag) => (
+                  <span key={tag} className="rounded-full border border-[#faf9f5]/15 px-3 py-1.5">
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
           </Reveal>
-          <div className="grid gap-4 md:grid-cols-2">
+
+          <div className="grid gap-4 sm:grid-cols-2">
             {markets.map(([market, text], index) => (
               <Reveal key={market} delay={index * 0.03}>
-                <article className="card h-full p-5">
-                  <div className="flex items-center gap-3">
-                    <Globe2 className="text-blue" size={20} />
-                    <h3 className="font-jakarta text-lg font-extrabold">{market}</h3>
+                <article className="card h-full p-6">
+                  <div className="flex items-center gap-2.5">
+                    <Globe2 className="text-accent" size={18} aria-hidden="true" />
+                    <h3 className="font-serif text-xl font-medium text-primary">{market}</h3>
                   </div>
-                  <p className="mt-3 text-sm leading-7 text-secondary">{text}</p>
+                  <p className="mt-3 text-sm leading-6 text-secondary">{text}</p>
                 </article>
               </Reveal>
             ))}
@@ -74,33 +86,47 @@ export function SeoGrowthBlocks() {
         </div>
       </section>
 
-      <section className="section-padding bg-bg-alt" aria-labelledby="homepage-faq-title">
-        <div className="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="section-padding border-y border-border bg-bg-alt/60" aria-labelledby="homepage-faq-title">
+        <div className="site-container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <Reveal>
-            <p className="label">FAQ</p>
-            <h2 id="homepage-faq-title" className="heading-section mt-3 text-4xl md:text-5xl">Common Questions Before We Work Together</h2>
+            <p className="label">Questions</p>
+            <h2 id="homepage-faq-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[44px]">
+              Common questions before we work together
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-secondary sm:text-base">
+              Straight answers on how I work, what markets I support, and how performance is measured.
+            </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/services/seo-consultant-delhi" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-blue shadow-sm">
-                SEO service page <ArrowRight size={15} />
+              <Link
+                href="/services/seo-consultant-delhi"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-white px-4 py-2 text-sm font-semibold text-primary transition-colors hover:border-primary"
+              >
+                SEO service page <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
-              <Link href="/#contact" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-extrabold text-primary shadow-sm">
-                Contact Suraj <ArrowRight size={15} />
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-accent-hover transition-colors hover:text-primary"
+              >
+                Ask directly <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             </div>
           </Reveal>
-          <div className="grid gap-4">
+
+          <div className="divide-y divide-border rounded-2xl border border-border bg-white px-6 shadow-soft">
             {faqs.map(([question, answer], index) => (
-              <Reveal key={question} delay={index * 0.03}>
-                <article className="card p-5">
-                  <div className="flex items-start gap-3">
-                    {index % 2 === 0 ? <BadgeCheck className="mt-1 shrink-0 text-green" size={20} /> : <Target className="mt-1 shrink-0 text-blue" size={20} />}
-                    <div>
-                      <h3 className="font-jakarta text-lg font-extrabold">{question}</h3>
-                      <p className="mt-2 text-sm leading-7 text-secondary">{answer}</p>
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
+              <details key={question} className="faq-item group py-5" open={index === 0}>
+                <summary className="flex cursor-pointer items-center justify-between gap-4 text-left">
+                  <span className="font-serif text-lg font-medium leading-snug text-primary sm:text-xl">
+                    {question}
+                  </span>
+                  <span className="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-border text-secondary">
+                    <Plus size={16} aria-hidden="true" />
+                  </span>
+                </summary>
+                <p className="mt-3 max-w-2xl pr-10 text-sm leading-7 text-secondary sm:text-[15px]">
+                  {answer}
+                </p>
+              </details>
             ))}
           </div>
         </div>

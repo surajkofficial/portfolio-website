@@ -1,37 +1,62 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BarChart2, GraduationCap, Plane } from "lucide-react";
+import { ArrowUpRight, BarChart2, GraduationCap, Plane } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 const props = [
-  [GraduationCap, "Certified & Studying", "Currently preparing for IELTS and learning German (A1) for international relocation opportunities."],
-  [Plane, "Open to Relocation", "Actively exploring opportunities in Germany, Australia, and the UAE. Available for remote roles globally."],
-  [BarChart2, "Data Over Opinions", "Every recommendation I make is backed by numbers. I report clearly, honestly, and without vanity metrics."]
+  [GraduationCap, "Certified & studying", "Preparing for IELTS and learning German (A1) to support international collaboration and relocation."],
+  [Plane, "Open to relocation", "Exploring roles in Germany, Australia, and the UAE, and partnering remotely with global brands."],
+  [BarChart2, "Data over opinions", "Every recommendation is backed by numbers — reported clearly, honestly, and without vanity metrics."]
 ] as const;
 
 export function AboutSnapshot() {
   return (
-    <section className="section-padding bg-bg-alt" aria-labelledby="about-snapshot-title">
-      <div className="site-container grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr]">
-        <Reveal>
-          <Image src="/assets/surajjkofficial-png.png" alt="Suraj Kumar Chandravanshi in formal portrait" width={640} height={820} className="mx-auto aspect-[4/5] max-w-sm rounded-2xl object-cover object-[center_18%] shadow-card" />
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="label">About</p>
-          <h2 id="about-snapshot-title" className="heading-section mt-3 text-4xl md:text-5xl">The strategist behind the work.</h2>
-          <div className="mt-5 grid gap-4 text-lg leading-8 text-secondary">
-            <p>I&apos;m Suraj Kumar Chandravanshi — a Delhi-based SEO and Digital Marketing Specialist with 4+ years building organic and paid growth systems for B2B and B2C brands. My work sits at the intersection of strategy, data, and execution.</p>
-            <p>I&apos;ve managed digital marketing across 10+ client websites simultaneously — from technical SEO overhauls to ROAS-focused paid campaigns. I don&apos;t separate strategy from delivery: I own the outcome end to end.</p>
+    <section className="section-padding border-y border-border bg-bg-alt/60" aria-labelledby="about-snapshot-title">
+      <div className="site-container grid items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+        <Reveal className="mx-auto w-full max-w-[360px] lg:mx-0 lg:max-w-none">
+          <div className="overflow-hidden rounded-[22px] border border-border bg-white p-2.5 shadow-card">
+            <Image
+              src="/assets/surajjkofficial-png.png"
+              alt="Suraj Kumar Chandravanshi in formal portrait"
+              width={640}
+              height={820}
+              className="aspect-[4/5] w-full rounded-[14px] object-cover object-[center_18%]"
+            />
           </div>
-          <div className="mt-8 grid gap-4">
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <p className="label">About</p>
+          <h2 id="about-snapshot-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
+            The strategist behind the work
+          </h2>
+          <div className="mt-5 grid gap-4 text-base leading-7 text-secondary sm:text-lg sm:leading-8">
+            <p>
+              I&apos;m Suraj Kumar Chandravanshi — a Delhi-based SEO and digital marketing specialist with 4+ years building organic and paid growth systems for B2B and B2C brands. My work sits where strategy, data, and execution meet.
+            </p>
+            <p>
+              I&apos;ve managed growth across 10+ client websites simultaneously — from technical SEO overhauls to ROAS-focused paid campaigns. I don&apos;t hand off slides; I own outcomes end to end.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-3 sm:grid-cols-3">
             {props.map(([Icon, title, text]) => (
-              <div key={title} className="card flex gap-4 p-5">
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#e8f0fe] text-blue"><Icon size={20} /></span>
-                <span><strong className="block">{title}</strong><span className="text-sm text-secondary">{text}</span></span>
+              <div key={title} className="card-subtle p-5">
+                <span className="grid h-9 w-9 place-items-center rounded-lg bg-accent-soft text-accent">
+                  <Icon size={17} aria-hidden="true" />
+                </span>
+                <strong className="mt-4 block text-sm font-semibold text-primary">{title}</strong>
+                <p className="mt-1.5 text-xs leading-5 text-secondary">{text}</p>
               </div>
             ))}
           </div>
-          <Link href="/about" className="mt-8 inline-flex items-center gap-2 font-bold text-blue">Full Background <ArrowRight size={16} /></Link>
+
+          <Link
+            href="/about"
+            className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent-hover transition-colors hover:text-primary"
+          >
+            Read full background <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </Reveal>
       </div>
     </section>
