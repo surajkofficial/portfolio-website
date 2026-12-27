@@ -33,22 +33,23 @@ const config: Config = {
         "purple-soft": "rgb(var(--color-accent-purple-soft-rgb) / <alpha-value>)"
       },
       boxShadow: {
-        soft: "0 1px 2px rgba(20, 20, 19, 0.04)",
-        card: "0 1px 3px rgba(20, 20, 19, 0.04), 0 8px 24px rgba(20, 20, 19, 0.04)",
-        "card-hover": "0 4px 12px rgba(20, 20, 19, 0.06), 0 20px 40px rgba(20, 20, 19, 0.07)"
+        soft: "0 1px 2px rgba(17, 17, 16, 0.04)",
+        card: "0 1px 2px rgba(17, 17, 16, 0.03), 0 10px 30px -10px rgba(17, 17, 16, 0.08)",
+        "card-hover": "0 4px 12px rgba(17, 17, 16, 0.06), 0 24px 48px -12px rgba(17, 17, 16, 0.14)"
       },
       borderRadius: {
-        card: "18px"
+        card: "20px"
       },
       maxWidth: {
-        site: "1200px"
+        site: "1260px"
       },
       fontFamily: {
         display: ["var(--font-serif)", "Georgia", "serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
         jakarta: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
-        inter: ["var(--font-jakarta)", "system-ui", "sans-serif"]
+        inter: ["var(--font-jakarta)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"]
       }
     }
   },

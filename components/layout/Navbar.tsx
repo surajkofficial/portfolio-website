@@ -4,6 +4,7 @@ import site from "@/data/site.json";
 import { Button } from "@/components/ui/Button";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
 import { NavActiveLink } from "@/components/layout/NavActiveLink";
+import { DelhiClock } from "@/components/layout/DelhiClock";
 
 const serviceGroups = [
   {
@@ -31,26 +32,29 @@ const mobileServices = serviceGroups.flatMap((group) =>
 
 export function Navbar() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur-md">
-      <div className="site-container flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" className="flex min-w-0 items-center gap-3 group" aria-label="Suraj Chandravanshi home">
-          <span
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#141413] font-serif text-base font-medium italic text-[#faf9f5] transition-colors group-hover:bg-accent"
-            aria-hidden="true"
-          >
-            S
-          </span>
-          <span className="grid min-w-0 leading-tight">
-            <strong className="truncate font-serif text-lg font-medium tracking-[-0.015em] text-primary">
-              Suraj Chandravanshi
-            </strong>
-            <span className="truncate text-xs font-medium text-muted">
-              SEO &amp; AI Growth
+    <header className="sticky top-0 z-50 border-b border-border/80 bg-bg/85 backdrop-blur-md">
+      <div className="site-container flex h-[74px] items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3.5">
+          <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label="Suraj Chandravanshi home">
+            <span
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#111110] font-serif text-base font-medium italic text-[#f9f8f3] transition-colors group-hover:bg-accent"
+              aria-hidden="true"
+            >
+              S
             </span>
-          </span>
-        </Link>
+            <span className="grid min-w-0 leading-tight">
+              <strong className="truncate font-serif text-[19px] font-medium tracking-[-0.02em] text-primary">
+                Suraj Chandravanshi
+              </strong>
+              <span className="truncate font-mono text-[10px] uppercase tracking-[0.06em] text-muted">
+                Growth · GEO · AI Video
+              </span>
+            </span>
+          </Link>
+          <DelhiClock />
+        </div>
 
-        <nav className="hidden items-center gap-1 text-sm font-medium text-secondary lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-0.5 text-sm font-medium text-secondary lg:flex" aria-label="Primary navigation">
           {site.nav.map((item) => {
             if (item.label === "Services") {
               return (
@@ -62,7 +66,7 @@ export function Navbar() {
                     <div className="grid gap-6 rounded-2xl border border-border bg-white p-6 shadow-card-hover md:grid-cols-2">
                       {serviceGroups.map((group) => (
                         <div key={group.title}>
-                          <p className="mb-3 px-2 text-xs font-semibold text-muted">{group.title}</p>
+                          <p className="mb-3 px-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">{group.title}</p>
                           <div className="grid gap-1">
                             {group.items.map((service) => {
                               const Icon = service.icon;
@@ -87,11 +91,11 @@ export function Navbar() {
                       ))}
                       <Link
                         href="/#contact"
-                        className="col-span-full flex items-center justify-between gap-4 rounded-xl bg-[#141413] px-5 py-4 text-[#faf9f5] transition-colors hover:bg-[#2b2a27]"
+                        className="col-span-full flex items-center justify-between gap-4 rounded-xl bg-[#111110] px-5 py-4 text-[#f9f8f3] transition-colors hover:bg-[#262522]"
                       >
                         <div>
                           <span className="block text-sm font-semibold">Need a tailored growth roadmap?</span>
-                          <span className="mt-0.5 block text-xs text-[#faf9f5]/70">Share your market, goals, and current bottleneck.</span>
+                          <span className="mt-0.5 block text-xs text-[#f9f8f3]/70">Share your market, goals, and current bottleneck.</span>
                         </div>
                         <ArrowUpRight size={18} aria-hidden="true" className="shrink-0 text-accent" />
                       </Link>

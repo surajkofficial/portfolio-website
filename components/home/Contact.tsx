@@ -36,9 +36,9 @@ export function Contact() {
     <section id="contact" className="section-padding site-container" aria-labelledby="contact-title">
       <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
         <Reveal>
-          <p className="label">Contact</p>
-          <h2 id="contact-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
-            Let&apos;s talk about your next stage of growth
+          <p className="label">06 / Contact</p>
+          <h2 id="contact-title" className="heading-section mt-3 text-[36px] text-primary sm:text-5xl md:text-[52px]">
+            Let&apos;s talk about your <span className="italic">next stage</span> of growth
           </h2>
           <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
             Whether you need a technical SEO audit, GEO / AI-search strategy, paid ads overhaul, or a long-term growth partner — I respond within 24 hours on working days.
