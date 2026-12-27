@@ -6,8 +6,8 @@ import { type Article } from "@/lib/articles";
 
 export function ArticleFooter({ article, articles }: { article: Article; articles: Article[] }) {
   const index = articles.findIndex((item) => item.slug === article.slug);
-  const prev = articles[index + 1] ?? articles[0];
-  const next = articles[index - 1] ?? articles[articles.length - 1];
+  const older = articles[index + 1] ?? articles[0];
+  const newer = articles[index - 1] ?? articles[articles.length - 1];
 
   return (
     <footer className="site-container border-t border-border py-14">
@@ -20,7 +20,8 @@ export function ArticleFooter({ article, articles }: { article: Article; article
           className="h-20 w-20 shrink-0 rounded-full border border-border object-cover object-[center_18%]"
         />
         <div>
-          <h2 className="font-serif text-2xl font-medium text-primary">Written by {site.name}</h2>
+          <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">About the author</p>
+          <h2 className="mt-1 font-serif text-2xl font-normal text-primary">{site.name}</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-secondary sm:text-base">
             Delhi-based SEO, paid media, and AI growth specialist building search systems, performance campaigns, and high-retention AI video content.
           </p>
@@ -36,12 +37,18 @@ export function ArticleFooter({ article, articles }: { article: Article; article
       </div>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Link href={`/growth-logs/${prev.slug}`} className="card flex items-center gap-3 p-5 text-sm font-semibold text-primary">
+        <Link href={`/growth-logs/${older.slug}`} className="card flex items-center gap-4 p-5">
           <ArrowLeft size={16} aria-hidden="true" className="shrink-0 text-accent" />
-          <span className="line-clamp-2">{prev.title}</span>
+          <div className="min-w-0">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-muted">Previous log</span>
+            <span className="mt-1 line-clamp-2 block font-serif text-lg text-primary">{older.title}</span>
+          </div>
         </Link>
-        <Link href={`/growth-logs/${next.slug}`} className="card flex items-center justify-end gap-3 p-5 text-right text-sm font-semibold text-primary">
-          <span className="line-clamp-2">{next.title}</span>
+        <Link href={`/growth-logs/${newer.slug}`} className="card flex items-center justify-end gap-4 p-5 text-right">
+          <div className="min-w-0">
+            <span className="block font-mono text-[10px] uppercase tracking-[0.06em] text-muted">Next log</span>
+            <span className="mt-1 line-clamp-2 block font-serif text-lg text-primary">{newer.title}</span>
+          </div>
           <ArrowRight size={16} aria-hidden="true" className="shrink-0 text-accent" />
         </Link>
       </div>

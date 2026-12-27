@@ -30,6 +30,7 @@ export const metadata: Metadata = {
 export default function GrowthLogsPage() {
   const articles = getAllArticles();
   const featured = getFeaturedArticle();
+  const remaining = articles.filter((article) => article.slug !== featured.slug);
   const blogJsonLd = {
     "@context": "https://schema.org",
     "@type": "Blog",
@@ -67,22 +68,37 @@ export default function GrowthLogsPage() {
 
   return (
     <>
-      <section className="site-container py-14 md:py-20" aria-labelledby="growth-title">
-        <p className="label">Journal · Est. 2024</p>
-        <h1 id="growth-title" className="heading-display mt-4 text-5xl sm:text-6xl md:text-7xl">Growth Logs</h1>
-        <p className="mt-5 max-w-2xl text-base leading-7 text-secondary sm:text-lg">
-          Notes, systems, experiments, and lessons from building SEO, paid media, and AI-search workflows in public.
-        </p>
-        <div className="mt-8 grid gap-3 sm:max-w-xl sm:grid-cols-3">
-          {[`${articles.length} Articles`, "Case Studies & Notes", "Free Always"].map((item) => (
-            <div key={item} className="card-subtle px-4 py-3.5 text-center text-sm font-semibold text-primary">
-              {item}
+      <section className="border-b border-border bg-bg-alt/55 py-14 md:py-20" aria-labelledby="growth-title">
+        <div className="site-container flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            <p className="label">Journal · Est. 2024</p>
+            <h1 id="growth-title" className="heading-display mt-4 text-5xl sm:text-6xl md:text-7xl">
+              Growth <span className="italic text-accent">Logs</span>
+            </h1>
+            <p className="mt-5 text-base leading-7 text-secondary sm:text-lg">
+              Field notes, SEO case studies, AI workflow systems, and lessons from building in public.
+            </p>
+          </div>
+
+          <dl className="grid grid-cols-3 gap-6 border-t border-border pt-6 lg:border-t-0 lg:pt-0">
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">Published</dt>
+              <dd className="mt-1 font-serif text-2xl text-primary tabular-nums sm:text-3xl">{articles.length} logs</dd>
             </div>
-          ))}
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">Focus</dt>
+              <dd className="mt-1 font-serif text-2xl text-primary sm:text-3xl">SEO · AI</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.06em] text-muted">Access</dt>
+              <dd className="mt-1 font-serif text-2xl text-accent sm:text-3xl">Free</dd>
+            </div>
+          </dl>
         </div>
       </section>
+
       <FeaturedArticle article={featured} />
-      <CategoryFilter articles={articles.filter((article) => !article.featured)} />
+      <CategoryFilter articles={remaining} />
       <NewsletterCTA />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }} />

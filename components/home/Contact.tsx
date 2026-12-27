@@ -158,10 +158,19 @@ export function Contact() {
 
             <div aria-live="polite">
               {submitted ? (
-                <p className="flex items-start gap-2 rounded-xl bg-green-soft p-3 text-sm font-medium text-green">
-                  <Check size={17} aria-hidden="true" className="mt-0.5 shrink-0" />
-                  <span>Email draft opened! If your mail app didn&apos;t launch, copy {site.email} on the left.</span>
-                </p>
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-green-soft p-3.5 text-sm font-medium text-green">
+                  <span className="flex items-start gap-2">
+                    <Check size={17} aria-hidden="true" className="mt-0.5 shrink-0" />
+                    <span>Email draft opened! No mail app? Copy {site.email} directly.</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={copyEmail}
+                    className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-primary shadow-soft hover:bg-bg-alt"
+                  >
+                    {copied ? "Copied" : "Copy email"}
+                  </button>
+                </div>
               ) : null}
             </div>
 

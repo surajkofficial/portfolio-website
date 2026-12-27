@@ -15,28 +15,40 @@ const tools = ["Google Analytics 4", "Google Search Console", "Google Ads Manage
 const roles = [
   ["Oct 2020 – Jan 2024", "SEO Executive & Social Media Manager", "AT Digital Work Agency · Delhi, India", "Managed end-to-end SEO campaigns, Google Ads, and social media strategies for multiple B2B and B2C clients simultaneously. Delivered monthly performance reports, optimised landing pages, and built link acquisition systems that drove consistent organic growth across diverse industries."],
   ["2021 – 2023", "Co-Founder & Digital Marketing Lead", "Independent Venture · Delhi, India", "Co-founded an independent digital marketing consultancy focused on SEO and paid advertising for SMBs. Responsible for client acquisition, strategy development, and full delivery of services. Built systems that allowed one-person delivery of multi-channel campaigns across search, social, and content."],
-  ["Present", "Freelance SEO & Digital Marketing Consultant", "Independent · Remote · Delhi", "Currently working with select clients on SEO, Google Ads, and content strategy engagements. Actively seeking full-time opportunities in Germany, Australia, or the UAE. Studying IELTS and German (A1) to support international relocation."]
+  ["Present", "Freelance SEO, AI Growth & Video Consultant", "Independent · Remote · Delhi", "Currently partnering with select brands on SEO, GEO / AI search visibility, Google Ads, and AI video creation (244K+ views). Actively seeking full-time opportunities in Germany, Australia, or the UAE while studying IELTS and German (A1)."]
 ];
 
 export function MainContent() {
   return (
     <div className="grid gap-14">
       <section aria-labelledby="who-is-suraj">
-        <h2 id="who-is-suraj" className="heading-section text-3xl">Who is Suraj Kumar Chandravanshi?</h2>
-        <div className="mt-5 grid gap-4 text-lg leading-8 text-secondary">
-          <p>Suraj Kumar Chandravanshi is a Delhi-based SEO and Digital Marketing Specialist with over four years of hands-on professional experience. He helps B2B and B2C brands improve their online visibility, generate qualified leads, and grow revenue through data-driven digital marketing strategies.</p>
-          <p>He specialises in organic search engine optimisation, Google Ads campaign management, Meta advertising, social media strategy, WordPress content publishing, and marketing performance reporting. He has managed digital marketing for more than ten client websites across a range of industries.</p>
+        <p className="label">01 / Biography</p>
+        <h2 id="who-is-suraj" className="heading-section mt-3 text-3xl sm:text-4xl">
+          Who is Suraj Kumar Chandravanshi?
+        </h2>
+        <div className="mt-5 grid gap-4 text-base leading-7 text-secondary sm:text-lg sm:leading-8">
+          <p>
+            Suraj Kumar Chandravanshi is a Delhi-based SEO, digital marketing, and AI growth specialist with over four years of hands-on experience. He helps B2B and B2C brands build organic visibility, capture AI search citations, lower paid acquisition costs, and produce high-retention AI video content.
+          </p>
+          <p>
+            He has managed digital growth across more than ten client websites simultaneously — uniting technical SEO, Google &amp; Meta advertising, WordPress publishing, GA4 attribution, and modern AI workflows into one measurable system.
+          </p>
         </div>
       </section>
 
       <section aria-labelledby="professional-experience">
-        <h2 id="professional-experience" className="heading-section text-3xl">Professional Experience</h2>
-        <div className="relative mt-6 grid gap-5 before:absolute before:left-3 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-border-strong">
+        <p className="label">02 / Career</p>
+        <h2 id="professional-experience" className="heading-section mt-3 text-3xl sm:text-4xl">
+          Professional experience
+        </h2>
+        <div className="relative mt-7 grid gap-5 before:absolute before:left-3 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-border-strong">
           {roles.map(([date, title, company, text]) => (
             <article key={title} className="card-subtle relative ml-10 p-6">
               <span className="absolute -left-[34px] top-7 h-3 w-3 rounded-full bg-accent ring-8 ring-accent-soft" />
-              <p className="text-xs font-semibold text-accent-hover tabular-nums">{date}</p>
-              <h3 className="mt-2 font-serif text-xl font-medium text-primary">{title}</h3>
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.04em] text-accent-hover tabular-nums">
+                {date}
+              </p>
+              <h3 className="mt-2 font-serif text-2xl font-normal text-primary">{title}</h3>
               <p className="text-sm font-medium text-secondary">{company}</p>
               <p className="mt-3 text-sm leading-7 text-secondary">{text}</p>
             </article>
@@ -45,29 +57,49 @@ export function MainContent() {
       </section>
 
       <section aria-labelledby="skills-expertise">
-        <h2 id="skills-expertise" className="heading-section text-3xl">Skills & Expertise</h2>
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <p className="label">03 / Capabilities</p>
+        <h2 id="skills-expertise" className="heading-section mt-3 text-3xl sm:text-4xl">
+          Skills &amp; expertise
+        </h2>
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
           {skillGroups.map(([title, text]) => (
             <article key={title} className="card p-6">
-              <h3 className="font-jakarta text-xl font-extrabold">{title}</h3>
-              <p className="mt-3 text-secondary">{text}</p>
+              <h3 className="font-serif text-2xl font-normal text-primary">{title}</h3>
+              <p className="mt-3 text-sm leading-6 text-secondary">{text}</p>
             </article>
           ))}
         </div>
       </section>
 
       <section aria-labelledby="tools-platforms">
-        <h2 id="tools-platforms" className="heading-section text-3xl">Tools & Platforms</h2>
+        <p className="label">04 / Toolkit</p>
+        <h2 id="tools-platforms" className="heading-section mt-3 text-3xl sm:text-4xl">
+          Tools &amp; platforms
+        </h2>
         <div className="mt-5 flex flex-wrap gap-2">
-          {tools.map((tool) => <span key={tool} className="rounded-full bg-bg-alt px-4 py-2 text-sm font-bold text-secondary">{tool}</span>)}
+          {tools.map((tool) => (
+            <span
+              key={tool}
+              className="rounded-full border border-border bg-white px-4 py-2 font-mono text-xs font-medium text-secondary"
+            >
+              {tool}
+            </span>
+          ))}
         </div>
       </section>
 
       <section aria-labelledby="availability">
-        <h2 id="availability" className="heading-section text-3xl">Location & Availability</h2>
-        <div className="card mt-5 flex gap-4 p-6">
-          <MapPin className="mt-1 shrink-0 text-blue" />
-          <p className="text-secondary">Based in Delhi, India. Actively seeking full-time employment, freelance projects, and remote work opportunities. Open to international relocation — researching opportunities in Germany, Australia, and the UAE. Currently studying for IELTS certification and learning German at A1 beginner level to support international career goals.</p>
+        <p className="label">05 / Mobility</p>
+        <h2 id="availability" className="heading-section mt-3 text-3xl sm:text-4xl">
+          Location &amp; availability
+        </h2>
+        <div className="card-subtle mt-5 flex gap-4 p-6">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+            <MapPin size={18} aria-hidden="true" />
+          </span>
+          <p className="text-sm leading-7 text-secondary sm:text-base">
+            Based in Delhi, India. Actively seeking full-time employment, freelance engagements, and remote consulting. Open to international relocation — targeting Germany, Australia, and the UAE, while preparing for IELTS certification and German A1.
+          </p>
         </div>
       </section>
     </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Check } from "lucide-react";
 
 const lenses = {
@@ -34,28 +34,41 @@ const lenses = {
 } as const;
 
 type LensKey = keyof typeof lenses;
+const lensKeys = Object.keys(lenses) as LensKey[];
 
 export function AuditLensCard() {
   const [active, setActive] = useState<LensKey>("geo");
   const current = lenses[active];
 
+  function onTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, idx: number) {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const nextIdx = event.key === "ArrowRight" ? (idx + 1) % lensKeys.length : (idx - 1 + lensKeys.length) % lensKeys.length;
+    setActive(lensKeys[nextIdx]);
+    document.getElementById(`lens-tab-${lensKeys[nextIdx]}`)?.focus();
+  }
+
   return (
     <div className="flex h-full flex-col justify-between rounded-[24px] border border-[#262522] bg-[#111110] p-7 text-[#f9f8f3] shadow-card-hover sm:p-9">
       <div>
         <div className="flex flex-wrap gap-1.5 rounded-full bg-[#f9f8f3]/10 p-1" role="tablist" aria-label="Growth audit lens">
-          {(Object.keys(lenses) as LensKey[]).map((key) => {
+          {lensKeys.map((key, idx) => {
             const isSelected = active === key;
             return (
               <button
                 key={key}
+                id={`lens-tab-${key}`}
                 type="button"
                 role="tab"
                 aria-selected={isSelected}
+                aria-controls={`lens-panel-${key}`}
+                tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActive(key)}
+                onKeyDown={(e) => onTabKeyDown(e, idx)}
                 className={`flex-1 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-colors ${
                   isSelected
                     ? "bg-accent text-[#f9f8f3]"
-                    : "text-[#f9f8f3]/70 hover:text-[#f9f8f3]"
+                    : "text-[#f9f8f3]/75 hover:text-[#f9f8f3]"
                 }`}
               >
                 {lenses[key].tab}
@@ -64,7 +77,13 @@ export function AuditLensCard() {
           })}
         </div>
 
-        <div key={active} className="panel-fade mt-8">
+        <div
+          key={active}
+          id={`lens-panel-${active}`}
+          role="tabpanel"
+          aria-labelledby={`lens-tab-${active}`}
+          className="panel-fade mt-8"
+        >
           <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-[#f2a082]">
             Audit lens · {current.tab}
           </p>
@@ -82,7 +101,7 @@ export function AuditLensCard() {
         </div>
       </div>
 
-      <p className="mt-8 border-t border-[#f9f8f3]/12 pt-5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#f9f8f3]/50">
+      <p className="mt-8 border-t border-[#f9f8f3]/12 pt-5 font-mono text-[11px] uppercase tracking-[0.05em] text-[#f9f8f3]/55">
         One integrated framework · Zero fluff
       </p>
     </div>

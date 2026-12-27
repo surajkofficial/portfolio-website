@@ -67,6 +67,17 @@ export function Services() {
   const current = services[activeIndex];
   const ActiveIcon = current.Icon;
 
+  function onTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, idx: number) {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    const nextIdx =
+      event.key === "ArrowDown"
+        ? (idx + 1) % services.length
+        : (idx - 1 + services.length) % services.length;
+    setActiveIndex(nextIdx);
+    document.getElementById(`service-tab-${services[nextIdx].num}`)?.focus();
+  }
+
   return (
     <section id="services" className="section-padding border-y border-border bg-bg-alt/65" aria-labelledby="services-title">
       <div className="site-container">
@@ -87,17 +98,25 @@ export function Services() {
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-12">
           {/* Interactive numbered editorial list */}
-          <div className="divide-y divide-border border-y border-border" role="tablist" aria-label="Services">
+          <div
+            className="divide-y divide-border border-y border-border"
+            role="tablist"
+            aria-orientation="vertical"
+            aria-label="Services"
+          >
             {services.map((service, idx) => {
               const isSelected = idx === activeIndex;
               return (
                 <div key={service.num}>
                   <button
+                    id={`service-tab-${service.num}`}
                     type="button"
                     role="tab"
                     aria-selected={isSelected}
+                    aria-controls={`service-panel-${service.num}`}
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => setActiveIndex(idx)}
+                    onKeyDown={(e) => onTabKeyDown(e, idx)}
                     className={`group flex w-full items-center justify-between gap-4 py-6 text-left transition-colors ${
                       isSelected ? "text-primary" : "text-secondary hover:text-primary"
                     }`}
@@ -169,6 +188,9 @@ export function Services() {
           <div className="hidden lg:sticky lg:top-24 lg:block">
             <article
               key={current.num}
+              id={`service-panel-${current.num}`}
+              role="tabpanel"
+              aria-labelledby={`service-tab-${current.num}`}
               className="panel-fade overflow-hidden rounded-[24px] border border-[#262522] bg-[#111110] p-9 text-[#f9f8f3] shadow-card-hover"
             >
               <div className="flex items-center justify-between gap-4">

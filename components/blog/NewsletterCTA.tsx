@@ -2,8 +2,8 @@ import { NewsletterForm } from "@/components/blog/NewsletterForm";
 
 export function NewsletterCTA() {
   return (
-    <section className="border-t border-border bg-bg-alt/60 py-16" aria-labelledby="newsletter-title">
-      <div className="site-container card-subtle grid gap-6 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-10">
+    <section className="border-t border-border bg-bg-alt/60 py-16 pb-24 md:pb-16" aria-labelledby="newsletter-title">
+      <div className="site-container card-subtle grid gap-6 p-6 md:grid-cols-[1fr_auto] md:items-center md:p-10 md:pr-24 lg:pr-44">
         <div>
           <h2 id="newsletter-title" className="heading-section text-3xl text-primary">
             Get new logs in your inbox
