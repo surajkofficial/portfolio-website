@@ -27,8 +27,8 @@ export function AboutSnapshot() {
 
         <Reveal delay={0.08}>
           <p className="label">About</p>
-          <h2 id="about-snapshot-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
-            The strategist behind the work
+          <h2 id="about-snapshot-title" className="heading-section mt-3 text-[36px] text-primary sm:text-5xl md:text-[52px]">
+            The strategist <span className="italic">behind the work</span>
           </h2>
           <div className="mt-5 grid gap-4 text-base leading-7 text-secondary sm:text-lg sm:leading-8">
             <p>

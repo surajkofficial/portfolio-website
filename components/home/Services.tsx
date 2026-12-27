@@ -1,97 +1,207 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, BarChart2, FileText, Layout, Search, Share2, TrendingUp } from "lucide-react";
+import { ArrowUpRight, BarChart2, Check, FileText, Layout, Search, Share2, TrendingUp } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
 const services = [
   {
+    num: "01",
     title: "Search Engine Optimisation",
+    short: "Rankings & AI Search",
     Icon: Search,
     href: "/services/seo-consultant-delhi",
-    description: "Technical foundations, search intent mapping, and AI-search readiness built for compounding organic traffic.",
-    bullets: ["Technical SEO & Core Web Vitals", "Keyword & intent mapping", "On-page & internal linking", "GEO / AI Overviews readiness"]
+    summary: "Technical foundations, search intent mapping, internal links, and GEO / AI Overviews readiness engineered for compounding organic traffic.",
+    deliverables: ["Technical SEO & Core Web Vitals audit", "Commercial keyword & intent mapping", "On-page hierarchy & internal link hubs", "GEO / AI Overviews & schema setup"]
   },
   {
+    num: "02",
     title: "Paid Advertising",
+    short: "Google & Meta ROAS",
     Icon: TrendingUp,
     href: "/services/google-ads-management-india",
-    description: "ROAS-focused campaigns across Google and Meta. Every rupee tracked, tested, and tied to qualified pipeline.",
-    bullets: ["Google Ads (Search & Shopping)", "Meta Ads (Facebook & Instagram)", "Creative & A/B copy testing", "Conversion tracking & ROAS"]
+    summary: "ROAS-focused acquisition across Google and Meta. Every rupee tracked, tested, and tied directly to qualified pipeline instead of vanity clicks.",
+    deliverables: ["Google Search, Display & Shopping", "Meta Ads creative & audience testing", "Negative keyword & match-type rebuild", "Conversion tracking & ROAS reporting"]
   },
   {
+    num: "03",
     title: "Content Strategy",
+    short: "Editorial Systems",
     Icon: FileText,
     href: "/services/content-strategy-seo",
-    description: "Editorial systems that earn rankings, AI citations, and customer trust — without generic filler.",
-    bullets: ["Topical clusters & calendars", "Pillar & comparison pages", "WordPress publishing systems", "Refresh & E-E-A-T audits"]
+    summary: "High-trust editorial systems built to earn organic rankings, AI assistant citations, and buyer confidence without generic filler.",
+    deliverables: ["Topical clusters & monthly calendars", "Pillar, guide & comparison pages", "WordPress publishing workflows", "Content refresh & E-E-A-T audits"]
   },
   {
+    num: "04",
     title: "Social Media Marketing",
+    short: "Brand Distribution",
     Icon: Share2,
     href: "/services/social-media-marketing",
-    description: "Consistent organic brand presence across LinkedIn, Instagram, and Facebook aligned with buyer intent.",
-    bullets: ["Monthly content calendars", "Brand voice positioning", "Community engagement", "Repurposing workflows"]
+    summary: "Consistent organic brand presence across LinkedIn, Instagram, and YouTube Shorts aligned tightly with brand voice and growth goals.",
+    deliverables: ["Platform-specific content calendars", "Brand voice & hook frameworks", "Short-form AI video storytelling", "Organic growth & repurposing rhythm"]
   },
   {
+    num: "05",
     title: "Analytics & Reporting",
+    short: "GA4 & Attribution",
     Icon: BarChart2,
     href: "/services/analytics-reporting-ga4",
-    description: "Decision-ready dashboards that turn GA4, Search Console, and ad metrics into clear next actions.",
-    bullets: ["GA4 & event setup", "Search Console diagnostics", "Looker Studio dashboards", "Monthly growth reviews"]
+    summary: "Clean, decision-ready dashboards that translate GA4, Search Console, and ad spend data into clear weekly actions for leadership.",
+    deliverables: ["GA4 event & conversion architecture", "Search Console growth diagnostics", "Custom Looker Studio dashboards", "Plain-English executive summaries"]
   },
   {
+    num: "06",
     title: "Web & UI/UX",
+    short: "Speed & Conversion",
     Icon: Layout,
     href: "/services/web-design-ui-ux-delhi",
-    description: "Fast, accessible, SEO-friendly landing pages designed to convert mobile and desktop visitors cleanly.",
-    bullets: ["Responsive landing pages", "WordPress & Next.js polish", "Conversion rate optimization", "Speed & accessibility tuning"]
+    summary: "Fast, accessible, SEO-ready websites and landing pages designed to convert mobile and desktop visitors with zero visual friction.",
+    deliverables: ["Responsive editorial landing pages", "WordPress & Next.js polish", "Conversion rate optimization (CRO)", "Lighthouse & Core Web Vitals tuning"]
   }
 ] as const;
 
 export function Services() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const current = services[activeIndex];
+  const ActiveIcon = current.Icon;
+
   return (
-    <section id="services" className="section-padding border-y border-border bg-bg-alt/60" aria-labelledby="services-title">
+    <section id="services" className="section-padding border-y border-border bg-bg-alt/65" aria-labelledby="services-title">
       <div className="site-container">
-        <Reveal className="max-w-2xl">
-          <p className="label">Capabilities</p>
-          <h2 id="services-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
-            Services built around measurable outcomes
-          </h2>
-          <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
-            No bloated retainers or vanity dashboards. Every engagement is scoped around what actually moves rankings, leads, and revenue.
-          </p>
+        <Reveal className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="label">02 / Capabilities</p>
+            <h2 id="services-title" className="heading-section mt-3 text-[36px] text-primary sm:text-5xl md:text-[56px]">
+              Six disciplines, <span className="italic">one growth system</span>
+            </h2>
+          </div>
+          <Link
+            href="/services"
+            className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary underline decoration-border-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+          >
+            View all service pages <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {services.map(({ title, Icon, href, description, bullets }, index) => (
-            <Reveal key={title} delay={index * 0.03}>
-              <article className="card group flex h-full flex-col justify-between p-6 sm:p-7">
-                <div>
-                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-border bg-bg text-primary transition-colors group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent">
-                    <Icon size={20} aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-6 font-serif text-2xl font-medium tracking-[-0.015em] text-primary">
-                    {title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-secondary">{description}</p>
-                  <ul className="mt-5 space-y-2 border-t border-border pt-5 text-sm text-primary">
-                    {bullets.map((bullet) => (
-                      <li key={bullet} className="flex items-start gap-2.5">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent/80" aria-hidden="true" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+        <div className="mt-14 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-12">
+          {/* Interactive numbered editorial list */}
+          <div className="divide-y divide-border border-y border-border" role="tablist" aria-label="Services">
+            {services.map((service, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <div key={service.num}>
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    onClick={() => setActiveIndex(idx)}
+                    className={`group flex w-full items-center justify-between gap-4 py-6 text-left transition-colors ${
+                      isSelected ? "text-primary" : "text-secondary hover:text-primary"
+                    }`}
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-6">
+                      <span
+                        className={`font-mono text-xs tabular-nums transition-colors ${
+                          isSelected ? "text-accent" : "text-muted"
+                        }`}
+                      >
+                        {service.num}
+                      </span>
+                      <div>
+                        <span
+                          className={`block font-serif text-2xl font-normal tracking-[-0.02em] transition-transform duration-200 sm:text-3xl ${
+                            isSelected ? "translate-x-1 text-primary" : "group-hover:translate-x-1"
+                          }`}
+                        >
+                          {service.title}
+                        </span>
+                        <span className="mt-0.5 block font-mono text-[11px] uppercase tracking-[0.05em] text-muted sm:hidden">
+                          {service.short}
+                        </span>
+                      </div>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-4">
+                      <span className="hidden font-mono text-[11px] uppercase tracking-[0.05em] text-muted sm:inline">
+                        {service.short}
+                      </span>
+                      <span
+                        className={`grid h-9 w-9 place-items-center rounded-full border transition-all duration-200 ${
+                          isSelected
+                            ? "border-accent bg-accent text-[#f9f8f3]"
+                            : "border-border bg-white text-secondary group-hover:border-primary group-hover:text-primary"
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <ArrowUpRight size={15} />
+                      </span>
+                    </div>
+                  </button>
 
-                <Link
-                  href={href}
-                  className="mt-7 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-primary transition-colors hover:text-accent-hover"
-                >
-                  View service <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </article>
-            </Reveal>
-          ))}
+                  {/* Mobile inline detail */}
+                  {isSelected ? (
+                    <div className="panel-fade pb-6 pl-9 pr-2 lg:hidden">
+                      <p className="text-sm leading-6 text-secondary">{service.summary}</p>
+                      <ul className="mt-4 space-y-2 text-sm text-primary">
+                        {service.deliverables.map((item) => (
+                          <li key={item} className="flex items-start gap-2">
+                            <Check size={15} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <Link
+                        href={service.href}
+                        className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-hover"
+                      >
+                        Explore {service.title} <ArrowUpRight size={15} aria-hidden="true" />
+                      </Link>
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Sticky desktop spotlight preview */}
+          <div className="hidden lg:sticky lg:top-24 lg:block">
+            <article
+              key={current.num}
+              className="panel-fade overflow-hidden rounded-[24px] border border-[#262522] bg-[#111110] p-9 text-[#f9f8f3] shadow-card-hover"
+            >
+              <div className="flex items-center justify-between gap-4">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-accent text-[#f9f8f3]">
+                  <ActiveIcon size={22} aria-hidden="true" />
+                </span>
+                <span className="font-mono text-xs uppercase tracking-[0.06em] text-[#f9f8f3]/50 tabular-nums">
+                  {current.num} / 06
+                </span>
+              </div>
+
+              <h3 className="mt-7 font-serif text-3xl font-normal leading-tight tracking-[-0.02em] text-[#f9f8f3]">
+                {current.title}
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-[#f9f8f3]/72">{current.summary}</p>
+
+              <ul className="mt-7 space-y-3 border-t border-[#f9f8f3]/12 pt-6 text-sm text-[#f9f8f3]/90">
+                {current.deliverables.map((item) => (
+                  <li key={item} className="flex items-start gap-2.5">
+                    <Check size={16} className="mt-0.5 shrink-0 text-[#f2a082]" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href={current.href}
+                className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f9f8f3] px-5 py-2.5 text-sm font-semibold text-[#111110] transition-colors hover:bg-accent hover:text-[#f9f8f3]"
+              >
+                Explore full service <ArrowUpRight size={15} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
         </div>
       </div>
     </section>

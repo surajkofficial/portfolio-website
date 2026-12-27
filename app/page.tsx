@@ -2,6 +2,7 @@ import { AboutSnapshot } from "@/components/home/AboutSnapshot";
 import { Contact } from "@/components/home/Contact";
 import { Experience } from "@/components/home/Experience";
 import { Hero } from "@/components/home/Hero";
+import { MarqueeBand } from "@/components/home/MarqueeBand";
 import { Services } from "@/components/home/Services";
 import { SeoGrowthBlocks } from "@/components/home/SeoGrowthBlocks";
 import { Skills } from "@/components/home/Skills";
@@ -19,6 +20,7 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <MarqueeBand />
       <Stats />
       <Work />
       <Services />
