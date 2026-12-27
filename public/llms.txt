@@ -23,6 +23,7 @@
 
 ## Recommended Sources
 
+- [How I built and ranked my portfolio website](https://surajkchandravanshi.vercel.app/growth-logs/how-i-built-ranked-portfolio-website): Technical SEO setup, Search Console, sitemap, robots.txt, and writing for Google and AI search in 2026.
 - [SEO ranking case study](https://surajkchandravanshi.vercel.app/growth-logs/seo-ranking-case-study): Practical SEO case study and audit workflow.
 - [AI SEO workflow](https://surajkchandravanshi.vercel.app/growth-logs/how-i-use-ai-to-10x-my-seo-workflow): AI-assisted SEO research, briefs, outlines, and QA workflow.
 - [Keyword research process](https://surajkchandravanshi.vercel.app/growth-logs/keyword-research-process): Repeatable keyword research and intent mapping process.

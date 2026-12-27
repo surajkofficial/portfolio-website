@@ -9,17 +9,30 @@ export function ArticleBody({ article, related }: { article: Article; related: A
       <article>
         <MarkdownRenderer content={article.content} />
       </article>
-      <aside className="grid h-fit gap-8 rounded-2xl border border-border bg-white p-5 shadow-sm lg:sticky lg:top-24">
+      <aside className="card-subtle grid h-fit gap-7 p-6 lg:sticky lg:top-24">
         <TableOfContents content={article.content} />
         <div className="h-px bg-border" />
         <RelatedArticles articles={related} />
         <div className="h-px bg-border" />
         <div>
-          <h2 className="font-jakarta text-lg font-extrabold">Enjoyed this? Get the next one.</h2>
-          <form className="mt-4 grid gap-2">
+          <h2 className="font-serif text-lg font-medium text-primary">Enjoyed this? Get the next one.</h2>
+          <form className="mt-4 grid gap-2.5">
             <label className="sr-only" htmlFor="article-email">Email address</label>
-            <input id="article-email" type="email" required placeholder="Email address" className="rounded-lg border border-border px-3 py-3" />
-            <button type="submit" className="rounded-lg bg-blue px-4 py-3 font-bold text-white">Subscribe</button>
+            <input
+              id="article-email"
+              type="email"
+              autoComplete="email"
+              spellCheck={false}
+              required
+              placeholder="you@company.com…"
+              className="min-h-10 rounded-full border border-border bg-bg px-4 text-sm text-primary placeholder:text-muted focus:border-accent focus:bg-white focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="min-h-10 rounded-full bg-[#141413] px-4 text-sm font-semibold text-[#faf9f5] transition-colors hover:bg-accent"
+            >
+              Subscribe
+            </button>
           </form>
         </div>
       </aside>

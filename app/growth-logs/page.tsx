@@ -67,12 +67,18 @@ export default function GrowthLogsPage() {
 
   return (
     <>
-      <section className="site-container py-20" aria-labelledby="growth-title">
-        <p className="label">Journal · Est. 2024 <span className="ml-2 rounded-full bg-[#e6f4ea] px-2 py-1 text-[10px] text-green">PEAK↑ GROWING</span></p>
-        <h1 id="growth-title" className="heading-display mt-3 text-6xl md:text-7xl">Growth Logs</h1>
-        <p className="mt-5 max-w-2xl text-lg text-secondary">Notes, systems, experiments, and lessons from my journey in AI, SEO, digital marketing, and building publicly.</p>
-        <div className="mt-8 grid gap-3 sm:grid-cols-3">
-          {["12 Entries", "Weekly Updates", "Free Always"].map((item) => <div key={item} className="card p-4 text-center font-extrabold">{item}</div>)}
+      <section className="site-container py-14 md:py-20" aria-labelledby="growth-title">
+        <p className="label">Journal · Est. 2024</p>
+        <h1 id="growth-title" className="heading-display mt-4 text-5xl sm:text-6xl md:text-7xl">Growth Logs</h1>
+        <p className="mt-5 max-w-2xl text-base leading-7 text-secondary sm:text-lg">
+          Notes, systems, experiments, and lessons from building SEO, paid media, and AI-search workflows in public.
+        </p>
+        <div className="mt-8 grid gap-3 sm:max-w-xl sm:grid-cols-3">
+          {[`${articles.length} Articles`, "Case Studies & Notes", "Free Always"].map((item) => (
+            <div key={item} className="card-subtle px-4 py-3.5 text-center text-sm font-semibold text-primary">
+              {item}
+            </div>
+          ))}
         </div>
       </section>
       <FeaturedArticle article={featured} />

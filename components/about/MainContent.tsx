@@ -30,14 +30,14 @@ export function MainContent() {
 
       <section aria-labelledby="professional-experience">
         <h2 id="professional-experience" className="heading-section text-3xl">Professional Experience</h2>
-        <div className="relative mt-6 grid gap-5 before:absolute before:left-3 before:top-2 before:h-[calc(100%-16px)] before:w-0.5 before:bg-blue/25">
+        <div className="relative mt-6 grid gap-5 before:absolute before:left-3 before:top-2 before:h-[calc(100%-16px)] before:w-px before:bg-border-strong">
           {roles.map(([date, title, company, text]) => (
-            <article key={title} className="relative ml-10 rounded-2xl border border-border bg-white p-5 shadow-sm">
-              <span className="absolute -left-[37px] top-6 h-3 w-3 rounded-full bg-blue ring-8 ring-[#e8f0fe]" />
-              <p className="text-xs font-extrabold uppercase tracking-[0.1em] text-blue">{date}</p>
-              <h3 className="mt-2 font-jakarta text-xl font-extrabold">{title}</h3>
-              <p className="font-bold text-secondary">{company}</p>
-              <p className="mt-3 text-secondary">{text}</p>
+            <article key={title} className="card-subtle relative ml-10 p-6">
+              <span className="absolute -left-[34px] top-7 h-3 w-3 rounded-full bg-accent ring-8 ring-accent-soft" />
+              <p className="text-xs font-semibold text-accent-hover tabular-nums">{date}</p>
+              <h3 className="mt-2 font-serif text-xl font-medium text-primary">{title}</h3>
+              <p className="text-sm font-medium text-secondary">{company}</p>
+              <p className="mt-3 text-sm leading-7 text-secondary">{text}</p>
             </article>
           ))}
         </div>

@@ -7,7 +7,7 @@ type RevealProps = {
 };
 
 export function Reveal({ children, className, delay = 0 }: RevealProps) {
-  const style = delay > 0 ? { transitionDelay: `${Math.round(delay * 1000)}ms` } : undefined;
+  const style = delay > 0 ? { animationDelay: `${Math.round(delay * 1000)}ms` } : undefined;
 
   return (
     <div className={className ? `reveal ${className}` : "reveal"} style={style}>

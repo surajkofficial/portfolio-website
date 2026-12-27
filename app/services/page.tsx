@@ -18,13 +18,13 @@ const serviceIcons = {
 } as const;
 
 const accentClasses = [
-  "bg-[#d93025] text-white",
-  "bg-[#fbbc04] text-primary",
-  "bg-[#7627bb] text-white",
-  "bg-[#188038] text-white",
-  "bg-[#0056d6] text-white",
-  "bg-[#d7e35f] text-primary",
-  "bg-[#1f1f1f] text-white"
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent",
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent",
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent",
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent",
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent",
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent",
+  "border border-border bg-bg text-primary group-hover:border-accent/40 group-hover:bg-accent-soft group-hover:text-accent"
 ] as const;
 
 export const metadata: Metadata = {
@@ -69,40 +69,42 @@ export default function ServicesPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-white" aria-labelledby="services-page-title">
+      <section className="relative overflow-hidden bg-bg" aria-labelledby="services-page-title">
         <div className="site-container py-6">
-          <nav className="flex flex-wrap items-center gap-2 text-sm font-bold text-secondary" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-blue">Home</Link>
+          <nav className="flex flex-wrap items-center gap-2 text-sm font-medium text-secondary" aria-label="Breadcrumb">
+            <Link href="/" className="hover:text-primary">Home</Link>
             <span aria-hidden="true">/</span>
             <span className="text-primary">Services</span>
           </nav>
         </div>
 
-        <div className="site-container grid gap-10 pb-16 pt-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:pb-24">
+        <div className="site-container grid gap-10 pb-16 pt-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pb-24">
           <Reveal>
             <p className="label">Services</p>
-            <h1 id="services-page-title" className="heading-display mt-4 text-5xl md:text-6xl">Growth Services Built For Search, Paid Media and Clear Reporting</h1>
-            <p className="mt-5 max-w-3xl text-xl leading-9 text-secondary">
-              A focused service stack for brands that need better rankings, cleaner campaigns, stronger content, clearer analytics, and websites that convert.
+            <h1 id="services-page-title" className="heading-display mt-4 text-4xl sm:text-5xl md:text-6xl">
+              Growth services built for search, paid media, and clear reporting
+            </h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-secondary sm:text-lg sm:leading-8">
+              A focused service stack for brands that need stronger rankings, AI-search visibility, cleaner campaigns, sharper content, and websites that convert.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button href="/#contact">Plan My Growth Stack <ArrowRight size={16} /></Button>
-              <Button href="/growth-logs/seo-ranking-case-study" variant="secondary">Read SEO Case Study</Button>
+              <Button href="/#contact">Plan my growth stack <ArrowRight size={16} aria-hidden="true" /></Button>
+              <Button href="/growth-logs/seo-ranking-case-study" variant="secondary">Read SEO case study</Button>
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
-            <div className="overflow-hidden rounded-lg border border-border bg-white shadow-card">
+          <Reveal delay={0.08}>
+            <div className="overflow-hidden rounded-[22px] border border-border bg-white shadow-card">
               <div className="grid grid-cols-2 gap-px bg-border">
                 {servicePages.slice(0, 4).map((service, index) => {
                   const Icon = serviceIcons[service.slug as keyof typeof serviceIcons];
                   return (
-                    <Link key={service.slug} href={`/services/${service.slug}`} className="group bg-white p-5 transition hover:bg-bg-alt">
-                      <span className={`grid h-11 w-11 place-items-center rounded-md ${accentClasses[index]}`}>
-                        <Icon size={20} />
+                    <Link key={service.slug} href={`/services/${service.slug}`} className="group bg-white p-5 transition-colors hover:bg-bg-alt">
+                      <span className={`grid h-10 w-10 place-items-center rounded-xl transition-colors ${accentClasses[index]}`}>
+                        <Icon size={18} aria-hidden="true" />
                       </span>
-                      <strong className="mt-4 block font-jakarta text-lg font-extrabold text-primary">{service.label}</strong>
-                      <span className="mt-2 block text-sm leading-6 text-secondary">{service.highlights[0].label}</span>
+                      <strong className="mt-4 block font-serif text-lg font-medium text-primary">{service.label}</strong>
+                      <span className="mt-1.5 block text-xs leading-5 text-secondary">{service.highlights[0].label}</span>
                     </Link>
                   );
                 })}
@@ -112,12 +114,16 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-bg-alt" aria-labelledby="services-grid-title">
+      <section className="section-padding border-y border-border bg-bg-alt/60" aria-labelledby="services-grid-title">
         <div className="site-container">
-          <Reveal className="max-w-3xl">
-            <p className="label">Choose The Right Service</p>
-            <h2 id="services-grid-title" className="heading-section mt-3 text-4xl md:text-5xl">Every Service Has A Clear Outcome</h2>
-            <p className="mt-4 text-lg text-secondary">Each page explains the problem, process, deliverables, proof, FAQs, and related services so users and search engines understand the offer.</p>
+          <Reveal className="max-w-2xl">
+            <p className="label">Choose the right service</p>
+            <h2 id="services-grid-title" className="heading-section mt-3 text-3xl sm:text-4xl md:text-5xl">
+              Every service has a clear outcome
+            </h2>
+            <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
+              Each page explains the problem, process, deliverables, proof, FAQs, and related services so buyers and search engines understand the offer immediately.
+            </p>
           </Reveal>
 
           <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -125,26 +131,28 @@ export default function ServicesPage() {
               const Icon = serviceIcons[service.slug as keyof typeof serviceIcons];
               return (
                 <Reveal key={service.slug} delay={index * 0.03}>
-                  <article className="group h-full overflow-hidden rounded-lg border border-border bg-white shadow-card transition hover:border-blue">
+                  <article className="card group flex h-full flex-col overflow-hidden">
                     <Image src={service.image} alt={service.imageAlt} width={900} height={600} sizes="(min-width: 1280px) 31vw, (min-width: 768px) 45vw, 92vw" className="aspect-[3/2] w-full object-cover" loading={index < 2 ? "eager" : "lazy"} />
-                    <div className="p-6">
-                      <div className="flex items-center gap-3">
-                        <span className={`grid h-11 w-11 place-items-center rounded-md ${accentClasses[index % accentClasses.length]}`}>
-                          <Icon size={20} />
-                        </span>
-                        <h3 className="font-jakarta text-xl font-extrabold text-primary">{service.label}</h3>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex items-center gap-3">
+                          <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl transition-colors ${accentClasses[index % accentClasses.length]}`}>
+                            <Icon size={18} aria-hidden="true" />
+                          </span>
+                          <h3 className="font-serif text-xl font-medium text-primary">{service.label}</h3>
+                        </div>
+                        <p className="mt-4 text-sm leading-6 text-secondary">{service.description}</p>
+                        <ul className="mt-5 grid gap-2 text-sm text-primary">
+                          {service.deliverables.slice(0, 3).map((item) => (
+                            <li key={item} className="flex gap-2">
+                              <CheckCircle2 className="mt-0.5 shrink-0 text-green" size={16} aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                      <p className="mt-4 text-sm leading-7 text-secondary">{service.description}</p>
-                      <ul className="mt-5 grid gap-2 text-sm font-semibold text-primary">
-                        {service.deliverables.slice(0, 3).map((item) => (
-                          <li key={item} className="flex gap-2">
-                            <CheckCircle2 className="mt-0.5 shrink-0 text-green" size={17} />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <Link href={`/services/${service.slug}`} className="mt-6 inline-flex items-center gap-2 text-sm font-extrabold text-blue">
-                        View {service.label} <ArrowRight size={15} />
+                      <Link href={`/services/${service.slug}`} className="mt-6 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent-hover transition-colors hover:text-primary">
+                        View {service.label} <ArrowRight size={15} aria-hidden="true" />
                       </Link>
                     </div>
                   </article>
@@ -156,12 +164,14 @@ export default function ServicesPage() {
       </section>
 
       <section className="section-padding site-container" aria-labelledby="services-faq-title">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal>
-            <p className="label">Common Questions</p>
-            <h2 id="services-faq-title" className="heading-section mt-3 text-4xl">Which Service Should You Start With?</h2>
+            <p className="label">Common questions</p>
+            <h2 id="services-faq-title" className="heading-section mt-3 text-3xl sm:text-4xl">
+              Which service should you start with?
+            </h2>
           </Reveal>
-          <Reveal delay={0.1}>
+          <Reveal delay={0.08}>
             <div className="grid gap-4">
               {[
                 ["If traffic is low", "Start with SEO consulting and content strategy so the site has clean technical foundations and useful pages."],
@@ -169,9 +179,9 @@ export default function ServicesPage() {
                 ["If reporting is confusing", "Start with GA4 analytics and Looker Studio reporting so decisions are based on real source, lead, and conversion data."],
                 ["If the website feels unclear", "Start with Web & UI/UX so the page hierarchy, conversion path, Core Web Vitals, and SEO structure improve together."]
               ].map(([question, answer]) => (
-                <article key={question} className="rounded-lg border border-border bg-white p-6 shadow-card">
-                  <h3 className="font-jakarta text-xl font-extrabold text-primary">{question}</h3>
-                  <p className="mt-3 text-secondary">{answer}</p>
+                <article key={question} className="card-subtle p-6">
+                  <h3 className="font-serif text-xl font-medium text-primary">{question}</h3>
+                  <p className="mt-2.5 text-sm leading-7 text-secondary sm:text-base">{answer}</p>
                 </article>
               ))}
             </div>
@@ -179,13 +189,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="section-padding bg-blue text-white" aria-labelledby="services-cta-title">
-        <div className="site-container flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+      <section className="section-padding bg-bg-dark text-[#faf9f5]" aria-labelledby="services-cta-title">
+        <div className="site-container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div>
-            <h2 id="services-cta-title" className="font-jakarta text-3xl font-extrabold">Not sure which service fits?</h2>
-            <p className="mt-2 text-white/80">Share the current bottleneck and I will point you to the most useful starting point.</p>
+            <h2 id="services-cta-title" className="font-serif text-3xl font-medium sm:text-4xl">Not sure which service fits?</h2>
+            <p className="mt-2 text-[#faf9f5]/75">Share your current bottleneck and I&apos;ll point you to the highest-impact starting point.</p>
           </div>
-          <Button href="/#contact" variant="secondary" className="border-white bg-white text-blue hover:bg-white/90">Ask For A Recommendation</Button>
+          <Button href="/#contact" variant="accent">Ask for a recommendation</Button>
         </div>
       </section>
 

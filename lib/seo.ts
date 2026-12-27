@@ -138,13 +138,17 @@ export function personJsonLd() {
     knowsAbout: [
       "SEO",
       "Technical SEO",
+      "Generative Engine Optimization (GEO)",
+      "Answer Engine Optimization (AEO)",
+      "Entity SEO",
       "Google Ads",
       "Meta Ads",
       "Content Strategy",
       "Social Media Marketing",
       "GA4",
       "Search Console",
-      "Looker Studio"
+      "Looker Studio",
+      "Core Web Vitals"
     ],
     knowsLanguage: ["Hindi", "English", "German"],
     sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean),

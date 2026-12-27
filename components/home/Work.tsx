@@ -1,61 +1,118 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 import { CategoryChip } from "@/components/ui/CategoryChip";
 
 export function Work() {
   return (
     <section id="work" className="section-padding site-container" aria-labelledby="work-title">
-      <Reveal className="max-w-3xl">
-        <p className="label">Selected Work</p>
-        <h2 id="work-title" className="heading-section mt-3 text-4xl text-primary md:text-5xl">SEO & Ads Case Studies — Real Campaigns, Real Numbers</h2>
-        <p className="mt-4 text-lg text-secondary">Real campaigns, real numbers. Every case study represents a brand problem I was brought in to solve.</p>
+      <Reveal className="max-w-2xl">
+        <p className="label">Selected work</p>
+        <h2 id="work-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
+          Real campaigns, real numbers
+        </h2>
+        <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
+          Every case study represents a concrete business bottleneck across organic search or paid acquisition.
+        </p>
       </Reveal>
 
       <div className="mt-12 grid gap-8">
-        <Reveal className="card grid overflow-hidden lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="p-6 md:p-10">
-            <CategoryChip category="SEO Journey" />
-            <h3 className="mt-6 font-jakarta text-3xl font-extrabold leading-tight">From Page 3 to Page 1 in 90 Days — E-Commerce Brand</h3>
-            <p className="mt-4 text-secondary">A Delhi-based e-commerce store was stuck on page 3 for their primary category keywords, losing thousands in potential revenue monthly. I conducted a full technical audit, restructured their site architecture, and built a targeted link acquisition campaign.</p>
-            <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              {["+340% Organic Traffic", "#1-3 Rankings for 14 Keywords", "+280% Organic Revenue"].map((item) => (
-                <div key={item} className="rounded-xl bg-bg-alt p-4 text-sm font-bold text-primary">{item}</div>
+        <Reveal className="card grid overflow-hidden lg:grid-cols-[1.1fr_0.9fr]">
+          <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10">
+            <div>
+              <CategoryChip category="SEO Journey" />
+              <h3 className="mt-5 font-serif text-2xl font-medium leading-snug tracking-[-0.015em] text-primary sm:text-3xl">
+                From page 3 to page 1 in 90 days — e-commerce brand
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-secondary sm:text-base">
+                A Delhi-based e-commerce store was stuck on page 3 for its primary category keywords, missing high-intent revenue every month. I ran a technical audit, restructured site architecture, sharpened search intent, and built focused internal linking and outreach.
+              </p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {[
+                  ["+340%", "Organic traffic"],
+                  ["Top 3", "For 14 keywords"],
+                  ["+280%", "Organic revenue"]
+                ].map(([metric, note]) => (
+                  <div key={note} className="rounded-xl border border-border bg-bg p-3.5">
+                    <span className="block font-serif text-2xl font-medium text-primary tabular-nums">{metric}</span>
+                    <span className="mt-1 block text-xs font-medium text-secondary">{note}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <Link
+              href="/growth-logs/seo-ranking-case-study"
+              className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent-hover transition-colors hover:text-primary"
+            >
+              Read case study <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="flex min-h-[260px] flex-col justify-end border-t border-border bg-green-soft/60 p-6 sm:p-10 lg:border-l lg:border-t-0">
+            <p className="mb-6 text-xs font-semibold text-green">Monthly organic visibility index</p>
+            <div className="flex h-48 items-end gap-3 sm:gap-4" aria-hidden="true">
+              {[36, 48, 62, 76, 88, 100].map((height, index) => (
+                <div key={height} className="flex h-full flex-1 flex-col items-center justify-end gap-2.5">
+                  <div
+                    className="w-full rounded-t-lg bg-green/90"
+                    style={{ height: `${height}%` }}
+                  />
+                  <span className="text-xs font-medium text-secondary tabular-nums">M{index + 1}</span>
+                </div>
               ))}
             </div>
-            <Link href="/growth-logs/seo-ranking-case-study" className="mt-8 inline-flex items-center gap-2 font-bold text-blue">Read Case Study <ArrowRight size={16} /></Link>
-          </div>
-          <div className="flex min-h-[320px] items-end gap-4 bg-[#e8f0fe] p-10">
-            {[36, 48, 62, 76, 88, 100].map((height, index) => (
-              <div key={height} className="flex flex-1 flex-col items-center gap-3">
-                <div className="w-full rounded-t-xl bg-blue" style={{ height: `${height * 2}px` }} />
-                <span className="text-xs font-bold text-secondary">M{index + 1}</span>
-              </div>
-            ))}
           </div>
         </Reveal>
 
-        <Reveal className="card grid overflow-hidden lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="p-6 md:p-10">
-            <CategoryChip category="Build Logs" />
-            <h3 className="mt-6 font-jakarta text-3xl font-extrabold leading-tight">CPA Dropped 38% Without Cutting Budget — B2B Service Brand</h3>
-            <p className="mt-4 text-secondary">A B2B software services company was spending ₹80,000/month on Google Ads with a CPL of ₹3,200 and minimal qualification. I restructured campaigns, reworked match types, rebuilt ad copy using their best-performing customer language, and built negative keyword lists from scratch.</p>
-            <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              {["−38% Cost Per Acquisition", "+2.4x Qualified Leads", "4.2x ROAS"].map((item) => (
-                <div key={item} className="rounded-xl bg-bg-alt p-4 text-sm font-bold text-primary">{item}</div>
-              ))}
+        <Reveal className="card grid overflow-hidden lg:grid-cols-[1.1fr_0.9fr]" delay={0.05}>
+          <div className="flex flex-col justify-between p-6 sm:p-8 md:p-10">
+            <div>
+              <CategoryChip category="AI Workflows" />
+              <h3 className="mt-5 font-serif text-2xl font-medium leading-snug tracking-[-0.015em] text-primary sm:text-3xl">
+                CPA dropped 38% without cutting budget — B2B service brand
+              </h3>
+              <p className="mt-4 text-sm leading-7 text-secondary sm:text-base">
+                A B2B software services company was spending ₹80,000/month on Google Ads with a ₹3,200 CPL and weak lead quality. I restructured campaigns, tightened match types, rewrote ad copy around real buyer language, and rebuilt negative keyword lists from scratch.
+              </p>
+              <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                {[
+                  ["−38%", "Cost per acquisition"],
+                  ["2.4×", "Qualified leads"],
+                  ["4.2×", "ROAS achieved"]
+                ].map(([metric, note]) => (
+                  <div key={note} className="rounded-xl border border-border bg-bg p-3.5">
+                    <span className="block font-serif text-2xl font-medium text-primary tabular-nums">{metric}</span>
+                    <span className="mt-1 block text-xs font-medium text-secondary">{note}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-            <Link href="/growth-logs" className="mt-8 inline-flex items-center gap-2 font-bold text-blue">Read Case Study <ArrowRight size={16} /></Link>
+            <Link
+              href="/services/google-ads-management-india"
+              className="mt-8 inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent-hover transition-colors hover:text-primary"
+            >
+              Explore Google Ads approach <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
           </div>
-          <div className="grid min-h-[320px] place-items-center bg-[#fce8e6] p-10">
+          <div className="grid min-h-[260px] place-items-center border-t border-border bg-accent-soft/65 p-6 sm:p-10 lg:border-l lg:border-t-0">
             <div className="grid w-full max-w-sm gap-6">
+              <p className="text-xs font-semibold text-accent-hover">Cost per acquisition comparison</p>
               <div>
-                <div className="mb-2 flex justify-between text-sm font-bold"><span>Before CPA</span><span>₹3,200</span></div>
-                <div className="h-8 rounded-full bg-red/20"><div className="h-8 w-full rounded-full bg-red" /></div>
+                <div className="mb-2 flex justify-between text-sm font-medium text-primary">
+                  <span>Before restructuring</span>
+                  <span className="tabular-nums">₹3,200</span>
+                </div>
+                <div className="h-7 rounded-full bg-red/15">
+                  <div className="h-7 w-full rounded-full bg-accent/85" />
+                </div>
               </div>
               <div>
-                <div className="mb-2 flex justify-between text-sm font-bold"><span>After CPA</span><span>−38%</span></div>
-                <div className="h-8 rounded-full bg-green/20"><div className="h-8 w-[62%] rounded-full bg-green" /></div>
+                <div className="mb-2 flex justify-between text-sm font-medium text-primary">
+                  <span>After restructuring</span>
+                  <span className="tabular-nums text-green">₹1,984 (−38%)</span>
+                </div>
+                <div className="h-7 rounded-full bg-green/15">
+                  <div className="h-7 w-[62%] rounded-full bg-green" />
+                </div>
               </div>
             </div>
           </div>

@@ -1,43 +1,176 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { CheckCircle2, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
-import { Button } from "@/components/ui/Button";
 import site from "@/data/site.json";
 
 export function Contact() {
-  const [sent, setSent] = useState(false);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSent(true);
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim()}`);
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+    );
+    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
+    setSubmitted(true);
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(site.email);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
     <section id="contact" className="section-padding site-container" aria-labelledby="contact-title">
-      <Reveal className="max-w-3xl">
-        <p className="label">Contact</p>
-        <h2 id="contact-title" className="heading-section mt-3 text-4xl md:text-5xl">Hire a Freelance SEO Expert in Delhi — Let&apos;s Talk</h2>
-        <p className="mt-4 text-lg text-secondary">Whether you need a full SEO strategy, a paid ads overhaul, or a long-term growth partner — I&apos;d like to hear what you&apos;re working on.</p>
-      </Reveal>
-      <div className="mt-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <Reveal className="grid gap-4">
-          <a className="card flex items-center gap-4 p-5" href={`mailto:${site.email}`}><Mail className="text-blue" /><span><strong className="block">Email</strong><span className="text-secondary">{site.email}</span></span></a>
-          <a className="card flex items-center gap-4 p-5" href={site.whatsapp}><MessageCircle className="text-green" /><span><strong className="block">WhatsApp</strong><span className="text-secondary">{site.phone}</span></span></a>
-          <a className="card flex items-center gap-4 p-5" href={site.linkedin}><Linkedin className="text-blue" /><span><strong className="block">LinkedIn</strong><span className="text-secondary">linkedin.com/in/surajkofficial</span></span></a>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <form onSubmit={onSubmit} className="card grid gap-5 p-6 md:p-8">
-            <div>
-              <h3 className="font-jakarta text-2xl font-extrabold">Send a message</h3>
-              <p className="text-secondary">I respond within 24 hours on working days.</p>
+      <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
+        <Reveal>
+          <p className="label">Contact</p>
+          <h2 id="contact-title" className="heading-section mt-3 text-[34px] text-primary sm:text-4xl md:text-[46px]">
+            Let&apos;s talk about your next stage of growth
+          </h2>
+          <p className="mt-4 text-base leading-7 text-secondary sm:text-lg">
+            Whether you need a technical SEO audit, GEO / AI-search strategy, paid ads overhaul, or a long-term growth partner — I respond within 24 hours on working days.
+          </p>
+
+          <div className="mt-8 grid gap-3">
+            <div className="card-subtle flex items-center justify-between gap-3 p-4">
+              <a href={`mailto:${site.email}`} className="flex min-w-0 items-center gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+                  <Mail size={18} aria-hidden="true" />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block text-sm font-semibold text-primary">Email</strong>
+                  <span className="block truncate text-sm text-secondary">{site.email}</span>
+                </span>
+              </a>
+              <button
+                type="button"
+                onClick={copyEmail}
+                aria-label="Copy email address"
+                className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-bg px-3 text-xs font-semibold text-primary transition-colors hover:border-primary"
+              >
+                {copied ? <Check size={13} aria-hidden="true" className="text-green" /> : <Copy size={13} aria-hidden="true" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
             </div>
-            <label className="grid gap-2 font-semibold">Name<input required className="rounded-lg border border-border px-4 py-3" name="name" /></label>
-            <label className="grid gap-2 font-semibold">Email<input required type="email" className="rounded-lg border border-border px-4 py-3" name="email" /></label>
-            <label className="grid gap-2 font-semibold">Message<textarea required rows={5} className="rounded-lg border border-border px-4 py-3" name="message" /></label>
-            {sent ? <p className="flex items-center gap-2 rounded-lg bg-[#e6f4ea] p-3 font-bold text-green"><CheckCircle2 size={18} /> Message sent! I&apos;ll be in touch.</p> : null}
-            <Button href="#" onClick={(event) => { event.preventDefault(); const form = (event.currentTarget as HTMLAnchorElement).closest("form"); form?.requestSubmit(); }}>Send Message</Button>
+
+            <a
+              className="card-subtle flex items-center justify-between gap-3 p-4 transition-colors hover:border-border-strong"
+              href={site.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="flex items-center gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green-soft text-green">
+                  <MessageCircle size={18} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong className="block text-sm font-semibold text-primary">WhatsApp</strong>
+                  <span className="block text-sm text-secondary">{site.phone}</span>
+                </span>
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" className="text-muted" />
+            </a>
+
+            <a
+              className="card-subtle flex items-center justify-between gap-3 p-4 transition-colors hover:border-border-strong"
+              href={site.linkedin}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="flex items-center gap-3.5">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-bg-alt text-primary">
+                  <Linkedin size={18} aria-hidden="true" />
+                </span>
+                <span>
+                  <strong className="block text-sm font-semibold text-primary">LinkedIn</strong>
+                  <span className="block text-sm text-secondary">linkedin.com/in/surajkofficial</span>
+                </span>
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" className="text-muted" />
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <form onSubmit={onSubmit} className="card-subtle grid gap-5 p-6 sm:p-8">
+            <div>
+              <h3 className="font-serif text-2xl font-medium text-primary">Send a message</h3>
+              <p className="mt-1 text-sm text-secondary">Opens your email client pre-filled so your message reaches me directly.</p>
+            </div>
+
+            <div className="grid gap-1.5">
+              <label htmlFor="contact-name" className="text-sm font-medium text-primary">Name</label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                placeholder="Your full name…"
+                className="min-h-11 rounded-xl border border-border bg-bg px-4 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/20"
+              />
+            </div>
+
+            <div className="grid gap-1.5">
+              <label htmlFor="contact-email" className="text-sm font-medium text-primary">Email</label>
+              <input
+                id="contact-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                spellCheck={false}
+                required
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                placeholder="you@company.com…"
+                className="min-h-11 rounded-xl border border-border bg-bg px-4 py-2.5 text-sm text-primary placeholder:text-muted focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/20"
+              />
+            </div>
+
+            <div className="grid gap-1.5">
+              <label htmlFor="contact-message" className="text-sm font-medium text-primary">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows={4}
+                required
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="Tell me about your website, goals, or timeline…"
+                className="rounded-xl border border-border bg-bg px-4 py-3 text-sm text-primary placeholder:text-muted focus:border-accent focus:bg-white focus:outline-none focus:ring-2 focus:ring-accent/20"
+              />
+            </div>
+
+            <div aria-live="polite">
+              {submitted ? (
+                <p className="flex items-start gap-2 rounded-xl bg-green-soft p-3 text-sm font-medium text-green">
+                  <Check size={17} aria-hidden="true" className="mt-0.5 shrink-0" />
+                  <span>Email draft opened! If your mail app didn&apos;t launch, copy {site.email} on the left.</span>
+                </p>
+              ) : null}
+            </div>
+
+            <button
+              type="submit"
+              className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#141413] px-6 py-3 text-sm font-semibold text-[#faf9f5] transition-colors duration-200 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:w-fit"
+            >
+              Send message <ArrowUpRight size={16} aria-hidden="true" />
+            </button>
           </form>
         </Reveal>
       </div>

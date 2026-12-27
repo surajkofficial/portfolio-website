@@ -21,7 +21,7 @@ export function CategoryFilter({ articles }: { articles: Article[] }) {
                 key={category}
                 type="button"
                 onClick={() => setActive(category)}
-                className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-extrabold transition ${selected ? "bg-blue text-white" : "text-secondary hover:bg-bg-alt"}`}
+                className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition-colors ${selected ? "bg-[#141413] text-[#faf9f5]" : "border border-border bg-white text-secondary hover:border-primary hover:text-primary"}`}
               >
                 {category} ({count})
               </button>

@@ -5,7 +5,19 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: ["Googlebot", "Bingbot", "GPTBot", "PerplexityBot", "ClaudeBot"],
+        userAgent: [
+          "Googlebot",
+          "Bingbot",
+          "Applebot",
+          "OAI-SearchBot",
+          "ChatGPT-User",
+          "Claude-SearchBot",
+          "Claude-User",
+          "PerplexityBot",
+          "Perplexity-User",
+          "GPTBot",
+          "ClaudeBot"
+        ],
         allow: "/",
         disallow: ["/api/"]
       },
@@ -15,6 +27,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"]
       }
     ],
-    sitemap: `${site.url}/sitemap.xml`
+    sitemap: `${site.url}/sitemap.xml`,
+    host: site.url
   };
 }

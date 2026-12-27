@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "@/styles/globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
@@ -7,8 +6,11 @@ import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import site from "@/data/site.json";
 import { canonicalUrl, organizationJsonLd, pageSeo, seoDefaults, websiteJsonLd } from "@/lib/seo";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
+export const viewport: Viewport = {
+  themeColor: "#FAF9F5",
+  width: "device-width",
+  initialScale: 1
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -45,15 +47,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const website = websiteJsonLd();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Root layout applies fonts across all App Router pages; avoids Next 14.2 next/font regex crash on variable Google font URLs. */}
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <meta name="google-site-verification" content="MzW8iqA1x4RwJ03lae33_gTV6SI6PbHdb5fRK1yyRFA" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(website) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
       </head>
-      <body>
+      <body className="bg-bg text-primary antialiased">
         <a className="skip-link" href="#main">Skip to main content</a>
         <Navbar />
         <main id="main">{children}</main>

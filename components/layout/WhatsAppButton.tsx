@@ -8,10 +8,10 @@ export function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Message Suraj on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#0b6f35] text-white shadow-[0_12px_30px_rgba(11,111,53,0.32)] transition hover:-translate-y-1 sm:w-auto sm:px-5"
+      className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-5 z-40 inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-[#141413]/15 bg-[#141413] text-[#faf9f5] shadow-card-hover transition-colors duration-200 hover:bg-accent hover:border-accent sm:w-auto sm:px-5"
     >
-      <MessageCircle size={22} />
-      <span className="ml-2 hidden text-sm font-extrabold sm:inline">WhatsApp</span>
+      <MessageCircle size={18} aria-hidden="true" />
+      <span className="hidden text-sm font-semibold sm:inline">WhatsApp</span>
     </a>
   );
 }
