@@ -38,6 +38,14 @@ export function Hero() {
           <span>10+ brands scaled</span>
           <span>B2B &amp; B2C</span>
           <span>SEO, Paid Media &amp; GEO</span>
+          <a
+            href={site.featuredVideo.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-accent-hover transition-colors hover:text-primary"
+          >
+            244K+ AI Short views ↗
+          </a>
         </div>
       </Reveal>
 

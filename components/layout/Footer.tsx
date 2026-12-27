@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Linkedin, Mail, MessageCircle, Twitter } from "lucide-react";
+import { Instagram, Linkedin, Mail, MessageCircle, Twitter, Youtube } from "lucide-react";
 import site from "@/data/site.json";
 
 const servicesLinks = [
@@ -26,7 +26,7 @@ export function Footer() {
             <span className="font-serif text-xl font-medium tracking-[-0.015em]">{site.name}</span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-7 text-[#faf9f5]/70">
-            SEO, paid acquisition, and AI search optimization for brands that value clarity and measurable growth. Based in Delhi, working globally.
+            SEO, paid acquisition, AI search optimization, and AI video creation for brands that value clarity and measurable growth. Based in Delhi, working globally.
           </p>
         </div>
 
@@ -56,10 +56,19 @@ export function Footer() {
           <p className="text-xs font-semibold text-[#faf9f5]/50">Connect</p>
           <div className="mt-4 flex flex-wrap gap-2.5">
             <a
+              aria-label="YouTube"
+              href={site.youtube}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="grid h-10 w-10 place-items-center rounded-full border border-[#faf9f5]/15 text-[#faf9f5]/80 transition-colors hover:border-accent hover:bg-accent hover:text-[#faf9f5]"
+            >
+              <Youtube size={16} aria-hidden="true" />
+            </a>
+            <a
               aria-label="LinkedIn"
               href={site.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="grid h-10 w-10 place-items-center rounded-full border border-[#faf9f5]/15 text-[#faf9f5]/80 transition-colors hover:border-[#faf9f5]/40 hover:bg-[#faf9f5]/10 hover:text-[#faf9f5]"
             >
               <Linkedin size={16} aria-hidden="true" />
@@ -68,7 +77,7 @@ export function Footer() {
               aria-label="Instagram"
               href={site.instagram}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="grid h-10 w-10 place-items-center rounded-full border border-[#faf9f5]/15 text-[#faf9f5]/80 transition-colors hover:border-[#faf9f5]/40 hover:bg-[#faf9f5]/10 hover:text-[#faf9f5]"
             >
               <Instagram size={16} aria-hidden="true" />
@@ -77,7 +86,7 @@ export function Footer() {
               aria-label="X"
               href={site.twitter}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="grid h-10 w-10 place-items-center rounded-full border border-[#faf9f5]/15 text-[#faf9f5]/80 transition-colors hover:border-[#faf9f5]/40 hover:bg-[#faf9f5]/10 hover:text-[#faf9f5]"
             >
               <Twitter size={16} aria-hidden="true" />
@@ -86,7 +95,7 @@ export function Footer() {
               aria-label="Reddit"
               href={site.reddit}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="grid h-10 w-10 place-items-center rounded-full border border-[#faf9f5]/15 text-[#faf9f5]/80 transition-colors hover:border-[#faf9f5]/40 hover:bg-[#faf9f5]/10 hover:text-[#faf9f5]"
             >
               <MessageCircle size={16} aria-hidden="true" />

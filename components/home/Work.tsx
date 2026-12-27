@@ -49,15 +49,20 @@ export function Work() {
           </div>
           <div className="flex min-h-[260px] flex-col justify-end border-t border-border bg-green-soft/60 p-6 sm:p-10 lg:border-l lg:border-t-0">
             <p className="mb-6 text-xs font-semibold text-green">Monthly organic visibility index</p>
-            <div className="flex h-48 items-end gap-3 sm:gap-4" aria-hidden="true">
-              {[36, 48, 62, 76, 88, 100].map((height, index) => (
-                <div key={height} className="flex h-full flex-1 flex-col items-center justify-end gap-2.5">
-                  <div
-                    className="w-full rounded-t-lg bg-green/90"
-                    style={{ height: `${height}%` }}
-                  />
-                  <span className="text-xs font-medium text-secondary tabular-nums">M{index + 1}</span>
-                </div>
+            <div className="flex h-44 items-end gap-3 sm:gap-4" aria-hidden="true">
+              {[36, 48, 62, 76, 88, 100].map((height) => (
+                <div
+                  key={height}
+                  className="flex-1 rounded-t-lg bg-green/90"
+                  style={{ height: `${height}%` }}
+                />
+              ))}
+            </div>
+            <div className="mt-2.5 flex gap-3 sm:gap-4" aria-hidden="true">
+              {["M1", "M2", "M3", "M4", "M5", "M6"].map((label) => (
+                <span key={label} className="flex-1 text-center text-xs font-medium text-secondary tabular-nums">
+                  {label}
+                </span>
               ))}
             </div>
           </div>

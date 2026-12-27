@@ -70,7 +70,7 @@ export function Contact() {
               className="card-subtle flex items-center justify-between gap-3 p-4 transition-colors hover:border-border-strong"
               href={site.whatsapp}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <span className="flex items-center gap-3.5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-green-soft text-green">
@@ -88,7 +88,7 @@ export function Contact() {
               className="card-subtle flex items-center justify-between gap-3 p-4 transition-colors hover:border-border-strong"
               href={site.linkedin}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
             >
               <span className="flex items-center gap-3.5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-bg-alt text-primary">

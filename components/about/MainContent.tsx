@@ -1,8 +1,9 @@
 import { MapPin } from "lucide-react";
 
 const skillGroups = [
-  ["SEO", "On-page, technical audits, keyword research, link building, competitor analysis, content strategy"],
+  ["SEO & GEO", "On-page, technical audits, keyword research, AI Overviews / GEO, link building, competitor analysis"],
   ["Paid Advertising", "Google Ads, Meta Ads, audience targeting, A/B testing, ROAS reporting"],
+  ["AI & Video Creation", "AI video editing, AI video generation, visual storytelling, prompt engineering, viral short-form production (244K+ views on @Wrldfact)"],
   ["Social Media", "Content calendars, account management, brand engagement, organic growth"],
   ["Analytics & Reporting", "GA4, Search Console, SEMrush, Ahrefs, Looker Studio dashboards"],
   ["Content Marketing", "SEO blog writing, WordPress publishing, Canva visuals, conversion copywriting"],

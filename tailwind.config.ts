@@ -44,6 +44,7 @@ const config: Config = {
         site: "1200px"
       },
       fontFamily: {
+        display: ["var(--font-serif)", "Georgia", "serif"],
         serif: ["var(--font-serif)", "Georgia", "serif"],
         jakarta: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],

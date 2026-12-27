@@ -1,6 +1,7 @@
 import { MarkdownRenderer } from "@/components/article/MarkdownRenderer";
 import { RelatedArticles } from "@/components/article/RelatedArticles";
 import { TableOfContents } from "@/components/article/TableOfContents";
+import { NewsletterForm } from "@/components/blog/NewsletterForm";
 import { type Article } from "@/lib/articles";
 
 export function ArticleBody({ article, related }: { article: Article; related: Article[] }) {
@@ -16,24 +17,7 @@ export function ArticleBody({ article, related }: { article: Article; related: A
         <div className="h-px bg-border" />
         <div>
           <h2 className="font-serif text-lg font-medium text-primary">Enjoyed this? Get the next one.</h2>
-          <form className="mt-4 grid gap-2.5">
-            <label className="sr-only" htmlFor="article-email">Email address</label>
-            <input
-              id="article-email"
-              type="email"
-              autoComplete="email"
-              spellCheck={false}
-              required
-              placeholder="you@company.com…"
-              className="min-h-10 rounded-full border border-border bg-bg px-4 text-sm text-primary placeholder:text-muted focus:border-accent focus:bg-white focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="min-h-10 rounded-full bg-[#141413] px-4 text-sm font-semibold text-[#faf9f5] transition-colors hover:bg-accent"
-            >
-              Subscribe
-            </button>
-          </form>
+          <NewsletterForm inputId="article-email" buttonLabel="Subscribe" compact />
         </div>
       </aside>
     </div>
