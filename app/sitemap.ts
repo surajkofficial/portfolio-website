@@ -3,40 +3,47 @@ import { getAllArticles } from "@/lib/articles";
 import { canonicalUrl } from "@/lib/seo";
 import { servicePages } from "@/lib/services";
 
+const LAST_SITE_UPDATE = new Date("2026-12-27");
+const LAST_SERVICES_UPDATE = new Date("2026-12-27");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: canonicalUrl("/"),
-      lastModified: now,
+      lastModified: LAST_SITE_UPDATE,
       changeFrequency: "weekly",
       priority: 1
     },
     {
       url: canonicalUrl("/about"),
-      lastModified: now,
+      lastModified: LAST_SITE_UPDATE,
       changeFrequency: "monthly",
       priority: 0.8
     },
     {
       url: canonicalUrl("/growth-logs"),
-      lastModified: now,
+      lastModified: LAST_SITE_UPDATE,
       changeFrequency: "weekly",
       priority: 0.9
     },
     {
       url: canonicalUrl("/services"),
-      lastModified: now,
+      lastModified: LAST_SERVICES_UPDATE,
       changeFrequency: "monthly",
       priority: 0.9
     }
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = servicePages.map((service) => {
-    const priority = service.slug === "seo-consultant-delhi" ? 0.9 : ["google-ads-management-india", "meta-ads-facebook-instagram"].includes(service.slug) ? 0.8 : 0.7;
+    const priority =
+      service.slug === "seo-consultant-delhi"
+        ? 0.9
+        : ["google-ads-management-india", "meta-ads-facebook-instagram"].includes(service.slug)
+          ? 0.8
+          : 0.7;
     return {
       url: canonicalUrl(`/services/${service.slug}`),
-      lastModified: now,
+      lastModified: LAST_SERVICES_UPDATE,
       changeFrequency: "monthly",
       priority
     };

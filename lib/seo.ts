@@ -4,7 +4,7 @@ import { type Article } from "@/lib/articles";
 export const seoDefaults = {
   siteName: "Suraj Kumar Chandravanshi",
   baseUrl: site.url,
-  defaultImage: `${site.url}/assets/surajjkofficial-png.png`,
+  defaultImage: `${site.url}/assets/og-card.png`,
   authorId: `${site.url}/about#person`,
   organizationId: `${site.url}/#organization`,
   websiteId: `${site.url}/#website`
@@ -112,7 +112,7 @@ export function organizationJsonLd() {
       width: 1200,
       height: 630
     },
-    sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean)
+    sameAs: [site.linkedin, site.youtube, site.instagram, site.twitter, site.reddit].filter(Boolean)
   };
 }
 
@@ -148,10 +148,13 @@ export function personJsonLd() {
       "GA4",
       "Search Console",
       "Looker Studio",
-      "Core Web Vitals"
+      "Core Web Vitals",
+      "AI Video Editing",
+      "AI Video Generation",
+      "Prompt Engineering"
     ],
     knowsLanguage: ["Hindi", "English", "German"],
-    sameAs: [site.linkedin, site.instagram, site.twitter, site.reddit].filter(Boolean),
+    sameAs: [site.linkedin, site.youtube, site.instagram, site.twitter, site.reddit].filter(Boolean),
     mainEntityOfPage: canonicalUrl("/")
   };
 }
@@ -254,5 +257,29 @@ export function personReferenceJsonLd() {
     "@id": seoDefaults.authorId,
     name: seoDefaults.siteName,
     url: seoDefaults.baseUrl
+  };
+}
+
+export function featuredVideoJsonLd() {
+  const video = site.featuredVideo;
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: [`${site.url}${video.thumbnail}`],
+    contentUrl: video.url,
+    embedUrl: "https://www.youtube.com/embed/yzJ78A0MM6Y",
+    author: { "@id": seoDefaults.authorId },
+    publisher: {
+      "@type": "Organization",
+      name: video.channel,
+      url: site.youtube
+    },
+    interactionStatistic: {
+      "@type": "InteractionCounter",
+      interactionType: { "@type": "WatchAction" },
+      userInteractionCount: video.viewCount
+    }
   };
 }

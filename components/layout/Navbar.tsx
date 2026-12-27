@@ -3,6 +3,7 @@ import { ArrowUpRight, BarChart3, ChevronDown, FileText, LayoutDashboard, Search
 import site from "@/data/site.json";
 import { Button } from "@/components/ui/Button";
 import { MobileNavDrawer } from "@/components/layout/MobileNavDrawer";
+import { NavActiveLink } from "@/components/layout/NavActiveLink";
 
 const serviceGroups = [
   {
@@ -43,8 +44,8 @@ export function Navbar() {
             <strong className="truncate font-serif text-lg font-medium tracking-[-0.015em] text-primary">
               Suraj Chandravanshi
             </strong>
-            <span className="truncate text-[11px] font-medium text-muted">
-              SEO &amp; Digital Growth
+            <span className="truncate text-xs font-medium text-muted">
+              SEO &amp; AI Growth
             </span>
           </span>
         </Link>
@@ -54,12 +55,9 @@ export function Navbar() {
             if (item.label === "Services") {
               return (
                 <div key={item.href} className="group relative">
-                  <Link
-                    href={item.href}
-                    className="flex items-center gap-1 rounded-full px-3.5 py-2 transition-colors hover:bg-bg-alt hover:text-primary"
-                  >
+                  <NavActiveLink href={item.href} className="flex items-center gap-1">
                     Services <ChevronDown size={14} aria-hidden="true" className="opacity-70" />
-                  </Link>
+                  </NavActiveLink>
                   <div className="invisible absolute left-1/2 top-full z-50 w-[640px] -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                     <div className="grid gap-6 rounded-2xl border border-border bg-white p-6 shadow-card-hover md:grid-cols-2">
                       {serviceGroups.map((group) => (
@@ -104,13 +102,9 @@ export function Navbar() {
             }
 
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-3.5 py-2 transition-colors hover:bg-bg-alt hover:text-primary"
-              >
+              <NavActiveLink key={item.href} href={item.href}>
                 {item.label}
-              </Link>
+              </NavActiveLink>
             );
           })}
         </nav>

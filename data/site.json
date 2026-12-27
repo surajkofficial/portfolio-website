@@ -1,8 +1,8 @@
 {
   "name": "Suraj Kumar Chandravanshi",
   "shortName": "Suraj Chandravanshi",
-  "title": "SEO & Digital Marketing Specialist",
-  "description": "SEO, Google Ads, Meta campaigns, and content systems built for brands that want measurable growth, not marketing noise.",
+  "title": "SEO, Digital Marketing & AI Growth Specialist",
+  "description": "SEO, Google Ads, Meta campaigns, AI video creation, and content systems built for brands that want measurable growth, not marketing noise.",
   "url": "https://surajkchandravanshi.vercel.app",
   "email": "surajkrchandravanshi@gmail.com",
   "phone": "+91 98739 22652",
@@ -11,8 +11,19 @@
   "instagram": "https://www.instagram.com/surajchandravanshi1008/",
   "twitter": "https://x.com/surajjaykar9",
   "reddit": "https://www.reddit.com/u/surajkofficial/s/VbokQe9JAu",
+  "youtube": "https://www.youtube.com/@Wrldfact",
+  "featuredVideo": {
+    "title": "The Jerusalem Has Come",
+    "channel": "Wrld Facts",
+    "url": "https://youtube.com/shorts/yzJ78A0MM6Y",
+    "thumbnail": "/assets/ai-short-jerusalem.jpg",
+    "views": "244K+",
+    "viewCount": 244000,
+    "description": "Viral AI-edited and AI-directed YouTube Short demonstrating high-retention storytelling, cinematic visual direction, and modern AI video generation workflows."
+  },
   "location": "Delhi, India",
   "image": "/assets/surajjkofficial-png.png",
+  "ogImage": "/assets/og-card.png",
   "cv": "/assets/Suraj_Kumar_Chandravanshi_CV.pdf",
   "nav": [
     { "label": "Work", "href": "/#work" },

@@ -159,6 +159,7 @@ select {
 
 .heading-display {
   font-family: var(--font-serif), Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 500;
   line-height: 1.04;
   letter-spacing: -0.025em;
@@ -167,6 +168,7 @@ select {
 
 .heading-section {
   font-family: var(--font-serif), Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.022em;

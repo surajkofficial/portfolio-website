@@ -39,7 +39,7 @@ export function Testimonials() {
         <a
           href={site.linkedin}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="inline-flex w-fit items-center gap-1.5 text-sm font-semibold text-accent-hover transition-colors hover:text-primary"
         >
           LinkedIn recommendations <ArrowUpRight size={15} aria-hidden="true" />
