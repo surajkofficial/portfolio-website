@@ -45,14 +45,14 @@ export function Contact() {
           </p>
 
           <div className="mt-8 grid gap-3">
-            <div className="card-subtle flex items-center justify-between gap-3 p-4">
-              <a href={`mailto:${site.email}`} className="flex min-w-0 items-center gap-3.5">
+            <div className="card-subtle flex items-center justify-between gap-2.5 p-3.5 sm:gap-3 sm:p-4">
+              <a href={`mailto:${site.email}`} className="flex min-w-0 items-center gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
                   <Mail size={18} aria-hidden="true" />
                 </span>
                 <span className="min-w-0">
                   <strong className="block text-sm font-semibold text-primary">Email</strong>
-                  <span className="block truncate text-sm text-secondary">{site.email}</span>
+                  <span className="block break-all text-xs text-secondary sm:truncate sm:text-sm">{site.email}</span>
                 </span>
               </a>
               <button

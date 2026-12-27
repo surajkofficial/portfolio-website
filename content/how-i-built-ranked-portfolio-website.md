@@ -147,7 +147,7 @@ Not anymore. With vibe coding tools, you can describe what you want and get a wo
 Google ranking depends on technical SEO, backlinks, content quality, and EEAT signals. AI tools like ChatGPT and Perplexity pick up content that is structured, specific, and citable - meaning direct answers, real data, and schema markup matter a lot.
 
 **Can I hire you to do this for my website?**
-Yes. I offer SEO consulting, technical audits, and full content strategy for brands that want measurable organic growth. Reach out at surajkrchandravanshi@gmail.com or via the contact form on my site.
+Yes. I offer SEO consulting, technical audits, and full content strategy for brands that want measurable organic growth. Reach out at surajkrchandra699@gmail.com or via the contact form on my site.
 
 ## Final Thought
 
@@ -161,7 +161,7 @@ That is what I did. That is what I am still doing.
 
 If you want to talk SEO, digital marketing, or how to build an online presence that actually ranks - I am right here.
 
-📩 **surajkrchandravanshi@gmail.com**
+📩 **surajkrchandra699@gmail.com**
 🔗 **[linkedin.com/in/surajkofficial](https://www.linkedin.com/in/surajkofficial)**
 🌐 **[surajkchandravanshi.vercel.app](https://surajkchandravanshi.vercel.app)**
 
