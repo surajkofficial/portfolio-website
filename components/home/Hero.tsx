@@ -57,8 +57,10 @@ export function Hero() {
         </dl>
       </div>
 
-      <div className="hero-enter mx-auto w-full max-w-[390px] lg:mx-0 lg:ml-auto lg:max-w-[430px]" style={{ animationDelay: "120ms" }}>
-        <figure className="overflow-hidden rounded-[24px] border border-border bg-white p-2.5 shadow-card-hover">
+      <div className="hero-enter hero-visual-scene mx-auto w-full max-w-[390px] lg:mx-0 lg:ml-auto lg:max-w-[430px]" style={{ animationDelay: "120ms" }}>
+        <div className="hero-orbit hero-orbit-one" aria-hidden="true" />
+        <div className="hero-orbit hero-orbit-two" aria-hidden="true" />
+        <figure className="hero-portrait-card overflow-hidden rounded-[24px] border border-white/80 bg-white p-2.5">
           <div className="relative overflow-hidden rounded-[16px] bg-bg-alt">
             <Image
               src="/assets/surajjkofficial-png.png"
@@ -75,7 +77,16 @@ export function Hero() {
             </span>
           </div>
         </figure>
-        <HeroImpactDial />
+        <div className="hero-floating-note" aria-hidden="true">
+          <span className="hero-floating-note__mark">↗</span>
+          <span>
+            <span className="hero-floating-note__eyebrow">Growth, measured</span>
+            <span className="hero-floating-note__title">SEO · Paid · AI</span>
+          </span>
+        </div>
+        <div className="hero-impact-card">
+          <HeroImpactDial />
+        </div>
       </div>
     </section>
   );
